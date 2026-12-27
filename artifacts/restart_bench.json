@@ -1,0 +1,1758 @@
+{
+  "host": {
+    "system": "Darwin",
+    "os_version": "26.7.5",
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "memory_gb": 16.0,
+    "gpu": "",
+    "virtual_machine": false,
+    "software": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "llguidance": "1.9.1",
+      "torch": "2.14.1",
+      "transformers": "5.20.2"
+    }
+  },
+  "trials": 20,
+  "summary": {
+    "cached": {
+      "spawn_to_first_token_ms": {
+        "mean": 2645.8330792003835,
+        "sd": 57.53881727432708,
+        "median": 2628.548459002559,
+        "min": 2593.330166000669,
+        "max": 2834.7425419997307
+      },
+      "wall_check_ms": {
+        "mean": 2645.8351270504863,
+        "sd": 57.53882433612647,
+        "median": 2628.551021003659,
+        "min": 2593.3316250011558,
+        "max": 2834.744292002142
+      },
+      "read_ms": {
+        "mean": 7.158783300110372,
+        "sd": 0.11385981068934546,
+        "median": 7.123520999812172,
+        "min": 7.016500003373949,
+        "max": 7.408290999592282
+      },
+      "validate_ms": {
+        "mean": 0.11290194961475208,
+        "sd": 0.00823986512205666,
+        "median": 0.1113124999392312,
+        "min": 0.10279100024490617,
+        "max": 0.13708299957215786
+      },
+      "ttft_first_ms": {
+        "mean": 93.46443750036997,
+        "sd": 7.0038332893687185,
+        "median": 90.67497900105081,
+        "min": 84.65512499969918,
+        "max": 106.21033300049021
+      },
+      "ttft_warm_ms": {
+        "mean": 66.65269580025779,
+        "sd": 3.941347739850914,
+        "median": 64.23866700060898,
+        "min": 63.504041001579026,
+        "max": 76.91437500034226
+      },
+      "stages": {
+        "interpreter": {
+          "mean": 24.870874900079798,
+          "sd": 3.9450887956696965,
+          "median": 25.18550050081103,
+          "min": 20.93966600295971,
+          "max": 37.55829099827679
+        },
+        "imports": {
+          "mean": 1615.5591917500715,
+          "sd": 50.34888717078885,
+          "median": 1601.1091459986346,
+          "min": 1574.1118750011083,
+          "max": 1783.5528340001474
+        },
+        "model_load": {
+          "mean": 378.3791062502132,
+          "sd": 7.733700059875479,
+          "median": 378.9031460019032,
+          "min": 368.5301250006887,
+          "max": 391.210541001783
+        },
+        "fingerprint": {
+          "mean": 1.0111312496519531,
+          "sd": 0.25472434169429486,
+          "median": 0.9611045006749919,
+          "min": 0.9242919986718334,
+          "max": 2.0886249985778704
+        },
+        "prompt": {
+          "mean": 14.111891650100006,
+          "sd": 0.278120917674323,
+          "median": 14.134459001070354,
+          "min": 13.579541999206413,
+          "max": 14.569333001418272
+        },
+        "prefix": {
+          "mean": 7.353541649899853,
+          "sd": 0.11620495189029553,
+          "median": 7.312416999411653,
+          "min": 7.19941699935589,
+          "max": 7.613082998432219
+        },
+        "save": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "grammar": {
+          "mean": 508.2451375999881,
+          "sd": 5.004670563906825,
+          "median": 507.51910399776534,
+          "min": 498.83341700115125,
+          "max": 517.2463750022871
+        },
+        "first_token": {
+          "mean": 96.30220415037911,
+          "sd": 7.031517033099226,
+          "median": 93.51056250125112,
+          "min": 87.38029100277345,
+          "max": 109.17366599824163
+        }
+      },
+      "prefix_plus_first_token_ms": {
+        "mean": 103.65574580027896,
+        "sd": 7.061822428714947,
+        "median": 100.81839600024978,
+        "min": 94.82874900277238,
+        "max": 116.78674899667385
+      }
+    },
+    "cold": {
+      "spawn_to_first_token_ms": {
+        "mean": 2686.0401687996273,
+        "sd": 37.034091683887674,
+        "median": 2687.377895501413,
+        "min": 2641.2436669997987,
+        "max": 2775.4316679965996
+      },
+      "wall_check_ms": {
+        "mean": 2686.0421647499606,
+        "sd": 37.034139244432176,
+        "median": 2687.379854001847,
+        "min": 2641.2454590026755,
+        "max": 2775.4338339982496
+      },
+      "read_ms": {
+        "mean": 53.654739600096946,
+        "sd": 2.114448025883588,
+        "median": 53.2457709996379,
+        "min": 50.676082999416394,
+        "max": 59.53212500025984
+      },
+      "validate_ms": {
+        "mean": 0.10678965045372024,
+        "sd": 0.010737860363926755,
+        "median": 0.10327050040359609,
+        "min": 0.09358399984193966,
+        "max": 0.13491700156009756
+      },
+      "ttft_first_ms": {
+        "mean": 96.10962080005265,
+        "sd": 7.723202797360459,
+        "median": 95.47741700043844,
+        "min": 84.4126670017431,
+        "max": 110.22816699914983
+      },
+      "ttft_warm_ms": {
+        "mean": 68.70841044965346,
+        "sd": 4.240630431371066,
+        "median": 70.0618544997269,
+        "min": 63.42641700030072,
+        "max": 76.35191699955612
+      },
+      "stages": {
+        "interpreter": {
+          "mean": 24.0788564498871,
+          "sd": 1.4752099058164287,
+          "median": 23.960374999660417,
+          "min": 22.590791999391513,
+          "max": 29.417041998385685
+        },
+        "imports": {
+          "mean": 1603.3240354001464,
+          "sd": 18.519470169082993,
+          "median": 1599.9308335012756,
+          "min": 1577.5162499994622,
+          "max": 1648.423124999681
+        },
+        "model_load": {
+          "mean": 379.17982505041437,
+          "sd": 9.4659888310647,
+          "median": 379.34600000335195,
+          "min": 365.871875997982,
+          "max": 399.5565000004717
+        },
+        "fingerprint": {
+          "mean": 0.9451207994061406,
+          "sd": 0.02203544526115864,
+          "median": 0.944416500715306,
+          "min": 0.9087910002563149,
+          "max": 0.9915000009641517
+        },
+        "prompt": {
+          "mean": 13.98217919995659,
+          "sd": 0.1784573365167748,
+          "median": 14.012083500347217,
+          "min": 13.671125001565088,
+          "max": 14.2974160007725
+        },
+        "prefix": {
+          "mean": 53.84124989996053,
+          "sd": 2.1132337306151436,
+          "median": 53.430728999956045,
+          "min": 50.8538750000298,
+          "max": 59.709458000725135
+        },
+        "save": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "grammar": {
+          "mean": 511.7564019998099,
+          "sd": 8.735275043141643,
+          "median": 511.364436999429,
+          "min": 499.64879199978895,
+          "max": 532.1736669975508
+        },
+        "first_token": {
+          "mean": 98.93250000004628,
+          "sd": 7.758247894681758,
+          "median": 98.33212500052468,
+          "min": 87.1272090007551,
+          "max": 113.10895899805473
+        }
+      },
+      "prefix_plus_first_token_ms": {
+        "mean": 152.7737499000068,
+        "sd": 8.086950666824839,
+        "median": 151.78356249634817,
+        "min": 138.39883400214603,
+        "max": 168.74637599903508
+      }
+    },
+    "absent": {
+      "spawn_to_first_token_ms": {
+        "mean": 4094.817658451393,
+        "sd": 103.44181133194039,
+        "median": 4080.0562080021336,
+        "min": 3953.7699169995904,
+        "max": 4267.833584002801
+      },
+      "wall_check_ms": {
+        "mean": 4094.822045851106,
+        "sd": 103.44273401537764,
+        "median": 4080.063875002452,
+        "min": 3953.7723749999714,
+        "max": 4267.834959002357
+      },
+      "read_ms": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "validate_ms": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ttft_first_ms": {
+        "mean": 112.22724375002144,
+        "sd": 21.75293841098912,
+        "median": 109.89558350047446,
+        "min": 85.0192079997214,
+        "max": 170.9785839993856
+      },
+      "ttft_warm_ms": {
+        "mean": 70.05666240020219,
+        "sd": 4.460698633892703,
+        "median": 70.07720799992967,
+        "min": 63.984458000049926,
+        "max": 79.64079099838273
+      },
+      "stages": {
+        "interpreter": {
+          "mean": 21.236891550870496,
+          "sd": 0.8366791102534419,
+          "median": 20.999333501094952,
+          "min": 20.619833001546795,
+          "max": 24.350000003323657
+        },
+        "imports": {
+          "mean": 1600.1664187991992,
+          "sd": 20.069512202983024,
+          "median": 1598.1450835006399,
+          "min": 1572.963583003002,
+          "max": 1653.049958000338
+        },
+        "model_load": {
+          "mean": 377.35395210111164,
+          "sd": 8.054803747697472,
+          "median": 376.3621045000036,
+          "min": 366.079625000566,
+          "max": 391.13095700304257
+        },
+        "fingerprint": {
+          "mean": 0.9651146498072194,
+          "sd": 0.035821370502609556,
+          "median": 0.9563750008965144,
+          "min": 0.922707997233374,
+          "max": 1.0880420013563707
+        },
+        "prompt": {
+          "mean": 14.285772949733655,
+          "sd": 0.6975433155870799,
+          "median": 14.19758349948097,
+          "min": 13.726707999012433,
+          "max": 17.137666000053287
+        },
+        "prefix": {
+          "mean": 1403.0053956996198,
+          "sd": 58.6595127507309,
+          "median": 1403.0616034997365,
+          "min": 1328.4701250013313,
+          "max": 1509.3680419995508
+        },
+        "save": {
+          "mean": 35.41435220013227,
+          "sd": 15.915884771116142,
+          "median": 30.06577150154044,
+          "min": 26.74404100253014,
+          "max": 97.25041699857684
+        },
+        "grammar": {
+          "mean": 526.2019728999803,
+          "sd": 26.848966473592633,
+          "median": 521.8355624983815,
+          "min": 501.9250000004831,
+          "max": 626.672457998211
+        },
+        "first_token": {
+          "mean": 116.18778760093846,
+          "sd": 22.992907121346136,
+          "median": 113.01129150160705,
+          "min": 87.83187500375789,
+          "max": 174.88229199807392
+        }
+      },
+      "prefix_plus_first_token_ms": {
+        "mean": 1519.1931833005583,
+        "sd": 69.3711491580237,
+        "median": 1500.1571244993102,
+        "min": 1426.8535410010372,
+        "max": 1649.1032079975412
+      }
+    }
+  },
+  "identical_outputs": true,
+  "raw": {
+    "cached": [
+      {
+        "stages": {
+          "interpreter": 37.55829099827679,
+          "imports": 1783.5528340001474,
+          "model_load": 379.4843750038126,
+          "fingerprint": 2.0886249985778704,
+          "prompt": 14.465165997535223,
+          "prefix": 7.52420900244033,
+          "save": 0.0,
+          "grammar": 507.3950409969257,
+          "first_token": 102.67400100201485
+        },
+        "spawn_to_first_token_ms": 2834.7425419997307,
+        "wall_check_ms": 2834.744292002142,
+        "source": "disk",
+        "read_ms": 7.3424999973212834,
+        "validate_ms": 0.10279100024490617,
+        "ttft_first_ms": 99.91254200213007,
+        "ttft_warm_ms": 63.951459000236355,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 29.159249999793246,
+          "imports": 1712.6383329996315,
+          "model_load": 383.0520829978923,
+          "fingerprint": 0.9551670009386726,
+          "prompt": 14.132709002296906,
+          "prefix": 7.337708000704879,
+          "save": 0.0,
+          "grammar": 506.2930829990364,
+          "first_token": 90.69720799743664
+        },
+        "spawn_to_first_token_ms": 2744.2655409977306,
+        "wall_check_ms": 2744.267915997625,
+        "source": "disk",
+        "read_ms": 7.1389999975508545,
+        "validate_ms": 0.1161660002253484,
+        "ttft_first_ms": 87.91075000044657,
+        "ttft_warm_ms": 63.844666998193134,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.94216700142715,
+          "imports": 1598.1779169997026,
+          "model_load": 369.7042500025418,
+          "fingerprint": 0.9434159983356949,
+          "prompt": 13.970541996968677,
+          "prefix": 7.306625000637723,
+          "save": 0.0,
+          "grammar": 517.2463750022871,
+          "first_token": 91.20579100272153
+        },
+        "spawn_to_first_token_ms": 2623.4970830046223,
+        "wall_check_ms": 2623.499500001344,
+        "source": "disk",
+        "read_ms": 7.115874999726657,
+        "validate_ms": 0.10920799832092598,
+        "ttft_first_ms": 88.37437499823864,
+        "ttft_warm_ms": 63.73029200040037,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.93966600295971,
+          "imports": 1625.1245839994226,
+          "model_load": 370.5566249991534,
+          "fingerprint": 0.9298750010202639,
+          "prompt": 13.779999997495906,
+          "prefix": 7.295458002772648,
+          "save": 0.0,
+          "grammar": 507.643166998605,
+          "first_token": 91.61958299955586
+        },
+        "spawn_to_first_token_ms": 2637.8889580009854,
+        "wall_check_ms": 2637.8907910002454,
+        "source": "disk",
+        "read_ms": 7.110333001037361,
+        "validate_ms": 0.10762499732663855,
+        "ttft_first_ms": 88.83320899985847,
+        "ttft_warm_ms": 63.504041001579026,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.42883400019491,
+          "imports": 1630.1733750005951,
+          "model_load": 391.210541001783,
+          "fingerprint": 0.967166997725144,
+          "prompt": 14.29587500024354,
+          "prefix": 7.440957997459918,
+          "save": 0.0,
+          "grammar": 515.0014589999046,
+          "first_token": 89.52174999649287
+        },
+        "spawn_to_first_token_ms": 2674.039958994399,
+        "wall_check_ms": 2674.041791997297,
+        "source": "disk",
+        "read_ms": 7.241500003146939,
+        "validate_ms": 0.11341599747538567,
+        "ttft_first_ms": 86.54166599808377,
+        "ttft_warm_ms": 65.9680839999055,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.718749999214197,
+          "imports": 1582.5786659988808,
+          "model_load": 370.29391700343695,
+          "fingerprint": 0.968541997281136,
+          "prompt": 14.19999999779975,
+          "prefix": 7.448457999998936,
+          "save": 0.0,
+          "grammar": 514.1654170001857,
+          "first_token": 87.38029100277345
+        },
+        "spawn_to_first_token_ms": 2602.754040999571,
+        "wall_check_ms": 2602.755915999296,
+        "source": "disk",
+        "read_ms": 7.249291000334779,
+        "validate_ms": 0.11900000026798807,
+        "ttft_first_ms": 84.65512499969918,
+        "ttft_warm_ms": 63.62683300176286,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.288957999786362,
+          "imports": 1590.9657920019527,
+          "model_load": 372.4849579994043,
+          "fingerprint": 0.9299999983340967,
+          "prompt": 13.99275000221678,
+          "prefix": 7.311166998988483,
+          "save": 0.0,
+          "grammar": 504.25800000084564,
+          "first_token": 92.13204200204927
+        },
+        "spawn_to_first_token_ms": 2603.3636670035776,
+        "wall_check_ms": 2603.365708004276,
+        "source": "disk",
+        "read_ms": 7.124833999114344,
+        "validate_ms": 0.1050000028044451,
+        "ttft_first_ms": 89.3653750026715,
+        "ttft_warm_ms": 63.76591599837411,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.416166000970406,
+          "imports": 1576.7432920001738,
+          "model_load": 368.5301250006887,
+          "fingerprint": 0.9242919986718334,
+          "prompt": 13.880916001653532,
+          "prefix": 7.270792000781512,
+          "save": 0.0,
+          "grammar": 506.9542079982057,
+          "first_token": 95.61037499952363
+        },
+        "spawn_to_first_token_ms": 2593.330166000669,
+        "wall_check_ms": 2593.3316250011558,
+        "source": "disk",
+        "read_ms": 7.086124998750165,
+        "validate_ms": 0.10879199908231385,
+        "ttft_first_ms": 92.75233399966964,
+        "ttft_warm_ms": 63.8026250016992,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.61870800127508,
+          "imports": 1598.7372499985213,
+          "model_load": 389.13816700005555,
+          "fingerprint": 0.9899579999910202,
+          "prompt": 14.345042000059038,
+          "prefix": 7.457291998434812,
+          "save": 0.0,
+          "grammar": 512.0522500001243,
+          "first_token": 91.87404200201854
+        },
+        "spawn_to_first_token_ms": 2640.2127090004797,
+        "wall_check_ms": 2640.214584000205,
+        "source": "disk",
+        "read_ms": 7.255917000293266,
+        "validate_ms": 0.11470800018287264,
+        "ttft_first_ms": 89.09254200261785,
+        "ttft_warm_ms": 66.68483300018124,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.08612499796436,
+          "imports": 1574.1118750011083,
+          "model_load": 386.6209989973868,
+          "fingerprint": 0.9825420020206366,
+          "prompt": 13.579541999206413,
+          "prefix": 7.253917003254173,
+          "save": 0.0,
+          "grammar": 502.6833749980142,
+          "first_token": 101.88800000105402
+        },
+        "spawn_to_first_token_ms": 2608.206375000009,
+        "wall_check_ms": 2608.208707999438,
+        "source": "disk",
+        "read_ms": 7.065583002258791,
+        "validate_ms": 0.11212499885004945,
+        "ttft_first_ms": 99.04070800257614,
+        "ttft_warm_ms": 70.8762909998768,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.855625000986038,
+          "imports": 1585.0507499999367,
+          "model_load": 381.16987499961397,
+          "fingerprint": 0.9675000001152512,
+          "prompt": 14.242000001104316,
+          "prefix": 7.30449999900884,
+          "save": 0.0,
+          "grammar": 511.10625000001164,
+          "first_token": 94.88908300045296
+        },
+        "spawn_to_first_token_ms": 2620.5855830012297,
+        "wall_check_ms": 2620.5875000014203,
+        "source": "disk",
+        "read_ms": 7.085334000294097,
+        "validate_ms": 0.12733299809042364,
+        "ttft_first_ms": 91.98458299943013,
+        "ttft_warm_ms": 76.91437500034226,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 26.133208000828745,
+          "imports": 1593.4936250014289,
+          "model_load": 370.18725099915173,
+          "fingerprint": 0.924457999644801,
+          "prompt": 14.425041001231875,
+          "prefix": 7.214249999378808,
+          "save": 0.0,
+          "grammar": 509.11658399854787,
+          "first_token": 105.22666700126138
+        },
+        "spawn_to_first_token_ms": 2626.721084001474,
+        "wall_check_ms": 2626.724167002976,
+        "source": "disk",
+        "read_ms": 7.022082998446422,
+        "validate_ms": 0.10725000174716115,
+        "ttft_first_ms": 102.18658300073002,
+        "ttft_warm_ms": 66.41637500069919,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.181957999942824,
+          "imports": 1603.481041998748,
+          "model_load": 369.7087079999619,
+          "fingerprint": 0.9488750001764856,
+          "prompt": 13.679583000339335,
+          "prefix": 7.229999999253778,
+          "save": 0.0,
+          "grammar": 498.83341700115125,
+          "first_token": 88.73100000346312
+        },
+        "spawn_to_first_token_ms": 2603.7945830030367,
+        "wall_check_ms": 2603.796458002762,
+        "source": "disk",
+        "read_ms": 7.040124997729436,
+        "validate_ms": 0.10741599908214994,
+        "ttft_first_ms": 85.93716700124787,
+        "ttft_warm_ms": 63.66329100274015,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.775291999801993,
+          "imports": 1621.2458329973742,
+          "model_load": 381.5249590006715,
+          "fingerprint": 0.9278750003431924,
+          "prompt": 14.569333001418272,
+          "prefix": 7.613082998432219,
+          "save": 0.0,
+          "grammar": 509.81112500085146,
+          "first_token": 109.17366599824163
+        },
+        "spawn_to_first_token_ms": 2666.6411659971345,
+        "wall_check_ms": 2666.643374996056,
+        "source": "disk",
+        "read_ms": 7.408290999592282,
+        "validate_ms": 0.12087499999324791,
+        "ttft_first_ms": 106.21033300049021,
+        "ttft_warm_ms": 72.03020900124102,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 26.44700000018929,
+          "imports": 1638.884666001104,
+          "model_load": 389.92208299896447,
+          "fingerprint": 0.9317920012108516,
+          "prompt": 14.136208999843802,
+          "prefix": 7.519666000007419,
+          "save": 0.0,
+          "grammar": 511.9304590007232,
+          "first_token": 98.9262509974651
+        },
+        "spawn_to_first_token_ms": 2688.698125999508,
+        "wall_check_ms": 2688.7004589989374,
+        "source": "disk",
+        "read_ms": 7.327667000936344,
+        "validate_ms": 0.11100000119768083,
+        "ttft_first_ms": 95.98729199933587,
+        "ttft_warm_ms": 69.7112499983632,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.285457998601487,
+          "imports": 1608.118125001056,
+          "model_load": 378.32191699999385,
+          "fingerprint": 0.9746249997988343,
+          "prompt": 14.226625000446802,
+          "prefix": 7.4358749989187345,
+          "save": 0.0,
+          "grammar": 514.7880000004079,
+          "first_token": 108.21575099907932
+        },
+        "spawn_to_first_token_ms": 2653.366375998303,
+        "wall_check_ms": 2653.3683339985146,
+        "source": "disk",
+        "read_ms": 7.239750000735512,
+        "validate_ms": 0.11387500126147643,
+        "ttft_first_ms": 105.49491699930513,
+        "ttft_warm_ms": 72.24674999815761,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 27.583541999774752,
+          "imports": 1579.3479999992996,
+          "model_load": 385.5997499995283,
+          "fingerprint": 0.9943330005626194,
+          "prompt": 14.434542001254158,
+          "prefix": 7.34720800028299,
+          "save": 0.0,
+          "grammar": 503.48391700026696,
+          "first_token": 88.83499999865307
+        },
+        "spawn_to_first_token_ms": 2607.6262919996225,
+        "wall_check_ms": 2607.6283330003207,
+        "source": "disk",
+        "read_ms": 7.123584000510164,
+        "validate_ms": 0.13708299957215786,
+        "ttft_first_ms": 86.10070800204994,
+        "ttft_warm_ms": 63.865041000099154,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 27.17491699877428,
+          "imports": 1621.416042002238,
+          "model_load": 372.19466700116755,
+          "fingerprint": 0.9814159966481384,
+          "prompt": 14.051333000679733,
+          "prefix": 7.3136669998348225,
+          "save": 0.0,
+          "grammar": 501.02999999944586,
+          "first_token": 105.26287399989087
+        },
+        "spawn_to_first_token_ms": 2649.4249159986794,
+        "wall_check_ms": 2649.42683299887,
+        "source": "disk",
+        "read_ms": 7.12345799911418,
+        "validate_ms": 0.10795900016091764,
+        "ttft_first_ms": 102.35487499812734,
+        "ttft_warm_ms": 70.22216699988348,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.96683300260338,
+          "imports": 1583.3596249976836,
+          "model_load": 374.0792919998057,
+          "fingerprint": 0.9251250012312084,
+          "prompt": 14.084792001085589,
+          "prefix": 7.246582998050144,
+          "save": 0.0,
+          "grammar": 506.15312500303844,
+          "first_token": 100.31120799976634
+        },
+        "spawn_to_first_token_ms": 2607.1265830032644,
+        "wall_check_ms": 2607.128375002503,
+        "source": "disk",
+        "read_ms": 7.057916001940612,
+        "validate_ms": 0.11162499868078157,
+        "ttft_first_ms": 97.59999999732827,
+        "ttft_warm_ms": 64.52587500098161,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.856749998230953,
+          "imports": 1603.9822090024245,
+          "model_load": 383.79758299925015,
+          "fingerprint": 0.9670420004113112,
+          "prompt": 13.745832999120466,
+          "prefix": 7.19941699935589,
+          "save": 0.0,
+          "grammar": 504.9575000011828,
+          "first_token": 91.86950000366778
+        },
+        "spawn_to_first_token_ms": 2630.375834003644,
+        "wall_check_ms": 2630.377875004342,
+        "source": "disk",
+        "read_ms": 7.016500003373949,
+        "validate_ms": 0.10479199772817083,
+        "ttft_first_ms": 88.95366600336274,
+        "ttft_warm_ms": 63.703542000439484,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      }
+    ],
+    "cold": [
+      {
+        "stages": {
+          "interpreter": 23.35812499950407,
+          "imports": 1595.8035000003292,
+          "model_load": 379.9423750024289,
+          "fingerprint": 0.9275419979530852,
+          "prompt": 14.138707996607991,
+          "prefix": 53.13666700021713,
+          "save": 0.0,
+          "grammar": 518.5666249999485,
+          "first_token": 98.62116699878243
+        },
+        "spawn_to_first_token_ms": 2684.4947089957714,
+        "wall_check_ms": 2684.4972089966177,
+        "source": "disk",
+        "read_ms": 52.942541999073,
+        "validate_ms": 0.11150000136694871,
+        "ttft_first_ms": 95.70012499898439,
+        "ttft_warm_ms": 63.93637499786564,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 29.417041998385685,
+          "imports": 1608.3352499990724,
+          "model_load": 381.13416700070957,
+          "fingerprint": 0.9454579994780943,
+          "prompt": 14.002542000525864,
+          "prefix": 53.72479099969496,
+          "save": 0.0,
+          "grammar": 513.2695419997617,
+          "first_token": 95.46991599927424
+        },
+        "spawn_to_first_token_ms": 2696.2987079969025,
+        "wall_check_ms": 2696.3005409961625,
+        "source": "disk",
+        "read_ms": 53.549000000202795,
+        "validate_ms": 0.10016600208473392,
+        "ttft_first_ms": 92.6644999999553,
+        "ttft_warm_ms": 64.19420900056139,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.90058299715747,
+          "imports": 1636.0822090027796,
+          "model_load": 369.83637499724864,
+          "fingerprint": 0.917749999644002,
+          "prompt": 13.671125001565088,
+          "prefix": 50.8538750000298,
+          "save": 0.0,
+          "grammar": 503.47120800142875,
+          "first_token": 91.9095829995058
+        },
+        "spawn_to_first_token_ms": 2690.642707999359,
+        "wall_check_ms": 2690.6450829992536,
+        "source": "disk",
+        "read_ms": 50.676082999416394,
+        "validate_ms": 0.10258300244458951,
+        "ttft_first_ms": 89.1557909999392,
+        "ttft_warm_ms": 64.55449999702978,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.05966600033571,
+          "imports": 1609.476083998743,
+          "model_load": 366.4686670017545,
+          "fingerprint": 0.918207999347942,
+          "prompt": 13.689750001503853,
+          "prefix": 52.754249998542946,
+          "save": 0.0,
+          "grammar": 517.3092500008352,
+          "first_token": 105.20216600343701
+        },
+        "spawn_to_first_token_ms": 2688.8780410045,
+        "wall_check_ms": 2688.8797910032736,
+        "source": "disk",
+        "read_ms": 52.56320899934508,
+        "validate_ms": 0.11525000081746839,
+        "ttft_first_ms": 102.2843329992611,
+        "ttft_warm_ms": 70.14899999921909,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.056417001702357,
+          "imports": 1589.5047499980137,
+          "model_load": 369.4699999978184,
+          "fingerprint": 0.9433750019525178,
+          "prompt": 14.236582999728853,
+          "prefix": 51.27162500139093,
+          "save": 0.0,
+          "grammar": 504.6337079984369,
+          "first_token": 87.1272090007551
+        },
+        "spawn_to_first_token_ms": 2641.2436669997987,
+        "wall_check_ms": 2641.2454590026755,
+        "source": "disk",
+        "read_ms": 51.08545799885178,
+        "validate_ms": 0.10637500236043707,
+        "ttft_first_ms": 84.4126670017431,
+        "ttft_warm_ms": 64.70970800000941,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.72529200167628,
+          "imports": 1590.0927080001566,
+          "model_load": 369.7538339984021,
+          "fingerprint": 0.9512910000921693,
+          "prompt": 13.853417000063928,
+          "prefix": 54.1605830003391,
+          "save": 0.0,
+          "grammar": 505.28120799936005,
+          "first_token": 94.3474999985483
+        },
+        "spawn_to_first_token_ms": 2653.1658329986385,
+        "wall_check_ms": 2653.167417000077,
+        "source": "disk",
+        "read_ms": 53.98037499981001,
+        "validate_ms": 0.10295899846823886,
+        "ttft_first_ms": 91.51879099954385,
+        "ttft_warm_ms": 64.4548330019461,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.600291999377077,
+          "imports": 1577.5162499994622,
+          "model_load": 365.871875997982,
+          "fingerprint": 0.9087910002563149,
+          "prompt": 13.909041001170408,
+          "prefix": 55.06375000186381,
+          "save": 0.0,
+          "grammar": 506.24599999719067,
+          "first_token": 98.04308300226694
+        },
+        "spawn_to_first_token_ms": 2642.1590829995694,
+        "wall_check_ms": 2642.16099999976,
+        "source": "disk",
+        "read_ms": 54.88870900080656,
+        "validate_ms": 0.0988749998214189,
+        "ttft_first_ms": 95.25470900189248,
+        "ttft_warm_ms": 70.69687500188593,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.248417001013877,
+          "imports": 1607.2776670007443,
+          "model_load": 390.9202080030809,
+          "fingerprint": 0.9504999979981221,
+          "prompt": 14.217374999134336,
+          "prefix": 55.46337499981746,
+          "save": 0.0,
+          "grammar": 521.0685419988295,
+          "first_token": 104.08108400224592
+        },
+        "spawn_to_first_token_ms": 2717.2271680028643,
+        "wall_check_ms": 2717.2287090033933,
+        "source": "disk",
+        "read_ms": 55.27566700038733,
+        "validate_ms": 0.10333300087950192,
+        "ttft_first_ms": 101.27162500066333,
+        "ttft_warm_ms": 70.49729199934518,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 22.713875001500128,
+          "imports": 1590.1341659991886,
+          "model_load": 378.749625004275,
+          "fingerprint": 0.960916997428285,
+          "prompt": 13.84279199919547,
+          "prefix": 54.76420799823245,
+          "save": 0.0,
+          "grammar": 499.64879199978895,
+          "first_token": 91.51899999778834
+        },
+        "spawn_to_first_token_ms": 2652.333374997397,
+        "wall_check_ms": 2652.3354159980954,
+        "source": "disk",
+        "read_ms": 54.58754199935356,
+        "validate_ms": 0.10012499842559919,
+        "ttft_first_ms": 88.78049999839277,
+        "ttft_warm_ms": 69.97470900023472,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 22.751999997126404,
+          "imports": 1600.816042002407,
+          "model_load": 380.30370799970115,
+          "fingerprint": 0.9296249991166405,
+          "prompt": 14.06170900008874,
+          "prefix": 55.981749999773456,
+          "save": 0.0,
+          "grammar": 514.8536660017271,
+          "first_token": 108.31574900294072
+        },
+        "spawn_to_first_token_ms": 2698.014249002881,
+        "wall_check_ms": 2698.016333000851,
+        "source": "disk",
+        "read_ms": 55.75787500129081,
+        "validate_ms": 0.13416699948720634,
+        "ttft_first_ms": 105.46516600152245,
+        "ttft_warm_ms": 70.20491599905654,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.02016700216336,
+          "imports": 1585.0608330001705,
+          "model_load": 370.42312500125263,
+          "fingerprint": 0.9377499991387594,
+          "prompt": 14.112166998529574,
+          "prefix": 59.709458000725135,
+          "save": 0.0,
+          "grammar": 504.9468750003143,
+          "first_token": 89.39133300009416
+        },
+        "spawn_to_first_token_ms": 2648.6017080023885,
+        "wall_check_ms": 2648.603625002579,
+        "source": "disk",
+        "read_ms": 59.53212500025984,
+        "validate_ms": 0.10320799992769025,
+        "ttft_first_ms": 86.60220800084062,
+        "ttft_warm_ms": 63.42641700030072,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.53933400081587,
+          "imports": 1599.0456250001444,
+          "model_load": 392.5471250004193,
+          "fingerprint": 0.9784579997358378,
+          "prompt": 14.100874999712687,
+          "prefix": 56.065458000375656,
+          "save": 0.0,
+          "grammar": 513.2871249988966,
+          "first_token": 92.0282090010005
+        },
+        "spawn_to_first_token_ms": 2691.592209001101,
+        "wall_check_ms": 2691.5942930027086,
+        "source": "disk",
+        "read_ms": 55.896000001666835,
+        "validate_ms": 0.09358399984193966,
+        "ttft_first_ms": 89.16300000055344,
+        "ttft_warm_ms": 63.85654200130375,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 22.590791999391513,
+          "imports": 1585.0004580024688,
+          "model_load": 376.71737499840674,
+          "fingerprint": 0.9552920018904842,
+          "prompt": 14.02162500016857,
+          "prefix": 52.060874997550854,
+          "save": 0.0,
+          "grammar": 504.7593750023225,
+          "first_token": 99.74841599614592
+        },
+        "spawn_to_first_token_ms": 2655.8542079983454,
+        "wall_check_ms": 2655.8562079990224,
+        "source": "disk",
+        "read_ms": 51.87350000051083,
+        "validate_ms": 0.1049999991664663,
+        "ttft_first_ms": 96.91262499836739,
+        "ttft_warm_ms": 71.98583300123573,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.058458999410504,
+          "imports": 1606.8375409995497,
+          "model_load": 387.95712500359514,
+          "fingerprint": 0.9166249983536545,
+          "prompt": 14.026666998688597,
+          "prefix": 54.29504200219526,
+          "save": 0.0,
+          "grammar": 512.521790999017,
+          "first_token": 101.4500000019325
+        },
+        "spawn_to_first_token_ms": 2703.0632500027423,
+        "wall_check_ms": 2703.065042001981,
+        "source": "disk",
+        "read_ms": 54.108041997096734,
+        "validate_ms": 0.10016700252890587,
+        "ttft_first_ms": 98.62983300263295,
+        "ttft_warm_ms": 74.08991700140177,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.232750001829118,
+          "imports": 1591.0130419979396,
+          "model_load": 387.0914580002136,
+          "fingerprint": 0.9915000009641517,
+          "prompt": 13.95987499927287,
+          "prefix": 52.54137500014622,
+          "save": 0.0,
+          "grammar": 510.2070829998411,
+          "first_token": 105.84066699811956
+        },
+        "spawn_to_first_token_ms": 2685.877749998326,
+        "wall_check_ms": 2685.8799170004204,
+        "source": "disk",
+        "read_ms": 52.353833001689054,
+        "validate_ms": 0.10520800060476176,
+        "ttft_first_ms": 103.02308300015284,
+        "ttft_warm_ms": 74.41862499763374,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.044292000326095,
+          "imports": 1636.173750001035,
+          "model_load": 399.5565000004717,
+          "fingerprint": 0.9404999982507434,
+          "prompt": 13.901665999583201,
+          "prefix": 52.31154200009769,
+          "save": 0.0,
+          "grammar": 529.5992499995918,
+          "first_token": 111.12370899718371
+        },
+        "spawn_to_first_token_ms": 2767.65120899654,
+        "wall_check_ms": 2767.6532919977035,
+        "source": "disk",
+        "read_ms": 52.127416001894744,
+        "validate_ms": 0.10070899952552281,
+        "ttft_first_ms": 108.26979199919151,
+        "ttft_warm_ms": 72.13408299867297,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 25.333083998702932,
+          "imports": 1611.3830829999642,
+          "model_load": 376.16308300130186,
+          "fingerprint": 0.9384999975736719,
+          "prompt": 13.811959001031937,
+          "prefix": 51.48670799826505,
+          "save": 0.0,
+          "grammar": 505.2083330010646,
+          "first_token": 93.69933300331468
+        },
+        "spawn_to_first_token_ms": 2678.024083001219,
+        "wall_check_ms": 2678.0260000014096,
+        "source": "disk",
+        "read_ms": 51.27462499876856,
+        "validate_ms": 0.13491700156009756,
+        "ttft_first_ms": 90.92262500053039,
+        "ttft_warm_ms": 64.4624999986263,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.021375000098487,
+          "imports": 1595.1776250003604,
+          "model_load": 371.739999998681,
+          "fingerprint": 0.9503750006842893,
+          "prompt": 13.744416999543319,
+          "prefix": 52.52583300170954,
+          "save": 0.0,
+          "grammar": 504.4459579985414,
+          "first_token": 90.39220799968462
+        },
+        "spawn_to_first_token_ms": 2651.997790999303,
+        "wall_check_ms": 2651.999874997273,
+        "source": "disk",
+        "read_ms": 52.35020799955237,
+        "validate_ms": 0.10000000111176632,
+        "ttft_first_ms": 87.57929199782666,
+        "ttft_warm_ms": 66.98037499882048,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.09783299663104,
+          "imports": 1603.3270000007178,
+          "model_load": 381.934959001228,
+          "fingerprint": 0.9711249986139592,
+          "prompt": 14.043875002244022,
+          "prefix": 53.01641599726281,
+          "save": 0.0,
+          "grammar": 513.6300420017506,
+          "first_token": 107.23070899985032
+        },
+        "spawn_to_first_token_ms": 2698.2519589982985,
+        "wall_check_ms": 2698.2542509977065,
+        "source": "disk",
+        "read_ms": 52.82991599960951,
+        "validate_ms": 0.10479200136614963,
+        "ttft_first_ms": 104.35358399990946,
+        "ttft_warm_ms": 73.08958299836377,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 23.807334000593983,
+          "imports": 1648.423124999681,
+          "model_load": 387.01491599931614,
+          "fingerprint": 0.9688339996500872,
+          "prompt": 14.2974160007725,
+          "prefix": 55.63741700098035,
+          "save": 0.0,
+          "grammar": 532.1736669975508,
+          "first_token": 113.10895899805473
+        },
+        "spawn_to_first_token_ms": 2775.4316679965996,
+        "wall_check_ms": 2775.4338339982496,
+        "source": "disk",
+        "read_ms": 55.44266700235312,
+        "validate_ms": 0.11287499728496186,
+        "ttft_first_ms": 110.22816699914983,
+        "ttft_warm_ms": 76.35191699955612,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      }
+    ],
+    "absent": [
+      {
+        "stages": {
+          "interpreter": 22.447416999057168,
+          "imports": 1653.049958000338,
+          "model_load": 376.159417002782,
+          "fingerprint": 0.9309579982073046,
+          "prompt": 14.196667001669994,
+          "prefix": 1406.810417000088,
+          "save": 33.89074999722652,
+          "grammar": 526.2225410006067,
+          "first_token": 112.96370800118893
+        },
+        "spawn_to_first_token_ms": 4146.6718330011645,
+        "wall_check_ms": 4146.673917002772,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 109.76600000140024,
+        "ttft_warm_ms": 79.64079099838273,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.619833001546795,
+          "imports": 1612.0273749984335,
+          "model_load": 373.1365419989743,
+          "fingerprint": 0.9385000012116507,
+          "prompt": 13.890750000427943,
+          "prefix": 1342.8696669980127,
+          "save": 39.69454100297298,
+          "grammar": 626.672457998211,
+          "first_token": 148.72662500056322
+        },
+        "spawn_to_first_token_ms": 4178.576291000354,
+        "wall_check_ms": 4178.596624999045,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 128.6993749999965,
+        "ttft_warm_ms": 68.9720420014055,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.24608300073305,
+          "imports": 1582.6226669996686,
+          "model_load": 371.1239170006593,
+          "fingerprint": 0.9472499987168703,
+          "prompt": 13.726707999012433,
+          "prefix": 1329.9475410021842,
+          "save": 31.07754200027557,
+          "grammar": 506.17220899948734,
+          "first_token": 96.90599999885308
+        },
+        "spawn_to_first_token_ms": 3953.7699169995904,
+        "wall_check_ms": 3953.7723749999714,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 94.04312499827938,
+        "ttft_warm_ms": 63.984458000049926,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.230958998785354,
+          "imports": 1572.963583003002,
+          "model_load": 369.19379199753166,
+          "fingerprint": 0.9380000010423828,
+          "prompt": 14.019875001395121,
+          "prefix": 1337.1331249982177,
+          "save": 32.28379099891754,
+          "grammar": 526.3190420009778,
+          "first_token": 123.61320900163264
+        },
+        "spawn_to_first_token_ms": 3997.695376001502,
+        "wall_check_ms": 3997.702876000403,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 120.43624999932945,
+        "ttft_warm_ms": 67.3956669998006,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.952582999598235,
+          "imports": 1582.4130830005743,
+          "model_load": 376.56479199722526,
+          "fingerprint": 0.9591670022928156,
+          "prompt": 14.033040999493096,
+          "prefix": 1336.8412499985425,
+          "save": 28.805459001887357,
+          "grammar": 517.7804160011874,
+          "first_token": 98.88641600264236
+        },
+        "spawn_to_first_token_ms": 3977.2362070034433,
+        "wall_check_ms": 3977.2382070004824,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 95.92829100074596,
+        "ttft_warm_ms": 71.8967499997234,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.547625001403503,
+          "imports": 1617.747791999136,
+          "model_load": 391.13095700304257,
+          "fingerprint": 0.9739589986565989,
+          "prompt": 13.741124999796739,
+          "prefix": 1424.7469160000037,
+          "save": 27.665042998705758,
+          "grammar": 509.8877909986186,
+          "first_token": 87.83187500375789
+        },
+        "spawn_to_first_token_ms": 4095.2730830031214,
+        "wall_check_ms": 4095.275000003312,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 85.0192079997214,
+        "ttft_warm_ms": 70.66304100226262,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.004625003115507,
+          "imports": 1619.7472919993743,
+          "model_load": 388.695290999749,
+          "fingerprint": 0.9672919986769557,
+          "prompt": 14.242459001252428,
+          "prefix": 1487.4355409992859,
+          "save": 52.7762919991801,
+          "grammar": 529.2543750001641,
+          "first_token": 153.71041700200294
+        },
+        "spawn_to_first_token_ms": 4267.833584002801,
+        "wall_check_ms": 4267.834959002357,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 150.51099999982398,
+        "ttft_warm_ms": 71.90449999689008,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.119666002050508,
+          "imports": 1601.6204169973207,
+          "model_load": 380.83833400378353,
+          "fingerprint": 0.9535829995002132,
+          "prompt": 17.137666000053287,
+          "prefix": 1398.4785829998145,
+          "save": 27.316042000165908,
+          "grammar": 517.194333999214,
+          "first_token": 99.51283299960778
+        },
+        "spawn_to_first_token_ms": 4064.1714580015105,
+        "wall_check_ms": 4064.173416001722,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 96.69579100227566,
+        "ttft_warm_ms": 65.45466600073269,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.734000001539243,
+          "imports": 1583.8795419986127,
+          "model_load": 367.2908330008795,
+          "fingerprint": 0.9967920013878029,
+          "prompt": 14.335082996694837,
+          "prefix": 1401.9434159999946,
+          "save": 30.066626000916585,
+          "grammar": 501.9250000004831,
+          "first_token": 95.03137500360026
+        },
+        "spawn_to_first_token_ms": 4016.2026670041087,
+        "wall_check_ms": 4016.204875002586,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 92.18129200235126,
+        "ttft_warm_ms": 64.64329200025531,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.11854100076016,
+          "imports": 1608.215416999883,
+          "model_load": 386.559833001229,
+          "fingerprint": 0.949624998611398,
+          "prompt": 14.327167002193164,
+          "prefix": 1439.6152080007596,
+          "save": 97.25041699857684,
+          "grammar": 523.4391249978216,
+          "first_token": 102.10254099729354
+        },
+        "spawn_to_first_token_ms": 4193.577873997128,
+        "wall_check_ms": 4193.579707000026,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 99.22199999709846,
+        "ttft_warm_ms": 77.20849999896018,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.994041999074398,
+          "imports": 1577.9520830001275,
+          "model_load": 374.7712500007765,
+          "fingerprint": 0.9463749993301462,
+          "prompt": 14.174208998156246,
+          "prefix": 1404.1797909994784,
+          "save": 29.77633400223567,
+          "grammar": 505.6068330013659,
+          "first_token": 98.14304199971957
+        },
+        "spawn_to_first_token_ms": 4026.5439590002643,
+        "wall_check_ms": 4026.546208999207,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 95.30795899991062,
+        "ttft_warm_ms": 66.08520800000406,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.77891600129078,
+          "imports": 1582.2460419985873,
+          "model_load": 369.6308750004391,
+          "fingerprint": 1.0880420013563707,
+          "prompt": 14.4552499987185,
+          "prefix": 1366.908333999163,
+          "save": 27.65416600232129,
+          "grammar": 520.2319999989413,
+          "first_token": 113.05887500202516
+        },
+        "spawn_to_first_token_ms": 4016.052500002843,
+        "wall_check_ms": 4016.0567500024626,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 110.02516699954867,
+        "ttft_warm_ms": 69.49137499759672,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.748458002344705,
+          "imports": 1588.1615839971346,
+          "model_load": 366.79616600304144,
+          "fingerprint": 0.9804999972402584,
+          "prompt": 14.03050000226358,
+          "prefix": 1346.9694999985222,
+          "save": 30.064917002164293,
+          "grammar": 558.5827079994488,
+          "first_token": 138.50499999898602
+        },
+        "spawn_to_first_token_ms": 4064.839333001146,
+        "wall_check_ms": 4064.8527500015916,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 134.87458400049945,
+        "ttft_warm_ms": 66.10283300324227,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 24.350000003323657,
+          "imports": 1616.9414999967557,
+          "model_load": 380.1391680026427,
+          "fingerprint": 0.9650409992900677,
+          "prompt": 14.24629100074526,
+          "prefix": 1466.4577920011652,
+          "save": 34.03208299641847,
+          "grammar": 527.4724590017286,
+          "first_token": 114.97033400155487
+        },
+        "spawn_to_first_token_ms": 4179.5746680036245,
+        "wall_check_ms": 4179.576959002588,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 111.35604199807858,
+        "ttft_warm_ms": 74.37004100211198,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.73749999908614,
+          "imports": 1600.341417000891,
+          "model_load": 382.0977910036163,
+          "fingerprint": 0.95054199846345,
+          "prompt": 14.217291998647852,
+          "prefix": 1454.8679170002288,
+          "save": 26.830082999367733,
+          "grammar": 516.4352079991659,
+          "first_token": 110.1539170012984
+        },
+        "spawn_to_first_token_ms": 4126.631667000765,
+        "wall_check_ms": 4126.633792002394,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 107.0415829999547,
+        "ttft_warm_ms": 73.82495800266042,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.436250000988366,
+          "imports": 1620.0003749981988,
+          "model_load": 390.0420000027225,
+          "fingerprint": 0.94508400070481,
+          "prompt": 14.198499997291947,
+          "prefix": 1509.3680419995508,
+          "save": 31.56354100065073,
+          "grammar": 534.1949169996951,
+          "first_token": 133.13087400092627
+        },
+        "spawn_to_first_token_ms": 4254.879583000729,
+        "wall_check_ms": 4254.881415999989,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 129.46987499890383,
+        "ttft_warm_ms": 72.92125000094529,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.891625001240755,
+          "imports": 1590.6696249985544,
+          "model_load": 366.079625000566,
+          "fingerprint": 0.9887080013868399,
+          "prompt": 14.048999997612555,
+          "prefix": 1328.4701250013313,
+          "save": 29.757749998680083,
+          "grammar": 516.0200000027544,
+          "first_token": 113.31870900176
+        },
+        "spawn_to_first_token_ms": 3980.2451670038863,
+        "wall_check_ms": 3980.247417002829,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 110.41229100010241,
+        "ttft_warm_ms": 67.03287500204169,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.765458000823855,
+          "imports": 1581.3592079975933,
+          "model_load": 371.8077510056901,
+          "fingerprint": 0.922707997233374,
+          "prompt": 14.229249998606974,
+          "prefix": 1348.3927079978457,
+          "save": 27.694167001754977,
+          "grammar": 506.5026250013034,
+          "first_token": 93.85833400301635
+        },
+        "spawn_to_first_token_ms": 3965.532209003868,
+        "wall_check_ms": 3965.533875001711,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 91.08808300152305,
+        "ttft_warm_ms": 64.07766699703643,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 20.946042001014575,
+          "imports": 1615.4206659994088,
+          "model_load": 384.8355839982105,
+          "fingerprint": 1.0005830008594785,
+          "prompt": 14.153167001495603,
+          "prefix": 1474.2209159994673,
+          "save": 43.34345899769687,
+          "grammar": 529.7077499999432,
+          "first_token": 174.88229199807392
+        },
+        "spawn_to_first_token_ms": 4258.51045899617,
+        "wall_check_ms": 4258.521624997229,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 170.9785839993856,
+        "ttft_warm_ms": 73.14129200312891,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "stages": {
+          "interpreter": 21.06820799963316,
+          "imports": 1595.9487500003888,
+          "model_load": 380.18512399867177,
+          "fingerprint": 0.9595840019755997,
+          "prompt": 14.311458999145543,
+          "prefix": 1454.4511249987409,
+          "save": 26.74404100253014,
+          "grammar": 524.4176669984881,
+          "first_token": 114.44937600026606
+        },
+        "spawn_to_first_token_ms": 4132.53533399984,
+        "wall_check_ms": 4132.5381669994385,
+        "source": "built",
+        "read_ms": 0.0,
+        "validate_ms": 0.0,
+        "ttft_first_ms": 111.48837500149966,
+        "ttft_warm_ms": 72.32204199681291,
+        "prefix_tokens": 1118,
+        "cached_tokens": 1118,
+        "output": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      }
+    ]
+  }
+}

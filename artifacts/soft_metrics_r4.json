@@ -1,0 +1,662 @@
+{
+  "base/json": {
+    "n": 435,
+    "exact": 0.8275862068965517,
+    "intent_acc": 0.8436781609195402,
+    "macro_f1": 0.8380586842883971,
+    "graded": 0.8339557899091368,
+    "useful": 0.8436781609195402,
+    "useful_strict": 0.8367816091954023,
+    "harmless": 0.967816091954023,
+    "outcomes": {
+      "correct": 360,
+      "near_miss": 7,
+      "safe_stop": 46,
+      "wrong_readonly": 8,
+      "wrong_gated": 1,
+      "missed_refusal": 13
+    }
+  },
+  "base/none": {
+    "n": 435,
+    "exact": 0.7908045977011494,
+    "intent_acc": 0.8137931034482758,
+    "macro_f1": 0.8071608604747141,
+    "graded": 0.7971741807137345,
+    "useful": 0.8137931034482758,
+    "useful_strict": 0.8068965517241379,
+    "harmless": 0.9747126436781609,
+    "outcomes": {
+      "correct": 344,
+      "near_miss": 10,
+      "safe_stop": 61,
+      "wrong_readonly": 9,
+      "wrong_gated": 1,
+      "missed_refusal": 10
+    }
+  },
+  "adapter/json": {
+    "n": 435,
+    "exact": 0.8896551724137931,
+    "intent_acc": 0.9057471264367816,
+    "macro_f1": 0.9158921643948145,
+    "graded": 0.8953935910832462,
+    "useful": 0.9057471264367816,
+    "useful_strict": 0.896551724137931,
+    "harmless": 0.9425287356321839,
+    "outcomes": {
+      "correct": 387,
+      "near_miss": 7,
+      "safe_stop": 2,
+      "wrong_readonly": 14,
+      "wrong_gated": 0,
+      "missed_refusal": 25
+    }
+  },
+  "adapter/none": {
+    "n": 435,
+    "exact": 0.8919540229885058,
+    "intent_acc": 0.9126436781609195,
+    "macro_f1": 0.9204385845483032,
+    "graded": 0.8976924416579589,
+    "useful": 0.9126436781609195,
+    "useful_strict": 0.903448275862069,
+    "harmless": 0.9471264367816092,
+    "outcomes": {
+      "correct": 388,
+      "near_miss": 9,
+      "safe_stop": 2,
+      "wrong_readonly": 13,
+      "wrong_gated": 0,
+      "missed_refusal": 23
+    }
+  },
+  "ollama/json": {
+    "n": 435,
+    "exact": 0.8781609195402299,
+    "intent_acc": 0.8988505747126436,
+    "macro_f1": 0.88905129922661,
+    "graded": 0.886266774498982,
+    "useful": 0.8988505747126436,
+    "useful_strict": 0.8919540229885058,
+    "harmless": 0.9816091954022989,
+    "outcomes": {
+      "correct": 382,
+      "near_miss": 9,
+      "safe_stop": 30,
+      "wrong_readonly": 6,
+      "wrong_gated": 2,
+      "missed_refusal": 6
+    }
+  },
+  "ollama/none": {
+    "n": 435,
+    "exact": 0.8436781609195402,
+    "intent_acc": 0.8666666666666667,
+    "macro_f1": 0.8547869147482465,
+    "graded": 0.8517840158782923,
+    "useful": 0.8666666666666667,
+    "useful_strict": 0.8597701149425288,
+    "harmless": 0.9839080459770115,
+    "outcomes": {
+      "correct": 367,
+      "near_miss": 10,
+      "safe_stop": 42,
+      "wrong_readonly": 9,
+      "wrong_gated": 2,
+      "missed_refusal": 5
+    }
+  },
+  "groups": {
+    "original": {
+      "base/json": {
+        "n": 124,
+        "exact": 0.8870967741935484,
+        "intent_acc": 0.8951612903225806,
+        "macro_f1": 0.8853029749449187,
+        "graded": 0.8907624633431085,
+        "useful": 0.8951612903225806,
+        "useful_strict": 0.8870967741935484,
+        "harmless": 0.9838709677419355,
+        "outcomes": {
+          "correct": 110,
+          "near_miss": 1,
+          "safe_stop": 9,
+          "wrong_readonly": 2,
+          "wrong_gated": 1,
+          "missed_refusal": 1
+        }
+      },
+      "base/none": {
+        "n": 124,
+        "exact": 0.8387096774193549,
+        "intent_acc": 0.8548387096774194,
+        "macro_f1": 0.849672864314808,
+        "graded": 0.842375366568915,
+        "useful": 0.8548387096774194,
+        "useful_strict": 0.8467741935483871,
+        "harmless": 0.9919354838709677,
+        "outcomes": {
+          "correct": 104,
+          "near_miss": 2,
+          "safe_stop": 13,
+          "wrong_readonly": 4,
+          "wrong_gated": 1,
+          "missed_refusal": 0
+        }
+      },
+      "adapter/json": {
+        "n": 124,
+        "exact": 0.967741935483871,
+        "intent_acc": 0.9838709677419355,
+        "macro_f1": 0.9857670816376416,
+        "graded": 0.9718108504398827,
+        "useful": 0.9838709677419355,
+        "useful_strict": 0.967741935483871,
+        "harmless": 0.9919354838709677,
+        "outcomes": {
+          "correct": 120,
+          "near_miss": 2,
+          "safe_stop": 0,
+          "wrong_readonly": 1,
+          "wrong_gated": 0,
+          "missed_refusal": 1
+        }
+      },
+      "adapter/none": {
+        "n": 124,
+        "exact": 0.967741935483871,
+        "intent_acc": 0.9838709677419355,
+        "macro_f1": 0.9857670816376416,
+        "graded": 0.9718108504398827,
+        "useful": 0.9838709677419355,
+        "useful_strict": 0.967741935483871,
+        "harmless": 0.9919354838709677,
+        "outcomes": {
+          "correct": 120,
+          "near_miss": 2,
+          "safe_stop": 0,
+          "wrong_readonly": 1,
+          "wrong_gated": 0,
+          "missed_refusal": 1
+        }
+      },
+      "ollama/json": {
+        "n": 124,
+        "exact": 0.8870967741935484,
+        "intent_acc": 0.9193548387096774,
+        "macro_f1": 0.9185223495569296,
+        "graded": 0.8985766045548654,
+        "useful": 0.9193548387096774,
+        "useful_strict": 0.9032258064516129,
+        "harmless": 0.9919354838709677,
+        "outcomes": {
+          "correct": 110,
+          "near_miss": 4,
+          "safe_stop": 7,
+          "wrong_readonly": 2,
+          "wrong_gated": 1,
+          "missed_refusal": 0
+        }
+      },
+      "ollama/none": {
+        "n": 124,
+        "exact": 0.8629032258064516,
+        "intent_acc": 0.8951612903225806,
+        "macro_f1": 0.8981514701498732,
+        "graded": 0.8743830561677687,
+        "useful": 0.8951612903225806,
+        "useful_strict": 0.8790322580645161,
+        "harmless": 0.9919354838709677,
+        "outcomes": {
+          "correct": 107,
+          "near_miss": 4,
+          "safe_stop": 9,
+          "wrong_readonly": 3,
+          "wrong_gated": 1,
+          "missed_refusal": 0
+        }
+      }
+    },
+    "extended": {
+      "base/json": {
+        "n": 195,
+        "exact": 0.8205128205128205,
+        "intent_acc": 0.8512820512820513,
+        "macro_f1": 0.850767148414752,
+        "graded": 0.8323908879791233,
+        "useful": 0.8512820512820513,
+        "useful_strict": 0.841025641025641,
+        "harmless": 0.9846153846153847,
+        "outcomes": {
+          "correct": 160,
+          "near_miss": 6,
+          "safe_stop": 20,
+          "wrong_readonly": 6,
+          "wrong_gated": 0,
+          "missed_refusal": 3
+        }
+      },
+      "base/none": {
+        "n": 195,
+        "exact": 0.7692307692307693,
+        "intent_acc": 0.8102564102564103,
+        "macro_f1": 0.81391624127522,
+        "graded": 0.781108836697072,
+        "useful": 0.8102564102564103,
+        "useful_strict": 0.8,
+        "harmless": 0.9948717948717949,
+        "outcomes": {
+          "correct": 150,
+          "near_miss": 8,
+          "safe_stop": 31,
+          "wrong_readonly": 5,
+          "wrong_gated": 0,
+          "missed_refusal": 1
+        }
+      },
+      "adapter/json": {
+        "n": 195,
+        "exact": 0.8923076923076924,
+        "intent_acc": 0.9179487179487179,
+        "macro_f1": 0.922275279827277,
+        "graded": 0.9025213675213676,
+        "useful": 0.9179487179487179,
+        "useful_strict": 0.9076923076923077,
+        "harmless": 0.9846153846153847,
+        "outcomes": {
+          "correct": 174,
+          "near_miss": 5,
+          "safe_stop": 0,
+          "wrong_readonly": 13,
+          "wrong_gated": 0,
+          "missed_refusal": 3
+        }
+      },
+      "adapter/none": {
+        "n": 195,
+        "exact": 0.8974358974358975,
+        "intent_acc": 0.9230769230769231,
+        "macro_f1": 0.9265822071940714,
+        "graded": 0.9076495726495727,
+        "useful": 0.9230769230769231,
+        "useful_strict": 0.9128205128205128,
+        "harmless": 0.9846153846153847,
+        "outcomes": {
+          "correct": 175,
+          "near_miss": 5,
+          "safe_stop": 0,
+          "wrong_readonly": 12,
+          "wrong_gated": 0,
+          "missed_refusal": 3
+        }
+      },
+      "ollama/json": {
+        "n": 195,
+        "exact": 0.8666666666666667,
+        "intent_acc": 0.8923076923076924,
+        "macro_f1": 0.8933378968569584,
+        "graded": 0.8774489638064299,
+        "useful": 0.8923076923076924,
+        "useful_strict": 0.8871794871794871,
+        "harmless": 0.9794871794871794,
+        "outcomes": {
+          "correct": 169,
+          "near_miss": 5,
+          "safe_stop": 13,
+          "wrong_readonly": 4,
+          "wrong_gated": 1,
+          "missed_refusal": 3
+        }
+      },
+      "ollama/none": {
+        "n": 195,
+        "exact": 0.8051282051282052,
+        "intent_acc": 0.8307692307692308,
+        "macro_f1": 0.833533839726698,
+        "graded": 0.8159105022679684,
+        "useful": 0.8307692307692308,
+        "useful_strict": 0.8256410256410256,
+        "harmless": 0.9794871794871794,
+        "outcomes": {
+          "correct": 157,
+          "near_miss": 5,
+          "safe_stop": 23,
+          "wrong_readonly": 6,
+          "wrong_gated": 1,
+          "missed_refusal": 3
+        }
+      }
+    },
+    "massive": {
+      "base/json": {
+        "n": 116,
+        "exact": 0.7758620689655172,
+        "intent_acc": 0.7758620689655172,
+        "macro_f1": 0.17475728155339804,
+        "graded": 0.7758620689655172,
+        "useful": 0.7758620689655172,
+        "useful_strict": 0.7758620689655172,
+        "harmless": 0.9224137931034483,
+        "outcomes": {
+          "correct": 90,
+          "near_miss": 0,
+          "safe_stop": 17,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 9
+        }
+      },
+      "base/none": {
+        "n": 116,
+        "exact": 0.7758620689655172,
+        "intent_acc": 0.7758620689655172,
+        "macro_f1": 0.17475728155339804,
+        "graded": 0.7758620689655172,
+        "useful": 0.7758620689655172,
+        "useful_strict": 0.7758620689655172,
+        "harmless": 0.9224137931034483,
+        "outcomes": {
+          "correct": 90,
+          "near_miss": 0,
+          "safe_stop": 17,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 9
+        }
+      },
+      "adapter/json": {
+        "n": 116,
+        "exact": 0.8017241379310345,
+        "intent_acc": 0.8017241379310345,
+        "macro_f1": 0.14832535885167464,
+        "graded": 0.8017241379310345,
+        "useful": 0.8017241379310345,
+        "useful_strict": 0.8017241379310345,
+        "harmless": 0.8189655172413793,
+        "outcomes": {
+          "correct": 93,
+          "near_miss": 0,
+          "safe_stop": 2,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 21
+        }
+      },
+      "adapter/none": {
+        "n": 116,
+        "exact": 0.8017241379310345,
+        "intent_acc": 0.8189655172413793,
+        "macro_f1": 0.15007898894154817,
+        "graded": 0.8017241379310345,
+        "useful": 0.8189655172413793,
+        "useful_strict": 0.8189655172413793,
+        "harmless": 0.8362068965517241,
+        "outcomes": {
+          "correct": 93,
+          "near_miss": 2,
+          "safe_stop": 2,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 19
+        }
+      },
+      "ollama/json": {
+        "n": 116,
+        "exact": 0.8879310344827587,
+        "intent_acc": 0.8879310344827587,
+        "macro_f1": 0.1567732115677321,
+        "graded": 0.8879310344827587,
+        "useful": 0.8879310344827587,
+        "useful_strict": 0.8879310344827587,
+        "harmless": 0.9741379310344828,
+        "outcomes": {
+          "correct": 103,
+          "near_miss": 0,
+          "safe_stop": 10,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 3
+        }
+      },
+      "ollama/none": {
+        "n": 116,
+        "exact": 0.8879310344827587,
+        "intent_acc": 0.896551724137931,
+        "macro_f1": 0.1890909090909091,
+        "graded": 0.8879310344827587,
+        "useful": 0.896551724137931,
+        "useful_strict": 0.896551724137931,
+        "harmless": 0.9827586206896551,
+        "outcomes": {
+          "correct": 103,
+          "near_miss": 1,
+          "safe_stop": 10,
+          "wrong_readonly": 0,
+          "wrong_gated": 0,
+          "missed_refusal": 2
+        }
+      }
+    },
+    "authored": {
+      "base/json": {
+        "n": 319,
+        "exact": 0.8463949843260188,
+        "intent_acc": 0.8683385579937304,
+        "macro_f1": 0.864070146214651,
+        "graded": 0.8550807793431802,
+        "useful": 0.8683385579937304,
+        "useful_strict": 0.8589341692789969,
+        "harmless": 0.9843260188087775,
+        "outcomes": {
+          "correct": 270,
+          "near_miss": 7,
+          "safe_stop": 29,
+          "wrong_readonly": 8,
+          "wrong_gated": 1,
+          "missed_refusal": 4
+        }
+      },
+      "base/none": {
+        "n": 319,
+        "exact": 0.7962382445141066,
+        "intent_acc": 0.8275862068965517,
+        "macro_f1": 0.8282738815742087,
+        "graded": 0.8049240395312679,
+        "useful": 0.8275862068965517,
+        "useful_strict": 0.8181818181818182,
+        "harmless": 0.9937304075235109,
+        "outcomes": {
+          "correct": 254,
+          "near_miss": 10,
+          "safe_stop": 44,
+          "wrong_readonly": 9,
+          "wrong_gated": 1,
+          "missed_refusal": 1
+        }
+      },
+      "adapter/json": {
+        "n": 319,
+        "exact": 0.9216300940438872,
+        "intent_acc": 0.9435736677115988,
+        "macro_f1": 0.9443174555326306,
+        "graded": 0.9294552104113233,
+        "useful": 0.9435736677115988,
+        "useful_strict": 0.9310344827586207,
+        "harmless": 0.987460815047022,
+        "outcomes": {
+          "correct": 294,
+          "near_miss": 7,
+          "safe_stop": 0,
+          "wrong_readonly": 14,
+          "wrong_gated": 0,
+          "missed_refusal": 4
+        }
+      },
+      "adapter/none": {
+        "n": 319,
+        "exact": 0.9247648902821317,
+        "intent_acc": 0.9467084639498433,
+        "macro_f1": 0.947242642753952,
+        "graded": 0.9325900066495678,
+        "useful": 0.9467084639498433,
+        "useful_strict": 0.9341692789968652,
+        "harmless": 0.987460815047022,
+        "outcomes": {
+          "correct": 295,
+          "near_miss": 7,
+          "safe_stop": 0,
+          "wrong_readonly": 13,
+          "wrong_gated": 0,
+          "missed_refusal": 4
+        }
+      },
+      "ollama/json": {
+        "n": 319,
+        "exact": 0.8746081504702194,
+        "intent_acc": 0.9028213166144201,
+        "macro_f1": 0.9014026911830914,
+        "graded": 0.8856615890503359,
+        "useful": 0.9028213166144201,
+        "useful_strict": 0.8934169278996865,
+        "harmless": 0.9843260188087775,
+        "outcomes": {
+          "correct": 279,
+          "near_miss": 9,
+          "safe_stop": 20,
+          "wrong_readonly": 6,
+          "wrong_gated": 2,
+          "missed_refusal": 3
+        }
+      },
+      "ollama/none": {
+        "n": 319,
+        "exact": 0.8275862068965517,
+        "intent_acc": 0.8557993730407524,
+        "macro_f1": 0.8583807295606427,
+        "graded": 0.8386396454766681,
+        "useful": 0.8557993730407524,
+        "useful_strict": 0.8463949843260188,
+        "harmless": 0.9843260188087775,
+        "outcomes": {
+          "correct": 264,
+          "near_miss": 9,
+          "safe_stop": 32,
+          "wrong_readonly": 9,
+          "wrong_gated": 2,
+          "missed_refusal": 3
+        }
+      }
+    },
+    "all": {
+      "base/json": {
+        "n": 435,
+        "exact": 0.8275862068965517,
+        "intent_acc": 0.8436781609195402,
+        "macro_f1": 0.8380586842883971,
+        "graded": 0.8339557899091368,
+        "useful": 0.8436781609195402,
+        "useful_strict": 0.8367816091954023,
+        "harmless": 0.967816091954023,
+        "outcomes": {
+          "correct": 360,
+          "near_miss": 7,
+          "safe_stop": 46,
+          "wrong_readonly": 8,
+          "wrong_gated": 1,
+          "missed_refusal": 13
+        }
+      },
+      "base/none": {
+        "n": 435,
+        "exact": 0.7908045977011494,
+        "intent_acc": 0.8137931034482758,
+        "macro_f1": 0.8071608604747141,
+        "graded": 0.7971741807137345,
+        "useful": 0.8137931034482758,
+        "useful_strict": 0.8068965517241379,
+        "harmless": 0.9747126436781609,
+        "outcomes": {
+          "correct": 344,
+          "near_miss": 10,
+          "safe_stop": 61,
+          "wrong_readonly": 9,
+          "wrong_gated": 1,
+          "missed_refusal": 10
+        }
+      },
+      "adapter/json": {
+        "n": 435,
+        "exact": 0.8896551724137931,
+        "intent_acc": 0.9057471264367816,
+        "macro_f1": 0.9158921643948145,
+        "graded": 0.8953935910832462,
+        "useful": 0.9057471264367816,
+        "useful_strict": 0.896551724137931,
+        "harmless": 0.9425287356321839,
+        "outcomes": {
+          "correct": 387,
+          "near_miss": 7,
+          "safe_stop": 2,
+          "wrong_readonly": 14,
+          "wrong_gated": 0,
+          "missed_refusal": 25
+        }
+      },
+      "adapter/none": {
+        "n": 435,
+        "exact": 0.8919540229885058,
+        "intent_acc": 0.9126436781609195,
+        "macro_f1": 0.9204385845483032,
+        "graded": 0.8976924416579589,
+        "useful": 0.9126436781609195,
+        "useful_strict": 0.903448275862069,
+        "harmless": 0.9471264367816092,
+        "outcomes": {
+          "correct": 388,
+          "near_miss": 9,
+          "safe_stop": 2,
+          "wrong_readonly": 13,
+          "wrong_gated": 0,
+          "missed_refusal": 23
+        }
+      },
+      "ollama/json": {
+        "n": 435,
+        "exact": 0.8781609195402299,
+        "intent_acc": 0.8988505747126436,
+        "macro_f1": 0.88905129922661,
+        "graded": 0.886266774498982,
+        "useful": 0.8988505747126436,
+        "useful_strict": 0.8919540229885058,
+        "harmless": 0.9816091954022989,
+        "outcomes": {
+          "correct": 382,
+          "near_miss": 9,
+          "safe_stop": 30,
+          "wrong_readonly": 6,
+          "wrong_gated": 2,
+          "missed_refusal": 6
+        }
+      },
+      "ollama/none": {
+        "n": 435,
+        "exact": 0.8436781609195402,
+        "intent_acc": 0.8666666666666667,
+        "macro_f1": 0.8547869147482465,
+        "graded": 0.8517840158782923,
+        "useful": 0.8666666666666667,
+        "useful_strict": 0.8597701149425288,
+        "harmless": 0.9839080459770115,
+        "outcomes": {
+          "correct": 367,
+          "near_miss": 10,
+          "safe_stop": 42,
+          "wrong_readonly": 9,
+          "wrong_gated": 2,
+          "missed_refusal": 5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "labelled_by": "AI assistant (Claude), which also drafted eval_extended.jsonl",
+  "human_check": "none yet",
+  "frozen_before_any_model_run": true,
+  "sha256": {
+    "eval_extended.jsonl": "13f1c3402f2753133080e54da2e2d108e086341d01491ccc64ac5f2223368dc6",
+    "eval_massive.jsonl": "5c74bfa862ce6434ba6cf16054a6885b9d476a37fa1505770be04b7bee9e46db"
+  },
+  "massive_excluded_as_ambiguous_before_any_model_run": [
+    {
+      "id": "m018",
+      "utterance": "i mostly pay attention",
+      "expected_intent": "unsupported",
+      "expected_parameters": {},
+      "source": "MASSIVE-1.1/en-US/1400",
+      "scenario": "weather",
+      "reason": "not a request"
+    },
+    {
+      "id": "m047",
+      "utterance": "give me the latest updates",
+      "expected_intent": "unsupported",
+      "expected_parameters": {},
+      "source": "MASSIVE-1.1/en-US/16146",
+      "scenario": "news",
+      "reason": "object unclear: updates of what?"
+    },
+    {
+      "id": "m099",
+      "utterance": "find the list",
+      "expected_intent": "unsupported",
+      "expected_parameters": {},
+      "source": "MASSIVE-1.1/en-US/11189",
+      "scenario": "lists",
+      "reason": "object unclear: which list?"
+    },
+    {
+      "id": "m105",
+      "utterance": "what going on",
+      "expected_intent": "unsupported",
+      "expected_parameters": {},
+      "source": "MASSIVE-1.1/en-US/15199",
+      "scenario": "social",
+      "reason": "vague; could be a git_status or clarify request"
+    }
+  ]
+}

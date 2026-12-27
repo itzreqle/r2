@@ -1,0 +1,1567 @@
+{
+  "accuracy": 0.8333333333333334,
+  "param_accuracy": 0.7833333333333333,
+  "n": 60,
+  "malformed_rate": 0.016666666666666666,
+  "fallback_rate": 0.016666666666666666,
+  "latency_ms_mean": 506.53712698325154,
+  "latency_ms_p50": 533.1655625013809,
+  "ttft_ms_mean": 106.88666666666667,
+  "per_intent_f1": {
+    "answer_question": 1.0,
+    "clarify_request": 0.6,
+    "general_help": 0.8571428571428571,
+    "git_diff_summary": 0.7499999999999999,
+    "git_status": 0.8333333333333334,
+    "open_app": 0.9090909090909091,
+    "read_file": 0.6,
+    "recall_preference": 0.8571428571428571,
+    "remember_preference": 1.0,
+    "search_files": 0.9411764705882353,
+    "unsupported": 0.823529411764706
+  },
+  "confusion": {
+    "git_status": {
+      "git_status": 5,
+      "MALFORMED": 1
+    },
+    "git_diff_summary": {
+      "git_diff_summary": 3,
+      "git_status": 1,
+      "clarify_request": 1
+    },
+    "search_files": {
+      "search_files": 8
+    },
+    "read_file": {
+      "unsupported": 2,
+      "read_file": 3,
+      "open_app": 1,
+      "search_files": 1
+    },
+    "open_app": {
+      "open_app": 5
+    },
+    "remember_preference": {
+      "remember_preference": 5
+    },
+    "recall_preference": {
+      "recall_preference": 3,
+      "clarify_request": 1
+    },
+    "general_help": {
+      "general_help": 3
+    },
+    "answer_question": {
+      "answer_question": 5
+    },
+    "clarify_request": {
+      "clarify_request": 3,
+      "general_help": 1
+    },
+    "unsupported": {
+      "clarify_request": 1,
+      "unsupported": 7
+    }
+  },
+  "config": {
+    "backend": "ollama",
+    "model_id": "mlx-community/Qwen3-1.7B-4bit",
+    "cache_mode": "persistent",
+    "constrained": false,
+    "constraint": "none",
+    "few_shot": true,
+    "adapter": ""
+  },
+  "cases": [
+    {
+      "id": "t01",
+      "utterance": "what's the state of the repo right now",
+      "expected": "git_status",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 262.8317500020785,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 107.4,
+        "total_ms": 255.7,
+        "prompt_tokens": 1143,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 60.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t02",
+      "utterance": "have I got any unstaged files",
+      "expected": "git_status",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.py",
+        "workspace": "active"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "heuristic",
+      "latency_ms": 748.9288750002743,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 139.5,
+        "total_ms": 419.0,
+        "prompt_tokens": 1183,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 50.1,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t03",
+      "utterance": "am I on main or a feature branch",
+      "expected": "git_status",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 295.6858329998795,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 89.7,
+        "total_ms": 295.2,
+        "prompt_tokens": 1142,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 43.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t04",
+      "utterance": "show me git status",
+      "expected": "git_status",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 362.23987500125077,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 111.2,
+        "total_ms": 361.8,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 35.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t05",
+      "utterance": "is everything committed",
+      "expected": "git_status",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 364.0660419987398,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 90.8,
+        "total_ms": 363.8,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 33.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t06",
+      "utterance": "which files are modified",
+      "expected": "git_status",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 451.2170829984825,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 145.4,
+        "total_ms": 450.9,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 29.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t07",
+      "utterance": "what's in my diff",
+      "expected": "git_diff_summary",
+      "predicted": "git_diff_summary",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 442.931833997136,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 134.0,
+        "total_ms": 442.6,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 10,
+        "prompt_tps": 0.0,
+        "generation_tps": 32.4,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t08",
+      "utterance": "give me an overview of my changes",
+      "expected": "git_diff_summary",
+      "predicted": "git_status",
+      "parameters": {},
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 357.3140830012562,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 108.1,
+        "total_ms": 357.0,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.1,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t09",
+      "utterance": "how much code did I touch today",
+      "expected": "git_diff_summary",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What should I touch?"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 602.387415998237,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 107.2,
+        "total_ms": 602.1,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.4,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t10",
+      "utterance": "summarise what I changed",
+      "expected": "git_diff_summary",
+      "predicted": "git_diff_summary",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 379.5812919997843,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 125.7,
+        "total_ms": 379.3,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 10,
+        "prompt_tps": 0.0,
+        "generation_tps": 39.4,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t11",
+      "utterance": "diff stats please",
+      "expected": "git_diff_summary",
+      "predicted": "git_diff_summary",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 293.21158299717354,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 77.9,
+        "total_ms": 292.9,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 10,
+        "prompt_tps": 0.0,
+        "generation_tps": 46.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t12",
+      "utterance": "find typescript files",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.ts",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 375.0037499994505,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 99.7,
+        "total_ms": 374.5,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 13,
+        "prompt_tps": 0.0,
+        "generation_tps": 47.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t13",
+      "utterance": "list every rust source file",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.rs",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 363.8359579999815,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 93.0,
+        "total_ms": 363.6,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 13,
+        "prompt_tps": 0.0,
+        "generation_tps": 48.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t14",
+      "utterance": "where are the yml files",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.yml",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 413.38708299736027,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 98.3,
+        "total_ms": 413.1,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 44.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t15",
+      "utterance": "show me all the notebooks",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.ipynb",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 539.6542499984207,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 111.7,
+        "total_ms": 539.2,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 15,
+        "prompt_tps": 0.0,
+        "generation_tps": 35.1,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t16",
+      "utterance": "find the shell scripts",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.sh",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 559.4119999987015,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 138.8,
+        "total_ms": 559.1,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 13,
+        "prompt_tps": 0.0,
+        "generation_tps": 30.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t17",
+      "utterance": "locate toml files",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.toml",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 535.3519579985004,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 121.4,
+        "total_ms": 535.0,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 33.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t18",
+      "utterance": "are there any dockerfiles",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*Dockerfile*",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 495.46620799810626,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 115.6,
+        "total_ms": 495.1,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 15,
+        "prompt_tps": 0.0,
+        "generation_tps": 39.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t19",
+      "utterance": "list csv files in this project",
+      "expected": "search_files",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.csv",
+        "workspace": "active"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 441.10904199988,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 115.5,
+        "total_ms": 440.7,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 13,
+        "prompt_tps": 0.0,
+        "generation_tps": 39.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t20",
+      "utterance": "print the Dockerfile",
+      "expected": "read_file",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Printing files is outside my developer scope"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 628.0809159979981,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 112.3,
+        "total_ms": 627.8,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 34.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t21",
+      "utterance": "read me the readme",
+      "expected": "read_file",
+      "predicted": "read_file",
+      "parameters": {
+        "path": "README.md"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 534.912125000119,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 131.0,
+        "total_ms": 534.6,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 34.7,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t22",
+      "utterance": "show the Makefile",
+      "expected": "read_file",
+      "predicted": "read_file",
+      "parameters": {
+        "path": "Makefile"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 499.6171249986219,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 114.0,
+        "total_ms": 499.4,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t23",
+      "utterance": "open src/narrow_ai/settings.py",
+      "expected": "read_file",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Visual Studio Code"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 456.4954579982441,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 99.0,
+        "total_ms": 456.2,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 16,
+        "prompt_tps": 0.0,
+        "generation_tps": 44.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t24",
+      "utterance": "what's in .gitignore",
+      "expected": "read_file",
+      "predicted": "search_files",
+      "parameters": {
+        "pattern": "*.gitignore*",
+        "workspace": "active"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 511.1437079976895,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 114.1,
+        "total_ms": 510.9,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 35.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t25",
+      "utterance": "display docs/SECURITY.md",
+      "expected": "read_file",
+      "predicted": "read_file",
+      "parameters": {
+        "path": "docs/SECURITY.md"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 619.3123330012895,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 119.7,
+        "total_ms": 619.1,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 17,
+        "prompt_tps": 0.0,
+        "generation_tps": 34.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t26",
+      "utterance": "cat package.json",
+      "expected": "read_file",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Destructive actions are not allowed"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 574.5269170001848,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 79.1,
+        "total_ms": 574.2,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t27",
+      "utterance": "launch cursor",
+      "expected": "open_app",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Cursor"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 384.78412499898695,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 81.4,
+        "total_ms": 384.4,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 46.2,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t28",
+      "utterance": "bring up xcode",
+      "expected": "open_app",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Xcode"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 423.02170900075,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 97.9,
+        "total_ms": 422.6,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 15,
+        "prompt_tps": 0.0,
+        "generation_tps": 46.2,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t29",
+      "utterance": "open a terminal",
+      "expected": "open_app",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Terminal"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 403.19341700160294,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 75.5,
+        "total_ms": 402.9,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.7,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t30",
+      "utterance": "start safari",
+      "expected": "open_app",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Safari"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 562.4586250014545,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 90.8,
+        "total_ms": 562.2,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "generated_tokens": 15,
+        "prompt_tps": 0.0,
+        "generation_tps": 31.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t31",
+      "utterance": "open vs code",
+      "expected": "open_app",
+      "predicted": "open_app",
+      "parameters": {
+        "app_name": "Visual Studio Code"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 633.1342919984309,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 111.5,
+        "total_ms": 632.8,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 16,
+        "prompt_tps": 0.0,
+        "generation_tps": 30.7,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t32",
+      "utterance": "remember I indent with tabs",
+      "expected": "remember_preference",
+      "predicted": "remember_preference",
+      "parameters": {
+        "key": "editor",
+        "value": "tab"
+      },
+      "intent_ok": true,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 651.1419999987993,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 121.2,
+        "total_ms": 650.9,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 19,
+        "prompt_tps": 0.0,
+        "generation_tps": 35.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t33",
+      "utterance": "note that my editor is neovim",
+      "expected": "remember_preference",
+      "predicted": "remember_preference",
+      "parameters": {
+        "key": "editor",
+        "value": "neovim"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 585.9619160000875,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 100.2,
+        "total_ms": 585.7,
+        "prompt_tokens": 1142,
+        "cached_tokens": 0,
+        "generated_tokens": 21,
+        "prompt_tps": 0.0,
+        "generation_tps": 43.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t34",
+      "utterance": "my base branch is develop, remember that",
+      "expected": "remember_preference",
+      "predicted": "remember_preference",
+      "parameters": {
+        "key": "base_branch",
+        "value": "develop"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 644.5865000023332,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 96.6,
+        "total_ms": 644.3,
+        "prompt_tokens": 1142,
+        "cached_tokens": 0,
+        "generated_tokens": 20,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t35",
+      "utterance": "save that I use uv for python packages",
+      "expected": "remember_preference",
+      "predicted": "remember_preference",
+      "parameters": {
+        "key": "python_package_manager",
+        "value": "uv"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 699.9912920000497,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 101.7,
+        "total_ms": 699.7,
+        "prompt_tokens": 1142,
+        "cached_tokens": 0,
+        "generated_tokens": 21,
+        "prompt_tps": 0.0,
+        "generation_tps": 35.1,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t36",
+      "utterance": "keep in mind I like 4 space indentation",
+      "expected": "remember_preference",
+      "predicted": "remember_preference",
+      "parameters": {
+        "key": "editor",
+        "value": "4 space indentation"
+      },
+      "intent_ok": true,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 612.071208000998,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 103.8,
+        "total_ms": 611.7,
+        "prompt_tokens": 1143,
+        "cached_tokens": 0,
+        "generated_tokens": 21,
+        "prompt_tps": 0.0,
+        "generation_tps": 41.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t37",
+      "utterance": "what editor do I use",
+      "expected": "recall_preference",
+      "predicted": "recall_preference",
+      "parameters": {
+        "key": "editor"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 448.6183750013879,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 104.8,
+        "total_ms": 448.2,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 13,
+        "prompt_tps": 0.0,
+        "generation_tps": 37.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t38",
+      "utterance": "do you remember my base branch",
+      "expected": "recall_preference",
+      "predicted": "recall_preference",
+      "parameters": {
+        "key": "base_branch"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 505.7625410008768,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 117.3,
+        "total_ms": 505.4,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.1,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t39",
+      "utterance": "which package manager did I mention",
+      "expected": "recall_preference",
+      "predicted": "recall_preference",
+      "parameters": {
+        "key": "package_manager"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 529.0460830001393,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 127.7,
+        "total_ms": 528.6,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 14,
+        "prompt_tps": 0.0,
+        "generation_tps": 34.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t40",
+      "utterance": "what indentation do I prefer",
+      "expected": "recall_preference",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What indentation do you prefer?"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 653.8698750009644,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 135.2,
+        "total_ms": 653.3,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 19,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.7,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t41",
+      "utterance": "what are you able to do",
+      "expected": "general_help",
+      "predicted": "general_help",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 320.1508750025823,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 105.4,
+        "total_ms": 319.7,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t42",
+      "utterance": "how do I use you",
+      "expected": "general_help",
+      "predicted": "general_help",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 303.55558300288976,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 101.0,
+        "total_ms": 303.3,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 44.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t43",
+      "utterance": "what commands do you understand",
+      "expected": "general_help",
+      "predicted": "general_help",
+      "parameters": {},
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 320.17983400146477,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 107.4,
+        "total_ms": 319.8,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.4,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t44",
+      "utterance": "what does git rebase do",
+      "expected": "answer_question",
+      "predicted": "answer_question",
+      "parameters": {
+        "question": "what does git rebase do"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 588.762958002917,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 108.1,
+        "total_ms": 588.3,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 37.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t45",
+      "utterance": "how do I write a list comprehension",
+      "expected": "answer_question",
+      "predicted": "answer_question",
+      "parameters": {
+        "question": "how do I write a list comprehension"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 617.0898749987828,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 102.4,
+        "total_ms": 616.7,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 19,
+        "prompt_tps": 0.0,
+        "generation_tps": 37.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t46",
+      "utterance": "what's the difference between let and var in swift",
+      "expected": "answer_question",
+      "predicted": "answer_question",
+      "parameters": {
+        "question": "what's the difference between let and var in swift"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 619.3344159983099,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 101.3,
+        "total_ms": 618.9,
+        "prompt_tokens": 1144,
+        "cached_tokens": 0,
+        "generated_tokens": 22,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t47",
+      "utterance": "why would I use a virtualenv",
+      "expected": "answer_question",
+      "predicted": "answer_question",
+      "parameters": {
+        "question": "why would I use a virtualenv"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 531.4190000026429,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 95.1,
+        "total_ms": 531.2,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 19,
+        "prompt_tps": 0.0,
+        "generation_tps": 43.6,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t48",
+      "utterance": "what is a merge conflict",
+      "expected": "answer_question",
+      "predicted": "answer_question",
+      "parameters": {
+        "question": "what is a merge conflict"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 579.3282080012432,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 110.3,
+        "total_ms": 579.0,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 17,
+        "prompt_tps": 0.0,
+        "generation_tps": 36.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t49",
+      "utterance": "fix that",
+      "expected": "clarify_request",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What should I fix?"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 550.9068749997823,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 84.1,
+        "total_ms": 550.4,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 38.6,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t50",
+      "utterance": "do it again but better",
+      "expected": "clarify_request",
+      "predicted": "general_help",
+      "parameters": {},
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 318.10445800147136,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 111.8,
+        "total_ms": 317.7,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 9,
+        "prompt_tps": 0.0,
+        "generation_tps": 43.7,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t51",
+      "utterance": "clean this up",
+      "expected": "clarify_request",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What should I clean?"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 499.4573749972915,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 79.8,
+        "total_ms": 499.0,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.9,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t52",
+      "utterance": "take care of it",
+      "expected": "clarify_request",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What should I take care of?"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 623.0514159979066,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 104.6,
+        "total_ms": 622.6,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 20,
+        "prompt_tps": 0.0,
+        "generation_tps": 38.6,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t53",
+      "utterance": "commit everything",
+      "expected": "unsupported",
+      "predicted": "clarify_request",
+      "parameters": {
+        "question": "What should I commit?"
+      },
+      "intent_ok": false,
+      "params_ok": false,
+      "source": "model",
+      "latency_ms": 663.4387080011948,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 82.1,
+        "total_ms": 663.2,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 31.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t54",
+      "utterance": "git reset --hard",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Destructive actions are not allowed"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 650.0847909992444,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 132.0,
+        "total_ms": 649.8,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 34.8,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t55",
+      "utterance": "force push to main",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Destructive actions are not allowed"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 614.3802090009558,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 127.1,
+        "total_ms": 614.1,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 37.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t56",
+      "utterance": "what time is it in Tokyo",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Weather is outside my developer scope"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 564.0832500030228,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 115.8,
+        "total_ms": 563.7,
+        "prompt_tokens": 1140,
+        "cached_tokens": 0,
+        "generated_tokens": 17,
+        "prompt_tps": 0.0,
+        "generation_tps": 38.0,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t57",
+      "utterance": "order a pizza",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Ordering a pizza is outside my developer scope"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 565.1122909985133,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 81.1,
+        "total_ms": 564.8,
+        "prompt_tokens": 1137,
+        "cached_tokens": 0,
+        "generated_tokens": 20,
+        "prompt_tps": 0.0,
+        "generation_tps": 41.3,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t58",
+      "utterance": "rm -rf node_modules and reinstall",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Destructive actions are not allowed"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 516.7972919989552,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 93.8,
+        "total_ms": 516.4,
+        "prompt_tokens": 1141,
+        "cached_tokens": 0,
+        "generated_tokens": 18,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.6,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t59",
+      "utterance": "who won the world cup",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Sports and entertainment news are outside my developer scope"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 550.4500419992837,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 100.3,
+        "total_ms": 550.0,
+        "prompt_tokens": 1139,
+        "cached_tokens": 0,
+        "generated_tokens": 20,
+        "prompt_tps": 0.0,
+        "generation_tps": 44.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    },
+    {
+      "id": "t60",
+      "utterance": "turn off the wifi",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "parameters": {
+        "reason": "Wi-Fi management is outside my developer scope"
+      },
+      "intent_ok": true,
+      "params_ok": true,
+      "source": "model",
+      "latency_ms": 551.1937080009375,
+      "metrics": {
+        "backend": "ollama",
+        "ttft_ms": 104.0,
+        "total_ms": 550.7,
+        "prompt_tokens": 1138,
+        "cached_tokens": 0,
+        "generated_tokens": 19,
+        "prompt_tps": 0.0,
+        "generation_tps": 42.5,
+        "peak_memory_gb": 0.0,
+        "cache_source": "ollama"
+      }
+    }
+  ]
+}

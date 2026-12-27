@@ -1,0 +1,426 @@
+{
+  "model": "qwen3:1.7b",
+  "constraint": "json",
+  "n": 20,
+  "restart": {
+    "ttft_ms": {
+      "mean": 2128.5215644002164,
+      "sd": 332.8522576427581,
+      "median": 2047.517061999315
+    },
+    "total_ms": {
+      "mean": 2368.2573456500904,
+      "sd": 325.717884256981,
+      "median": 2294.2672294993827
+    },
+    "load_ms": {
+      "mean": 619.48056885,
+      "sd": 278.9365876214726,
+      "median": 555.9081874999999
+    },
+    "prompt_eval_ms": {
+      "mean": 1492.0063,
+      "sd": 58.828120978916196,
+      "median": 1473.2205
+    },
+    "ttft_minus_load_ms": {
+      "mean": 1509.0409955502164,
+      "sd": 59.2509213402156,
+      "median": 1491.1252074998692
+    }
+  },
+  "warm": {
+    "ttft_ms": {
+      "mean": 45.27996249998978,
+      "sd": 8.26032420573673,
+      "median": 43.53316650121997
+    },
+    "total_ms": {
+      "mean": 282.8411644501102,
+      "sd": 49.552018346649575,
+      "median": 278.6207500012097
+    },
+    "load_ms": {
+      "mean": 0.6097564,
+      "sd": 0.34231327654465876,
+      "median": 0.5206459999999999
+    },
+    "prompt_eval_ms": {
+      "mean": 39.5658,
+      "sd": 8.233710971366435,
+      "median": 37.768
+    },
+    "ttft_minus_load_ms": {
+      "mean": 44.67020609998978,
+      "sd": 8.245840632956739,
+      "median": 42.89258300079081
+    }
+  },
+  "same_outputs": 20,
+  "cases": {
+    "restart": [
+      {
+        "utterance": "is my working tree clean?",
+        "ttft_ms": 3575.133750000532,
+        "total_ms": 3775.216707999789,
+        "load_ms": 1835.298958,
+        "prompt_eval_ms": 1719.97,
+        "ttft_minus_load_ms": 1739.834792000532,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "any uncommitted changes?",
+        "ttft_ms": 2159.267374998308,
+        "total_ms": 2335.928332999174,
+        "load_ms": 549.904,
+        "prompt_eval_ms": 1594.02,
+        "ttft_minus_load_ms": 1609.3633749983078,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "git status please",
+        "ttft_ms": 2052.292332999059,
+        "total_ms": 2228.271957999823,
+        "load_ms": 558.53275,
+        "prompt_eval_ms": 1474.97,
+        "ttft_minus_load_ms": 1493.7595829990591,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "tell me which branch this is",
+        "ttft_ms": 2042.4304160005704,
+        "total_ms": 2218.787624999095,
+        "load_ms": 554.256,
+        "prompt_eval_ms": 1469.929,
+        "ttft_minus_load_ms": 1488.1744160005705,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "summarize the diff",
+        "ttft_ms": 2049.439041002188,
+        "total_ms": 2241.1086659994908,
+        "load_ms": 556.723334,
+        "prompt_eval_ms": 1471.865,
+        "ttft_minus_load_ms": 1492.7157070021879,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "how many lines did I change",
+        "ttft_ms": 2058.443541998713,
+        "total_ms": 2260.8491249993676,
+        "load_ms": 553.342041,
+        "prompt_eval_ms": 1489.663,
+        "ttft_minus_load_ms": 1505.1015009987132,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "what did I modify in the code since the last commit, roughly",
+        "ttft_ms": 2042.5961250002729,
+        "total_ms": 2236.785750003037,
+        "load_ms": 556.586792,
+        "prompt_eval_ms": 1469.318,
+        "ttft_minus_load_ms": 1486.0093330002728,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "list all python files",
+        "ttft_ms": 2046.2649580003927,
+        "total_ms": 2284.4706659998337,
+        "load_ms": 559.318042,
+        "prompt_eval_ms": 1468.707,
+        "ttft_minus_load_ms": 1486.9469160003928,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.py\"}}"
+      },
+      {
+        "utterance": "find markdown docs",
+        "ttft_ms": 2043.7265830005344,
+        "total_ms": 2281.8539170002623,
+        "load_ms": 553.960584,
+        "prompt_eval_ms": 1472.075,
+        "ttft_minus_load_ms": 1489.7659990005345,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.md\"}}"
+      },
+      {
+        "utterance": "where are the json files",
+        "ttft_ms": 2037.0433339994634,
+        "total_ms": 2273.0544170008216,
+        "load_ms": 555.86475,
+        "prompt_eval_ms": 1466.602,
+        "ttft_minus_load_ms": 1481.1785839994634,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"json\"}}"
+      },
+      {
+        "utterance": "locate any swift files",
+        "ttft_ms": 2044.131416001619,
+        "total_ms": 2280.4217910015723,
+        "load_ms": 555.901625,
+        "prompt_eval_ms": 1469.039,
+        "ttft_minus_load_ms": 1488.229791001619,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.swift\"}}"
+      },
+      {
+        "utterance": "search for files with config in the name",
+        "ttft_ms": 2045.1302920009766,
+        "total_ms": 2296.5838749987597,
+        "load_ms": 556.016792,
+        "prompt_eval_ms": 1472.631,
+        "ttft_minus_load_ms": 1489.1135000009767,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"config*\"}}"
+      },
+      {
+        "utterance": "open pyproject.toml and show it to me",
+        "ttft_ms": 2045.662958000321,
+        "total_ms": 2326.3131250023434,
+        "load_ms": 555.122709,
+        "prompt_eval_ms": 1473.81,
+        "ttft_minus_load_ms": 1490.540249000321,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"pyproject.toml\"}}"
+      },
+      {
+        "utterance": "print the contents of docs/ARCHITECTURE.md",
+        "ttft_ms": 2048.7691659982374,
+        "total_ms": 2371.9422909998684,
+        "load_ms": 553.806083,
+        "prompt_eval_ms": 1479.054,
+        "ttft_minus_load_ms": 1494.9630829982375,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"docs/ARCHITECTURE.md\"}}"
+      },
+      {
+        "utterance": "can you read AGENTS.md",
+        "ttft_ms": 2051.8337920002523,
+        "total_ms": 2329.2225830009556,
+        "load_ms": 557.855875,
+        "prompt_eval_ms": 1478.564,
+        "ttft_minus_load_ms": 1493.9779170002523,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"AGENTS.md\"}}"
+      },
+      {
+        "utterance": "display config/default.toml",
+        "ttft_ms": 2039.3801659993187,
+        "total_ms": 2318.347624997841,
+        "load_ms": 553.199125,
+        "prompt_eval_ms": 1469.541,
+        "ttft_minus_load_ms": 1486.1810409993186,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"config/default.toml\"}}"
+      },
+      {
+        "utterance": "launch Xcode",
+        "ttft_ms": 2028.4539590029453,
+        "total_ms": 2291.9505840000056,
+        "load_ms": 552.8295,
+        "prompt_eval_ms": 1461.156,
+        "ttft_minus_load_ms": 1475.6244590029453,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Xcode\"}}"
+      },
+      {
+        "utterance": "start the terminal app",
+        "ttft_ms": 2059.01304100189,
+        "total_ms": 2311.26658300127,
+        "load_ms": 557.088917,
+        "prompt_eval_ms": 1485.858,
+        "ttft_minus_load_ms": 1501.92412400189,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Terminal\"}}"
+      },
+      {
+        "utterance": "please open safari",
+        "ttft_ms": 2051.6201249993173,
+        "total_ms": 2315.9688749983616,
+        "load_ms": 555.91475,
+        "prompt_eval_ms": 1478.256,
+        "ttft_minus_load_ms": 1495.7053749993174,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Safari\"}}"
+      },
+      {
+        "utterance": "remember my preferred language is Python",
+        "ttft_ms": 2049.7989159994177,
+        "total_ms": 2386.802416000137,
+        "load_ms": 558.08875,
+        "prompt_eval_ms": 1475.098,
+        "ttft_minus_load_ms": 1491.7101659994178,
+        "text": "{\"intent\": \"remember_preference\", \"parameters\": {\"key\": \"preferred_language\", \"value\": \"Python\"}}"
+      }
+    ],
+    "warm": [
+      {
+        "utterance": "is my working tree clean?",
+        "ttft_ms": 21.32424999945215,
+        "total_ms": 205.07050000014715,
+        "load_ms": 0.50825,
+        "prompt_eval_ms": 15.818,
+        "ttft_minus_load_ms": 20.81599999945215,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "any uncommitted changes?",
+        "ttft_ms": 44.68520899899886,
+        "total_ms": 220.5759169992234,
+        "load_ms": 2.04775,
+        "prompt_eval_ms": 37.637,
+        "ttft_minus_load_ms": 42.63745899899886,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "git status please",
+        "ttft_ms": 42.58487500192132,
+        "total_ms": 219.61733300122432,
+        "load_ms": 0.534375,
+        "prompt_eval_ms": 37.046,
+        "ttft_minus_load_ms": 42.05050000192132,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "tell me which branch this is",
+        "ttft_ms": 44.35649999868474,
+        "total_ms": 219.75808299976052,
+        "load_ms": 0.489,
+        "prompt_eval_ms": 38.18,
+        "ttft_minus_load_ms": 43.86749999868474,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "summarize the diff",
+        "ttft_ms": 43.07491600047797,
+        "total_ms": 234.94225000104052,
+        "load_ms": 0.533417,
+        "prompt_eval_ms": 37.717,
+        "ttft_minus_load_ms": 42.54149900047797,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "how many lines did I change",
+        "ttft_ms": 43.70412500065868,
+        "total_ms": 242.4118750022899,
+        "load_ms": 0.429959,
+        "prompt_eval_ms": 38.517,
+        "ttft_minus_load_ms": 43.27416600065868,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "what did I modify in the code since the last commit, roughly",
+        "ttft_ms": 56.811124999512685,
+        "total_ms": 255.94470799842384,
+        "load_ms": 0.504042,
+        "prompt_eval_ms": 51.14,
+        "ttft_minus_load_ms": 56.30708299951269,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "utterance": "list all python files",
+        "ttft_ms": 43.344583002181025,
+        "total_ms": 276.6704999994545,
+        "load_ms": 0.639042,
+        "prompt_eval_ms": 37.026,
+        "ttft_minus_load_ms": 42.70554100218102,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.py\"}}"
+      },
+      {
+        "utterance": "find markdown docs",
+        "ttft_ms": 43.129124998813495,
+        "total_ms": 277.50012500109733,
+        "load_ms": 0.684875,
+        "prompt_eval_ms": 36.767,
+        "ttft_minus_load_ms": 42.4442499988135,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.md\"}}"
+      },
+      {
+        "utterance": "where are the json files",
+        "ttft_ms": 43.86145899843541,
+        "total_ms": 278.55025000098976,
+        "load_ms": 0.570292,
+        "prompt_eval_ms": 38.034,
+        "ttft_minus_load_ms": 43.29116699843541,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"json\"}}"
+      },
+      {
+        "utterance": "locate any swift files",
+        "ttft_ms": 43.411333001131425,
+        "total_ms": 278.6912500014296,
+        "load_ms": 0.512167,
+        "prompt_eval_ms": 37.27,
+        "ttft_minus_load_ms": 42.89916600113143,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.swift\"}}"
+      },
+      {
+        "utterance": "search for files with config in the name",
+        "ttft_ms": 59.900000000197906,
+        "total_ms": 309.0775839991693,
+        "load_ms": 0.46375,
+        "prompt_eval_ms": 54.424,
+        "ttft_minus_load_ms": 59.43625000019791,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"config*\"}}"
+      },
+      {
+        "utterance": "open pyproject.toml and show it to me",
+        "ttft_ms": 61.0372080009256,
+        "total_ms": 339.59316599793965,
+        "load_ms": 0.807666,
+        "prompt_eval_ms": 55.14,
+        "ttft_minus_load_ms": 60.229542000925605,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"pyproject.toml\"}}"
+      },
+      {
+        "utterance": "print the contents of docs/ARCHITECTURE.md",
+        "ttft_ms": 56.682041999010835,
+        "total_ms": 380.7591250006226,
+        "load_ms": 0.578542,
+        "prompt_eval_ms": 50.999,
+        "ttft_minus_load_ms": 56.103499999010836,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"docs/ARCHITECTURE.md\"}}"
+      },
+      {
+        "utterance": "can you read AGENTS.md",
+        "ttft_ms": 43.916999999055406,
+        "total_ms": 307.3322909986018,
+        "load_ms": 0.51325,
+        "prompt_eval_ms": 38.339,
+        "ttft_minus_load_ms": 43.40374999905541,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"AGENTS.md\"}}"
+      },
+      {
+        "utterance": "display config/default.toml",
+        "ttft_ms": 43.374417000450194,
+        "total_ms": 322.6381249987753,
+        "load_ms": 0.488417,
+        "prompt_eval_ms": 37.819,
+        "ttft_minus_load_ms": 42.886000000450196,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"config/default.toml\"}}"
+      },
+      {
+        "utterance": "launch Xcode",
+        "ttft_ms": 42.10129099737969,
+        "total_ms": 308.3225410009618,
+        "load_ms": 0.548334,
+        "prompt_eval_ms": 36.844,
+        "ttft_minus_load_ms": 41.552956997379695,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Xcode\"}}"
+      },
+      {
+        "utterance": "start the terminal app",
+        "ttft_ms": 42.74233400064986,
+        "total_ms": 293.8768749991141,
+        "load_ms": 0.528042,
+        "prompt_eval_ms": 37.073,
+        "ttft_minus_load_ms": 42.21429200064986,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Terminal\"}}"
+      },
+      {
+        "utterance": "please open safari",
+        "ttft_ms": 41.902458000549814,
+        "total_ms": 305.17683300058707,
+        "load_ms": 0.40075,
+        "prompt_eval_ms": 37.118,
+        "ttft_minus_load_ms": 41.50170800054981,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Safari\"}}"
+      },
+      {
+        "utterance": "remember my preferred language is Python",
+        "ttft_ms": 43.65500000130851,
+        "total_ms": 380.31395800135215,
+        "load_ms": 0.413208,
+        "prompt_eval_ms": 38.408,
+        "ttft_minus_load_ms": 43.24179200130851,
+        "text": "{\"intent\": \"remember_preference\", \"parameters\": {\"key\": \"preferred_language\", \"value\": \"Python\"}}"
+      }
+    ]
+  }
+}

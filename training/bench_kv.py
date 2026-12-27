@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,9 @@ def main() -> int:
     settings = load_settings()
     settings.model.backend = "mlx"
     settings.model.few_shot = not args.no_few_shot
+    # Own cache folder: the benchmark must not evict the app's caches in artifacts/kv.
+    tmp = tempfile.TemporaryDirectory(prefix="r2-kv-bench-")
+    settings.model.kv_cache_dir = tmp.name
     backend = create_backend(settings)
     utts = [c.utterance for c in load_eval_cases(args.eval)][: args.limit]
     # one throwaway call so Metal kernels are compiled before timing
@@ -45,6 +49,7 @@ def main() -> int:
         "mode",
         "setup_source",
         "setup_ms",
+        "prefix_ms",
         "prefix_tokens",
         "cache_mb",
         "ttft_ms_mean",
@@ -57,6 +62,7 @@ def main() -> int:
     for row in report["modes"].values():
         print(" | ".join(str(row.get(c, "-")) for c in cols))
     print(f"wrote {args.out}")
+    tmp.cleanup()
     return 0
 
 

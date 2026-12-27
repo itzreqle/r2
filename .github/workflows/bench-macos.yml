@@ -1,0 +1,93 @@
+# R2's benchmarks on hosted hardware (paper revision 4: "at least one other machine").
+#
+# macos: hosted Apple Silicon runner. It is a virtual machine, so a probe first checks that MLX can
+#        compute on its GPU; without one the benchmarks are skipped, not run on the CPU.
+# linux: MLX's CPU build on an x86 runner, used only if the macOS probe finds no usable GPU.
+#
+# "Run workflow" appears only once this file is on the default branch, so a push that changes
+# this file on paper/revision-4 starts a run too.
+name: second-hardware-bench
+on:
+  workflow_dispatch:
+  push:
+    branches: [paper/revision-4]
+    paths: [.github/workflows/bench-macos.yml]
+permissions:
+  contents: read
+concurrency:
+  group: second-hardware-bench
+  cancel-in-progress: true
+env:
+  MODEL: mlx-community/Qwen3-1.7B-4bit
+  ADAPTER: artifacts/runs/20261102T070331Z/adapters
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 120
+    outputs:
+      gpu: ${{ steps.probe.outputs.gpu }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --no-default-groups --group ml --group grammar
+      - id: probe
+        name: Can MLX compute on this runner's GPU?
+        run: |
+          sysctl -n machdep.cpu.brand_string hw.memsize
+          if uv run --no-sync python - <<'PY'
+          import mlx.core as mx
+          assert mx.metal.is_available(), "no Metal device"
+          print(mx.device_info() if hasattr(mx, "device_info") else mx.metal.device_info())
+          a = mx.random.normal((512, 512), stream=mx.gpu)
+          b = (a @ a.T).sum()
+          mx.eval(b)
+          print("GPU ok", b.item())
+          PY
+          then echo "gpu=yes" >> "$GITHUB_OUTPUT"; else echo "gpu=no" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.probe.outputs.gpu == 'yes'
+        run: uv run --no-sync hf download "$MODEL"
+      - if: steps.probe.outputs.gpu == 'yes'
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: >
+          uv run --no-sync python training/run_hardware.py --name github-macos
+          --adapter "$ADAPTER" --max-len 2048
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-macos
+          path: artifacts/hardware/
+          if-no-files-found: ignore
+
+  linux-cpu:
+    needs: macos
+    if: always() && needs.macos.outputs.gpu != 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          uv venv
+          uv pip install "mlx[cpu]==0.32.4" "mlx-lm==0.32.2" "llguidance==1.9.1" -e .
+      - run: .venv/bin/hf download "$MODEL"
+      - env:
+          HF_HUB_OFFLINE: "1"
+        run: >
+          .venv/bin/python training/run_hardware.py --name github-linux-cpu
+          --max-len 1118 --trials 5
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-linux-cpu
+          path: artifacts/hardware/
+          if-no-files-found: ignore

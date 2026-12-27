@@ -1,0 +1,5 @@
+mode | setup_source | setup_ms | prefix_ms | prefix_tokens | cache_mb | ttft_ms_mean | total_ms_mean | prefilled_tokens_mean | ttft_speedup_vs_none | output_match_vs_none
+none | none | 60115.8 | 0.0 | 0 | 0.0 | 10535.5 | 10932.0 | 1139.8 | - | 1.0
+prefix | built | 11066.5 | 10722.4 | 1118 | 146.8 | 2203.7 | 2594.1 | 21.8 | 4.78 | 1.0
+persistent | disk | 413.9 | 81.9 | 1118 | 146.8 | 511.0 | 908.9 | 21.8 | 20.62 | 1.0
+wrote /content/r2/r2/artifacts/hardware/cloud-gpu/kv_bench.json

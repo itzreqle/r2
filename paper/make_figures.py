@@ -554,8 +554,316 @@ def fig_lora_subspace() -> None:
     save(fig, "lora_subspace")
 
 
+# ---------------------------------------------------------------- R2 vs. llama.cpp, and error outcomes
+def fig_comparison() -> None:
+    """(a) prefix cost by situation, R2 vs. Ollama; (b) error outcomes of all 435 requests."""
+    kv = load("kv_bench.json")["modes"]
+    ol = load("ollama/bench_json.json")
+    restart = load("restart_bench.json")["summary"]
+
+    def stage(cond: str, name: str) -> float:
+        return restart[cond]["stages"][name]["mean"]
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 1.85), gridspec_kw={"width_ratios": [1.3, 0.8]})
+
+    rows = [  # (label, [(value, color, segment name)])
+        ("R2, no cache", [(kv["none"]["ttft_ms_mean"], NEUTRAL, None)]),
+        ("R2, warm prefix", [(kv["prefix"]["ttft_ms_mean"], BLUE, None)]),
+        ("R2, after restart", [(stage("cached", "prefix"), AQUA, "cache load"),
+                               (stage("cached", "first_token"), BLUE, None)]),
+        ("Ollama, warm prefix", [(ol["warm"]["ttft_ms"]["mean"], ORANGE, None)]),
+        ("Ollama, after unload", [(ol["restart"]["ttft_minus_load_ms"]["mean"], ORANGE, None)]),
+    ]
+    ys = np.arange(len(rows))[::-1]
+    for y, (_lab, segs) in zip(ys, rows, strict=True):
+        left = 0.0
+        for v, c, _n in segs:
+            a.barh(y, v, left=left, height=0.5, color=c)
+            left += v
+        a.annotate(f"{left:,.0f} ms", (left, y), xytext=(3, 0), textcoords="offset points",
+                   va="center", fontsize=7, color=INK)
+    a.set_yticks(ys, [r[0] for r in rows])
+    a.set_xlim(0, 2350)
+    a.set_xlabel("Time to first token, model load excluded (ms)")
+    a.grid(axis="y", visible=False)
+    a.set_title("(a) Same model and prompt, 20 requests (mean)", loc="left")
+
+    sm = load("soft_metrics_r4.json")
+    cfgs = [("base/json", "R2 base"), ("ollama/json", "Ollama"), ("adapter/json", "R2 + LoRA")]
+    cats = [("near_miss", "near miss", AQUA), ("safe_stop", "safe stop", NEUTRAL),
+            ("wrong_readonly", "wrong read-only", YELLOW), ("wrong_gated", "wrong, gated", ORANGE),
+            ("missed_refusal", "missed refusal", VIOLET)]
+    ys = np.arange(len(cfgs))[::-1]
+    for y, (k, _lab) in zip(ys, cfgs, strict=True):
+        left = 0
+        for ck, _cl, cc in cats:
+            v = sm[k]["outcomes"][ck]
+            if v:
+                b.barh(y, v, left=left, height=0.5, color=cc)
+                left += v
+        b.annotate(f"{left} errors", (left, y), xytext=(3, 0), textcoords="offset points",
+                   va="center", fontsize=7, color=INK)
+    b.set_yticks(ys, [c[1] for c in cfgs])
+    b.set_xlim(0, 95)
+    b.set_xlabel("Errors among 435 requests (JSON grammar on)")
+    b.grid(axis="y", visible=False)
+    b.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in cats],
+             labels=[lab for _, lab, _ in cats], loc="center left", bbox_to_anchor=(1.0, 0.5),
+             fontsize=6.5, handlelength=1, borderaxespad=0.2)
+    b.set_title("(b) Outcome of each error", loc="left")
+    fig.tight_layout(w_pad=2.0)
+    save(fig, "comparison")
+
+
+# ---------------------------------------------------------------- what a restart costs
+def fig_restart() -> None:
+    """Stages of a real restart: the whole start-up, and the part that the cache changes."""
+    r = load("restart_bench.json")["summary"]
+    conds = [("cached", "saved cache, in page cache"), ("cold", "saved cache, read from disk"),
+             ("absent", "no saved cache")]
+    ys = np.arange(3)[::-1]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 1.6), gridspec_kw={"wspace": 0.12})
+    groups = [("process + imports", ("interpreter", "imports"), NEUTRAL),
+              ("model load", ("model_load", "fingerprint", "prompt"), YELLOW),
+              ("grammar", ("grammar",), VIOLET),
+              ("KV prefix", ("prefix", "save"), AQUA), ("first token", ("first_token",), BLUE)]
+    for ax, use in ((a, groups), (b, groups[3:])):
+        for y, (c, _lab) in zip(ys, conds, strict=True):
+            left = 0.0
+            for lab, names, color in use:
+                v = sum(r[c]["stages"][n]["mean"] for n in names if ax is a or n != "save")
+                ax.barh(y, v, left=left, height=0.55, color=color,
+                        label=lab if y == ys[0] else None)
+                left += v
+            ax.annotate(f"{left:,.0f} ms", (left, y), xytext=(3, 0), textcoords="offset points",
+                        va="center", fontsize=7, color=INK)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlabel("Time (ms)")
+    a.set_yticks(ys, [c[1] for c in conds])
+    b.set_yticks(ys, [])
+    a.set_xlim(0, 4900)
+    b.set_xlim(0, 1850)
+    a.set_title("(a) Process start to first token", loc="left")
+    b.set_title("(b) KV prefix and first token only", loc="left")
+    fig.legend(*a.get_legend_handles_labels(), loc="lower center", ncol=5,
+               bbox_to_anchor=(0.5, -0.24))
+    save(fig, "restart")
+
+
+def _splits() -> dict[str, dict[str, list[bool]]]:
+    """Per configuration and set: was each request exactly right? (all revision-4 sets)"""
+    res = load("compare_r4.json")["results"]
+    ok = {c: {s: list(map(bool, r["ok"])) for s, r in by.items()} for c, by in res.items()}
+    for c in ("json", "none"):
+        ok[f"ollama/{c}"] = {
+            s: [x["intent_ok"] and x["params_ok"]
+                for x in load(f"ollama/eval_{s}_{c}.json")["cases"]]
+            for s in ok["base/json"]}
+    return ok
+
+
+def write_accuracy() -> None:
+    """Rows of the main accuracy table and the accuracy macros, from the stored predictions."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "training"))
+    from compare_lora import mcnemar_exact
+    from narrow_ai.evaluation.multistep import wilson
+    from soft_metrics import GROUPS
+
+    ok, sm = _splits(), load("soft_metrics_r4.json")
+    names = {"base": "R2 base (MLX)", "ollama": "Ollama (llama.cpp)", "adapter": "R2 + LoRA (MLX)"}
+    key = {"base": "Base", "ollama": "Oll", "adapter": "Lora"}
+
+    def group(cfg: str, g: str) -> list[bool]:
+        return [x for s in GROUPS[g] for x in ok[cfg][s]]
+
+    def pct(v: list[bool]) -> str:
+        return f"{100 * sum(v) / len(v):.1f}"
+
+    def ptex(p: float) -> str:
+        return "<0.0001" if p < 1e-4 else f"{p:.4f}" if p < 0.01 else f"{p:.2g}"
+
+    rows, mac = [], {"NAll": str(len(group("base/json", "all"))),
+                     "NExt": str(len(group("base/json", "extended"))),
+                     "NMas": str(len(group("base/json", "massive"))),
+                     "NAut": str(len(group("base/json", "authored")))}
+    for m in ("base", "ollama", "adapter"):
+        for c in ("none", "json"):
+            cfg = f"{m}/{c}"
+            allv = group(cfg, "all")
+            lo, hi = (100 * x for x in wilson(sum(allv), len(allv)))
+            b = group(f"base/{c}", "all")
+            only_b = sum(x and not y for x, y in zip(b, allv, strict=True))
+            only_m = sum(y and not x for x, y in zip(b, allv, strict=True))
+            p = mcnemar_exact(only_b, only_m)
+            rows.append(" & ".join([
+                names[m], c, pct(group(cfg, "original")), pct(group(cfg, "extended")),
+                pct(group(cfg, "massive")), pct(group(cfg, "authored")),
+                f"{pct(allv)} [{lo:.1f}, {hi:.1f}]", f"{sm[cfg]['macro_f1']:.3f}",
+                f"{sm[cfg]['graded']:.3f}", f"{100 * sm[cfg]['useful_strict']:.1f}",
+                "--" if m == "base" else f"${ptex(p)}$"]) + " \\\\")
+            if c == "json":
+                k = key[m]
+                o = sm[cfg]["outcomes"]
+                mac |= {
+                    f"{k}Orig": pct(group(cfg, "original")), f"{k}Ext": pct(group(cfg, "extended")),
+                    f"{k}Mas": pct(group(cfg, "massive")), f"{k}Aut": pct(group(cfg, "authored")),
+                    f"{k}All": pct(allv), f"{k}CI": f"{lo:.1f}--{hi:.1f}", f"{k}P": ptex(p),
+                    f"{k}Fixed": str(only_m), f"{k}Broken": str(only_b),
+                    f"{k}Err": str(len(allv) - sum(allv)), f"{k}Near": str(o["near_miss"]),
+                    f"{k}Safe": str(o["safe_stop"]), f"{k}Read": str(o["wrong_readonly"]),
+                    f"{k}Gated": str(o["wrong_gated"]), f"{k}Missed": str(o["missed_refusal"]),
+                    f"{k}Strict": f"{100 * sm[cfg]['useful_strict']:.1f}",
+                    f"{k}Intent": f"{100 * sm[cfg]['intent_acc']:.1f}",
+                    f"{k}NoChange": f"{100 * sm[cfg]['harmless']:.1f}"}
+    res = load("compare_r4.json")["results"]["adapter/json"]["massive"]["cases"]
+    prob = mac["LoraP"]
+    mac["LoraPrel"] = prob if prob.startswith("<") else f"={prob}"
+    mac["LoraGain"] = f"{float(mac['LoraAll']) - float(mac['BaseAll']):.1f}"
+    mac["NOrig"] = str(len(group("base/json", "original")))
+    mac["LoraRecall"] = str(sum(x["predicted"] == "recall_preference" for x in res))
+    mac["LoraMasErr"] = str(sum(not x["ok"] for x in res))
+    head = "% Generated by paper/make_figures.py from artifacts/. Do not edit.\n"
+    (OUT / "accuracy_rows.tex").write_text(head + "\n".join(rows) + "\n")
+    (OUT / "accuracy_numbers.tex").write_text(
+        head + "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in mac.items()))
+    print("wrote paper/figures/accuracy_rows.tex, accuracy_numbers.tex")
+
+
+def write_hardware() -> None:
+    """Macros for the second machine: R2 and SGLang on a Tesla T4."""
+    d = "hardware/cloud-gpu/"
+    raw = load(d + "kv_bench.json")["raw"]
+    r = load(d + "restart_bench.json")["summary"]
+    sg = load(d + "sglang_bench.json")
+    here, there = load("compare_r4.json")["results"], load(d + "compare.json")["results"]
+
+    def i(x: float) -> str:
+        return f"{x:,.0f}".replace(",", "{,}")
+
+    # Medians: the first in-memory request took 34 s, because MLX compiled GPU code during it.
+    none, warm = (float(np.median(raw[m]["ttft_ms"])) for m in ("none", "prefix"))
+    ready = {c: r[c]["prefix_plus_first_token_ms"]["mean"] for c in r}
+    mac = {
+        "HwNone": i(none), "HwWarm": i(warm), "HwSpeed": f"{none / warm:.1f}",
+        "HwOutlierS": f"{max(raw['prefix']['ttft_ms']) / 1000:.0f}",
+        "HwReady": i(ready["cached"]), "HwReadyCold": i(ready["cold"]),
+        "HwAbsent": i(ready["absent"]), "HwRatio": f"{ready['absent'] / ready['cached']:.1f}",
+        "HwSpawnS": f"{r['cached']['spawn_to_first_token_ms']['mean'] / 1000:.1f}",
+        "HwSpawnAbsentS": f"{r['absent']['spawn_to_first_token_ms']['mean'] / 1000:.1f}",
+        "SgWarm": i(sg["warm_ttft_ms"]["mean"]), "SgRestart": i(sg["restart_ttft_ms"]["mean"]),
+        "SgSaved": i(sg["restart_ttft_ms"]["mean"] - sg["warm_ttft_ms"]["mean"]),
+        "SgStartS": i(sg["server_start_ms"]["mean"] / 1000),
+    }
+    for cfg, k in (("base/json", "Base"), ("adapter/json", "Lora")):
+        a = [x for s in there[cfg] for x in here[cfg][s]["cases"]]
+        b = [x for s in there[cfg] for x in there[cfg][s]["cases"]]
+        mac[f"Hw{k}"] = f"{100 * sum(x['ok'] for x in b) / len(b):.1f}"
+        mac[f"HwSame{k}"] = str(sum(
+            (x["predicted"], x["parameters"]) == (y["predicted"], y["parameters"])
+            for x, y in zip(a, b, strict=True)))
+    (OUT / "hardware_numbers.tex").write_text(
+        "% Generated by paper/make_figures.py from artifacts/hardware/. Do not edit.\n"
+        + "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in mac.items()))
+    print("wrote paper/figures/hardware_numbers.tex")
+
+
+def write_numbers() -> None:
+    """Timing macros for both papers, so that no measured time is typed by hand."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "training"))
+    from soft_metrics import param_score
+
+    kv = load("kv_bench.json")
+    r = load("restart_bench.json")["summary"]
+    ol = load("ollama/bench_json.json")
+    cm = load("cost_model.json")
+    va = load("validity_bench.json")["using"]
+
+    def i(x: float) -> str:
+        return f"{x:,.0f}".replace(",", "{,}")
+
+    def pm(d: dict) -> str:
+        return f"{i(d['mean'])}\\pm{i(d['sd'])}"
+
+    def raw(mode: str, key: str) -> str:
+        v = kv["raw"][mode][key]
+        return f"{i(np.mean(v))}\\pm{i(np.std(v, ddof=1))}"
+
+    m = kv["modes"]
+    st = {c: r[c]["stages"] for c in r}
+    ready = {c: r[c]["prefix_plus_first_token_ms"] for c in r}
+    oll_cold, oll_warm = ol["restart"]["ttft_minus_load_ms"], ol["warm"]["ttft_ms"]
+    nums = {
+        "TNone": i(m["none"]["ttft_ms_mean"]), "TWarm": i(m["prefix"]["ttft_ms_mean"]),
+        "TPers": i(m["persistent"]["ttft_ms_mean"]),
+        "TNonePM": raw("none", "ttft_ms"), "TWarmPM": raw("prefix", "ttft_ms"),
+        "TPersPM": raw("persistent", "ttft_ms"),
+        "DNonePM": raw("none", "total_ms"), "DWarmPM": raw("prefix", "total_ms"),
+        "DPersPM": raw("persistent", "total_ms"),
+        "DNoneS": f"{m['none']['total_ms_mean'] / 1000:.2f}",
+        "DWarmS": f"{m['prefix']['total_ms_mean'] / 1000:.2f}",
+        "SpeedUp": f"{m['prefix']['ttft_speedup_vs_none']:.1f}",
+        "BuildS": f"{m['prefix']['prefix_ms'] / 1000:.2f}",
+        "WarmupMs": i(m["persistent"]["setup_ms"]),
+        "LoadMs": f"{st['cached']['prefix']['mean']:.1f}",
+        "LoadColdMs": i(st["cold"]["prefix"]["mean"]),
+        "ValidateMs": f"{r['cached']['validate_ms']['mean']:.1f}",
+        "RebuildMs": i(st["absent"]["prefix"]["mean"]),
+        "FirstMs": i(st["cached"]["first_token"]["mean"]),
+        "FirstColdMs": i(st["cold"]["first_token"]["mean"]),
+        "FirstAbsentMs": i(st["absent"]["first_token"]["mean"]),
+        "ReadyMs": i(ready["cached"]["mean"]), "ReadyColdMs": i(ready["cold"]["mean"]),
+        "ReadyAbsentMs": i(ready["absent"]["mean"]),
+        "ReadyPM": pm(ready["cached"]), "ReadyColdPM": pm(ready["cold"]),
+        "ReadyAbsentPM": pm(ready["absent"]),
+        "ReWarm": i(r["cached"]["ttft_warm_ms"]["mean"]),
+        "SpawnS": f"{r['cached']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "SpawnColdS": f"{r['cold']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "SpawnAbsentS": f"{r['absent']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "ImportS": f"{st['cached']['imports']['mean'] / 1000:.1f}",
+        "ModelLoadMs": i(st["cached"]["model_load"]["mean"]),
+        "GrammarMs": i(st["cached"]["grammar"]["mean"]),
+        "SaveMs": i(st["absent"]["save"]["mean"]),
+        "SavedS": f"{cm['saved_per_restart_ms'] / 1000:.1f}",
+        # The worked example of the metrics table, scored by the real implementation.
+        "GradedEx": f"{param_score('', {'pattern': '*.yaml'}, {'pattern': '*.yml'}):.2f}",
+        "Trials": str(load("restart_bench.json")["trials"]),
+        "OllWarm": i(oll_warm["mean"]), "OllWarmPM": pm(oll_warm),
+        "OllCold": i(oll_cold["mean"]), "OllColdPM": pm(oll_cold),
+        "OllLoad": i(ol["restart"]["load_ms"]["mean"]),
+        "OllTotalS": f"{ol['restart']['ttft_ms']['mean'] / 1000:.2f}",
+        "RatioCached": f"{oll_cold['mean'] / ready['cached']['mean']:.0f}",
+        "RatioCold": f"{oll_cold['mean'] / ready['cold']['mean']:.0f}",
+        "StaleBase": str(va["base"]["decisions_changed"]),
+        "StaleAdapter": str(va["adapter"]["decisions_changed"]),
+        "StaleBaseIntent": str(va["base"]["intents_changed"]),
+        "StaleAdapterIntent": str(va["adapter"]["intents_changed"]),
+        "StaleBaseExact": f"{va['base']['exact_matching_cache']} to "
+                          f"{va['base']['exact_stale_cache']}",
+        "StaleAdapterExact": f"{va['adapter']['exact_matching_cache']} to "
+                             f"{va['adapter']['exact_stale_cache']}",
+    }
+    for r_, w in cm["waiting_s"].items():
+        word = {"0": "Zero", "1": "One", "5": "Five", "20": "Twenty"}.get(r_)
+        if word:
+            nums |= {f"Wait{word}None": f"{w['none']:.1f}", f"Wait{word}Mem": f"{w['in_memory']:.1f}",
+                     f"Wait{word}Pers": f"{w['persistent']:.1f}"}
+    body = "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in nums.items())
+    (OUT / "numbers.tex").write_text(
+        "% Generated by paper/make_figures.py from artifacts/. Do not edit.\n" + body)
+    print(f"wrote paper/figures/numbers.tex ({len(nums)} macros)")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    fig_comparison()
+    fig_restart()
+    write_numbers()
+    write_accuracy()
+    write_hardware()
     fig_kv_modes()
     f = fig_scaling()
     cfg = load("kv_scaling.json")["model_config"]
