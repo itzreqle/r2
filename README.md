@@ -455,8 +455,8 @@ Constrained Intent Decoding* comes in two versions:
 - [`paper/r2-whitepaper.pdf`](paper/r2-whitepaper.pdf): the extended version, kept as a
   technical-report companion with every figure and table.
 
-Revision 4 enlarges the evaluation, adds a second machine and corrects the restart times
-([`paper/response-to-review-r4.md`](paper/response-to-review-r4.md)). Revision 3 answers a formal review ([`paper/response-to-review.md`](paper/response-to-review.md)).
+Revision 4 enlarges the evaluation, adds a second machine and corrects the restart times.
+Revision 3 answers a formal review ([`paper/response-to-review.md`](paper/response-to-review.md)).
 It uses a formal tone and a shorter structure. The theory now centres on the validity of a
 persisted cache: the configuration fingerprint, the per-layer check, and a fail-closed reuse
 proposition, with prefix invariance reduced to a remark. It adds a quantitative positioning

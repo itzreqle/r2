@@ -65,3 +65,7 @@ huggingface/
 .swiftpm/
 !artifacts/hardware/
 !artifacts/hardware/**
+
+# Private letters to the reviewer: keep them local
+paper/reply-*.md
+paper/response-to-review-r*.md
