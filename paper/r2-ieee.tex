@@ -57,10 +57,11 @@
 
 \author{Siavash~Shokrtalab and Alireza~Panahdoost%
 \thanks{The authors are with the Department of Computer Engineering, Islamic Azad University,
-North Tehran Branch, Tehran, Iran. Code, data and benchmark scripts:
+North Tehran Branch, Tehran, Iran. Appendices A--F are in the supplementary material. Code, data and benchmark scripts:
 \texttt{narrow-ai-with-kv} (MIT License).}}
 
 \maketitle
+\bstctlcite{IEEEexample:BSTcontrol}
 
 \begin{abstract}
 We built R2, a local voice assistant that maps developer requests to eleven typed actions.
@@ -445,16 +446,6 @@ No unintended change & $1-\frac1N(\#\text{wrong gated}+\#\text{missed refusal})$
 
 \subsection{Latency of prefix caching}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/scaling.pdf}
-\caption{(a) Forward-pass time to the first logits for an uncached prompt of $n+22$ tokens and for
-22 tokens on top of an $n$-token cached prefix; lines are the fitted models of
-\cref{eq:tpre,eq:tsuf}. (b) The resulting speed-up against the compute bound $(n+s)/s$; the gap is
-the fixed cost $\alpha$ of a forward pass.}
-\label{fig:scaling}
-\end{figure*}
-
 \begin{table}[t]
 \centering\small
 \caption{End-to-end cache modes, 20 requests (mean $\pm$ s.d.).}
@@ -487,7 +478,7 @@ tokenisation and masking.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/restart.pdf}
+\includegraphics[width=0.88\textwidth]{figures/restart.pdf}
 \caption{Where the time goes after a real restart (mean of \nTrials{} new processes per condition).
 (a) From process start to the first token. (b) Only the part that a saved cache changes: getting the
 KV prefix, and the first token.}
@@ -541,7 +532,7 @@ rebuilt the prefix.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/comparison.pdf}
+\includegraphics[width=0.88\textwidth]{figures/comparison.pdf}
 \caption{(a) Time to first token with the same model, rendered prompt and schema grammar on R2 (MLX)
 and Ollama (llama.cpp), model loading excluded: mean over 20 dev requests, and for ``R2, after
 restart'' over \nTrials{} new processes (\cref{tab:restart}, saved cache in memory). (b) Outcome of every error among all \nNAll{} requests with the grammar: \emph{safe
@@ -690,26 +681,6 @@ per-intent F1 for the original set are given in \cref{app:extra}.
 
 \subsection{Ablation}\label{sec:ablation}
 
-\begin{table}[t]
-\centering\small
-\caption{Few-shot examples (FS) $\times$ decode constraint under \emph{strict} validation (unknown
-keys rejected). Exact accuracy in \%; fallback rate and median decision latency on the test set.}
-\label{tab:ablation3}
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}clrrrr@{}}
-\toprule
-FS & Constraint & Dev (40) & Fresh (24) & Test (60) & Fallb. / ms \\
-\midrule
- & none & 65.0 & 75.0 & 46.7 & 20.0 / 404 \\
- & intent & 65.0 & 75.0 & 46.7 & 20.0 / 381 \\
- & json & 77.5 & 87.5 & 58.3 & 0.0 / 240 \\
-\checkmark & none & 87.5 & 87.5 & 80.0 & 6.7 / 332 \\
-\checkmark & intent & 87.5 & 87.5 & 80.0 & 6.7 / 344 \\
-\checkmark & \textbf{json} & \textbf{92.5} & \textbf{91.7} & \textbf{85.0} & \textbf{0.0} / 323 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 The few-shot examples are the largest factor (\cref{tab:ablation3}): with free decoding they raise
 exact accuracy from 65.0 to 87.5\% on dev and from 46.7 to 80.0\% on test. They occupy 675 of the
 1{,}118 prefix tokens, exactly the cost the cache removes; uncached, they would add about 0.9\,s to
@@ -749,14 +720,13 @@ synthesises at 0.079 real-time factor. The median timings suggest a response sta
 constrained decoding small and its guarantee meaningful; typed decisions make authorisation a
 deterministic policy. Together with the ablation this suggests a design rule for on-device
 assistants: place as much of the specification as possible in a stable, validated prefix and keep
-the variable part short. The price is breadth: R2 knows eleven intents and
-declines the rest.
+the variable part short.
 
 \emph{Origin of the data.} We wrote the original requests and the training templates. The extended set reflects
 the wording and judgements of one AI assistant. We checked how sensitive exact accuracy
 was to those judgements. A second AI assistant reviewed the \nNExt{} extended requests
 and 40 MASSIVE requests after seeing the original labels. After case normalisation, the two sets of
-labels differed on 15 requests, four in intent and eleven in parameter value. Nine of those
+labels differed on 15 requests, four in intent and eleven in parameter value. Eight of those
 values were search patterns that also match capitalised filenames. We rescored the
 same predictions with the proposed labels. On these 235 requests, the base model
 went from 190 correct to 182, LoRA from 206 to 195 and Ollama from 205 to 195.
@@ -797,8 +767,7 @@ before reuse.
 The larger evaluation changed our assessment of accuracy. Ollama outperformed
 R2's base model. The data did not establish a difference between Ollama and LoRA. LoRA improved R2's exact accuracy by \nLoraGain{} percentage points
 and nearly doubled the number of missed refusals. The execution policy
-required confirmation for actions that could change state. Evaluating requests
-from independent developers with human labels is the next step.
+required confirmation for actions that could change state.
 
 \section*{Acknowledgment}
 We thank the developers of MLX, mlx-lm, llama.cpp, Ollama, Qwen3, Whisper and Kokoro. Parts of the
@@ -810,6 +779,10 @@ the research questions, methodology, analysis and evaluation design.
 \bibliography{references-ieee}
 
 % ================================================================ appendices
+\clearpage
+\phantomsection\label{supplement:start}
+\twocolumn[{\centering\Large Supplementary Material\par\medskip
+\normalsize R2: A Narrow On-Device Voice Assistant with Validated Persistent Prefix KV Caching\par\bigskip}]
 \appendices
 \crefalias{section}{appendix}
 
@@ -931,6 +904,36 @@ With greedy decoding, masking changes the output only when the unconstrained arg
 $\mathcal{L}$.
 
 \section{Additional Results}\label{app:extra}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/scaling.pdf}
+\caption{(a) Forward-pass time to the first logits for an uncached prompt of $n+22$ tokens and for
+22 tokens on top of an $n$-token cached prefix; lines are the fitted models of
+\cref{eq:tpre,eq:tsuf}. (b) The resulting speed-up against the compute bound $(n+s)/s$; the gap is
+the fixed cost $\alpha$ of a forward pass.}
+\label{fig:scaling}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Few-shot examples (FS) $\times$ decode constraint under \emph{strict} validation (unknown
+keys rejected). Exact accuracy in \%; fallback rate and median decision latency on the test set.}
+\label{tab:ablation3}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+FS & Constraint & Dev (40) & Fresh (24) & Test (60) & Fallb. / ms \\
+\midrule
+ & none & 65.0 & 75.0 & 46.7 & 20.0 / 404 \\
+ & intent & 65.0 & 75.0 & 46.7 & 20.0 / 381 \\
+ & json & 77.5 & 87.5 & 58.3 & 0.0 / 240 \\
+\checkmark & none & 87.5 & 87.5 & 80.0 & 6.7 / 332 \\
+\checkmark & intent & 87.5 & 87.5 & 80.0 & 6.7 / 344 \\
+\checkmark & \textbf{json} & \textbf{92.5} & \textbf{91.7} & \textbf{85.0} & \textbf{0.0} / 323 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \centering\small

@@ -200,8 +200,8 @@ token, model loading excluded:
 | After a restart, no saved cache | 1,519 ms | 11,618 ms | 320 ms |
 | Exact match, 435 requests, base / LoRA | 82.8% / 89.0% | 83.4% / 88.5% | — |
 
-The cache helps about as much on both machines. The absolute T4 times reflect MLX's CUDA build, not the GPU: SGLang is far
-faster on the same card. With prefill that fast, a saved cache would save SGLang at most about 0.27 s per restart, so persistence pays
+The cache helps about as much on both machines. SGLang is far faster on the same card, so the
+software matters, but it also used half-precision weights, and the causes were not separated. With prefill that fast, a saved cache would save SGLang at most about 0.27 s per restart, so persistence pays
 off where prefill is slow, as on a laptop.
 
 ### Accuracy on 435 requests
@@ -449,12 +449,14 @@ for coursework, a thesis chapter or a reading group on efficient on-device LLMs.
 **Paper.** *R2: A Narrow, On-Device Voice Assistant with Persistent Prefix KV Caching and
 Constrained Intent Decoding* comes in two versions:
 
-- [`paper/r2-ieee.pdf`](paper/r2-ieee.pdf): a 9-page IEEE journal version with appendices (IEEEtran), aimed at
+- [`paper/r2-ieee.pdf`](paper/r2-ieee.pdf): an 8-page IEEE journal version (IEEEtran), with its appendices in
+  [`paper/r2-ieee-supplement.pdf`](paper/r2-ieee-supplement.pdf), aimed at
   arXiv and IEEE venues, with the implementation detail in Appendices A–F.
 - [`paper/r2-whitepaper.pdf`](paper/r2-whitepaper.pdf): the extended version, kept as a
   technical-report companion with every figure and table.
 
-Revision 3 answers a formal review ([`paper/response-to-review.md`](paper/response-to-review.md)).
+Revision 4 enlarges the evaluation, adds a second machine and corrects the restart times
+([`paper/response-to-review-r4.md`](paper/response-to-review-r4.md)). Revision 3 answers a formal review ([`paper/response-to-review.md`](paper/response-to-review.md)).
 It uses a formal tone and a shorter structure. The theory now centres on the validity of a
 persisted cache: the configuration fingerprint, the per-layer check, and a fail-closed reuse
 proposition, with prefix invariance reduced to a remark. It adds a quantitative positioning

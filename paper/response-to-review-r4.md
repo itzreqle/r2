@@ -15,7 +15,7 @@ All five points are addressed.
 Measured on an NVIDIA Tesla T4 (Google Colab), all 435 requests included. The prefix cache makes the first token
 20.9× faster (19.8× on the M4), and a saved cache makes it 9.8× faster after a restart (1.18 s against 11.62 s).
 413 (base) and 429 (adapter) of 435 decisions are identical to the M4's. R2 is much slower in absolute terms on the T4;
-SGLang on the same card shows that MLX's CUDA build, not the GPU, is the limit. No other Apple silicon was measured: GitHub had no free Mac runner.
+SGLang is much faster on the same card, so the software matters, but it also used half-precision weights and we did not separate the causes. No other Apple silicon was measured: GitHub had no free Mac runner.
 
 ## 3. Prompt Cache and SGLang
 With one user and one fixed prefix, all three designs skip the same prefill, so warm cost is equal in the model.
