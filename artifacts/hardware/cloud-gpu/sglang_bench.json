@@ -1,0 +1,219 @@
+{
+  "host": {
+    "system": "Linux",
+    "os_version": "6.6.159+",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "memory_gb": 12.7,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "virtual_machine": false,
+    "software": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "llguidance": "1.9.1",
+      "transformers": "5.27.1"
+    }
+  },
+  "model": "Qwen/Qwen3-1.7B",
+  "dtype": "float16",
+  "schema": true,
+  "server_args": [],
+  "gpu_memory_used": "11577 MiB",
+  "first_start_ms": 476963.8646520002,
+  "server_start_ms": {
+    "mean": 69274.38334120015,
+    "sd": 5481.523466307894,
+    "median": 67702.43322100032
+  },
+  "restart_ttft_ms": {
+    "mean": 320.4301387999294,
+    "sd": 35.18935625405597,
+    "median": 305.24639600025694
+  },
+  "warm_ttft_ms": {
+    "mean": 47.764564599947335,
+    "sd": 8.05415119832094,
+    "median": 47.620835000088846
+  },
+  "cases": {
+    "restart": [
+      {
+        "ttft_ms": 383.0394229999001,
+        "total_ms": 578.9508030002253,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 305.0978629999008,
+        "total_ms": 511.0775180000928,
+        "prompt_tokens": 1135,
+        "cached_tokens": 0,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 299.25383099998726,
+        "total_ms": 495.14909100071236,
+        "prompt_tokens": 1133,
+        "cached_tokens": 0,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 305.24639600025694,
+        "total_ms": 509.836240000368,
+        "prompt_tokens": 1136,
+        "cached_tokens": 0,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 309.5131809996019,
+        "total_ms": 522.6459549994615,
+        "prompt_tokens": 1135,
+        "cached_tokens": 0,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      }
+    ],
+    "warm": [
+      {
+        "ttft_ms": 40.89581799962616,
+        "total_ms": 235.2759599998535,
+        "prompt_tokens": 1136,
+        "cached_tokens": 1135,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 39.56578500037722,
+        "total_ms": 234.0058540003156,
+        "prompt_tokens": 1135,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 64.27004099987244,
+        "total_ms": 252.4946480007202,
+        "prompt_tokens": 1133,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 49.90722399998049,
+        "total_ms": 242.7932900000087,
+        "prompt_tokens": 1136,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"git_status\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 52.36869700001989,
+        "total_ms": 259.0712060000442,
+        "prompt_tokens": 1135,
+        "cached_tokens": 1134,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 47.063201000128174,
+        "total_ms": 255.18226599979243,
+        "prompt_tokens": 1136,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 48.780242999782786,
+        "total_ms": 261.2938109996321,
+        "prompt_tokens": 1143,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"git_diff_summary\", \"parameters\": {}}"
+      },
+      {
+        "ttft_ms": 57.423367999945185,
+        "total_ms": 317.8526729998339,
+        "prompt_tokens": 1134,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.py\"}}"
+      },
+      {
+        "ttft_ms": 51.796762999401835,
+        "total_ms": 360.758402999636,
+        "prompt_tokens": 1133,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"README*, *.md\"}}"
+      },
+      {
+        "ttft_ms": 52.40977399989788,
+        "total_ms": 311.0776710000209,
+        "prompt_tokens": 1135,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"json\"}}"
+      },
+      {
+        "ttft_ms": 55.199062000610866,
+        "total_ms": 311.11956800032203,
+        "prompt_tokens": 1134,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"*.swift\"}}"
+      },
+      {
+        "ttft_ms": 48.17846900004952,
+        "total_ms": 323.39893900007155,
+        "prompt_tokens": 1138,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"search_files\", \"parameters\": {\"pattern\": \"config*\"}}"
+      },
+      {
+        "ttft_ms": 63.46037899947987,
+        "total_ms": 369.75867399996787,
+        "prompt_tokens": 1140,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"pyproject.toml\"}}"
+      },
+      {
+        "ttft_ms": 44.447860999753175,
+        "total_ms": 399.7632259997772,
+        "prompt_tokens": 1141,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"docs/ARCHITECTURE.md\"}}"
+      },
+      {
+        "ttft_ms": 40.02358800062211,
+        "total_ms": 332.19628799997736,
+        "prompt_tokens": 1136,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"AGENTS.md\"}}"
+      },
+      {
+        "ttft_ms": 39.07892900042498,
+        "total_ms": 347.5436250000712,
+        "prompt_tokens": 1135,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"read_file\", \"parameters\": {\"path\": \"config/default.toml\"}}"
+      },
+      {
+        "ttft_ms": 39.45617099998344,
+        "total_ms": 331.3193929998306,
+        "prompt_tokens": 1133,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Xcode\"}}"
+      },
+      {
+        "ttft_ms": 41.9101839997893,
+        "total_ms": 315.512703999957,
+        "prompt_tokens": 1134,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Terminal\"}}"
+      },
+      {
+        "ttft_ms": 39.31462399941665,
+        "total_ms": 330.942447999405,
+        "prompt_tokens": 1133,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"open_app\", \"parameters\": {\"app_name\": \"Safari\"}}"
+      },
+      {
+        "ttft_ms": 39.74111099978472,
+        "total_ms": 413.17377500035946,
+        "prompt_tokens": 1136,
+        "cached_tokens": 1121,
+        "text": "{\"intent\": \"remember_preference\", \"parameters\": {\"key\": \"preferred_language\", \"value\": \"Python\"}}"
+      }
+    ]
+  }
+}

@@ -78,31 +78,33 @@ Prefix KV Caching and Constrained Intent Decoding}
 
 \raggedbottom
 \input{figures/numbers}
+\input{figures/accuracy_numbers}
+\input{figures/hardware_numbers}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
 \begin{document}
 \maketitle
 
 % ---------------------------------------------------------------- abstract
 \begin{abstract}
-We study a narrow design point for language-model assistants: a voice assistant for software
-developers that maps each spoken or typed request to one of eleven typed, validated actions and runs
-entirely on a laptop. The system, R2, does not introduce a new inference technique. It combines
-established ones---prefix key--value (KV) caching, few-shot prompting, schema-constrained decoding
-and low-rank adaptation---with a fail-closed execution policy in which model output can propose but
-never authorise an action. Its systems contribution is a \emph{persistent} prefix cache whose reuse
-is conditioned on a content-derived fingerprint of the weights, tokenizer, chat template and adapter
-and on a per-layer structural check, so that a stale or damaged cache is rebuilt rather than
-silently reused. On an Apple M4 with a 4-bit Qwen3-1.7B model, prefix caching reduces end-to-end
-time to first token (TTFT) from \nTNone\,ms to \nTWarm\,ms with greedy outputs unchanged in 20/20
-requests. After a real process restart, loading the validated cache and producing the first token takes
-\nReadyMs--\nReadyColdMs\,ms instead of \nReadyAbsentMs\,ms. A
-fitted cost model explains the measured speed-ups across 128--8{,}192-token prefixes. On 124
-author-written requests the base model is exactly right on 88.7\% (95\% CI 81.9--93.2), and a LoRA
-adapter trained on synthetic data raises this to 96.8\% (paired McNemar $p=0.013$). Graded and
-outcome-based metrics show that most remaining errors stop safely rather than act wrongly. Against
-the same model on llama.cpp (Ollama), accuracy is equal and R2 is slower when warm (\nTWarm{} vs.\
-\nOllWarm\,ms), but after an unload llama.cpp re-evaluates the prompt and needs \nOllCold\,ms. The
-evaluation is limited to one machine and to small, author-constructed request sets; we state these
-limits explicitly and release the system, benchmarks and data.
+We built R2, a local voice assistant that maps developer requests to eleven typed actions.
+We asked how much time a laptop can save by reusing the fixed part of the prompt, including
+after a restart. R2 checks a fingerprint of the model weights, tokenizer, chat template,
+adapter and prefix before reusing the saved key--value cache. It also checks the structure
+of each layer. The model proposes an action. A separate policy checks permissions and
+requires confirmation for actions that change state.
+
+On an Apple M4 with Qwen3-1.7B, caching reduced time to first token from \nTNone{} to
+\nTWarm\,ms. Cached and uncached outputs matched on all 20 requests. After a restart, R2 produced the first token in
+\nReadyMs--\nReadyColdMs\,ms with a saved cache and \nReadyAbsentMs\,ms with a fresh
+prefix, excluding model loading. Ollama was faster with a warm cache (\nOllWarm\,ms).
+On an NVIDIA T4, SGLang's short prefill left little time to save by persisting the prefix.
+
+We evaluated \nNAll{} requests. We wrote \nNOrig{}, an AI assistant wrote and labelled
+\nNExt{}, and \nNMas{} out-of-scope requests came from MASSIVE. Exact accuracy was
+\nBaseAll\% for R2's base model, \nLoraAll\% with LoRA and \nOllAll\% for Ollama.
+Ollama outperformed the base model ($p=\nOllP$). The comparison with LoRA was inconclusive
+($p=0.58$). The adapter missed \nLoraMissed{} refusals, compared with \nBaseMissed{} for
+the base model. Testing requests from independent developers remains an open task.
 \end{abstract}
 
 \noindent\textbf{Index Terms}---KV cache, prefix caching, on-device LLM inference, constrained
@@ -550,11 +552,18 @@ Weight file & 0.94\,GB & KV / token & 112\,KiB \\
 \end{table}
 
 \paragraph{Evaluation sets.}
-All request sets were written by the authors (\cref{app:sets}). The \emph{dev} set (40 requests)
-was used while designing the prompt. The \emph{fresh} set (24) was written before the final prompt
-revision and not used to tune it. The \emph{test} set (60) was written later, before any training
-data, and deliberately targets weak spots observed during development. None overlaps the few-shot
-examples. Two multi-step sets contain 61 and 30 requests.
+We evaluated \nNAll{} single-intent requests. We wrote the original \nNOrig{}
+(\cref{app:sets}). We used 40 \emph{dev} requests to design the prompt, wrote 24
+\emph{fresh} requests before its final revision and added 60 \emph{test} requests
+to probe errors we had observed. For the \emph{extended} set, an AI assistant
+with access to the prompt and earlier errors wrote and labelled \nNExt{} requests
+across all eleven intents. No human annotator checked these labels.
+The \emph{MASSIVE} set (\nNMas) samples the English test
+partition of MASSIVE~\cite{fitzgerald2023massive}, whose requests crowd workers wrote for a general voice
+assistant, equally over its 18 scenarios. All are out of scope for R2 and should be refused. We
+sampled 120 with fixed exclusion rules and left out four as ambiguous. No new request shares 60\% or more of its words
+with a prompt example, a training example or an earlier request, and the prompt, the adapter and
+the labels were fixed before any model saw them. Two multi-step sets contain 61 and 30 requests.
 
 \paragraph{Metrics.}
 \emph{Exact accuracy} requires the intent and the normalised required parameters to match.
@@ -793,11 +802,10 @@ minutes, and which corresponds to a restart---Ollama re-evaluates the whole prom
 \nOllCold\,ms to the first token, whereas R2 needs \nReadyMs{} or \nReadyColdMs\,ms, \nRatioCached{} and
 \nRatioCold{} times less. This excludes model loading. Including everything the order reverses: Ollama's
 server keeps running and answers \nOllTotalS\,s after an unload, while a new R2 process needs \nSpawnS\,s, mostly for Python imports; outputs were identical before
-and after the unload in 20/20 requests on both runtimes. Third, accuracy is statistically
-indistinguishable: with the grammar both are exactly right on 110 of 124 requests, each solving six
-requests the other misses (McNemar $p=1.0$); without it, 107 vs.\ 104 ($p=0.58$). The LoRA adapter
-of \cref{sec:lora} exceeds the Ollama baseline (11 vs.\ 1 discordant requests, $p=0.006$), which
-reflects fine-tuning rather than the runtime. In short, on this hardware R2's advantage over a
+and after the unload in 20/20 requests on both runtimes. Third, on the original
+\nNOrig{} requests both are exactly right on 110 with the grammar, but on all \nNAll{} Ollama is significantly more
+accurate than R2's base model (\cref{sec:accuracy}). The difference between R2 with LoRA and Ollama was inconclusive (28 vs.\ 23
+discordant requests, $p=0.58$). In short, on this hardware R2's advantage over a
 standard local runtime lies in avoiding the prefill after a restart, the validity check and the execution policy, not in
 warm latency or accuracy.
 
@@ -830,8 +838,44 @@ user waits $W=R\,T_{\text{cold}}+(N-R)\,T_{\text{warm}}$ for first tokens. An in
 prefix at each cold start (\nReadyAbsentMs\,ms), a persistent one loads it (\nReadyMs\,ms).
 \Cref{tab:day} shows the result: no difference without restarts, and \nSavedS\,s saved by each one.
 Writing the file costs \nSaveMs\,ms once, so persistence pays off at the first restart. This is a
-calculation for the \emph{designs} with R2's measured times, not a measurement of those systems, whose absolute speed on
-other hardware differs.
+calculation for the \emph{designs} with R2's measured times; \cref{sec:hardware} measures SGLang itself.
+
+\subsection{Second machine and SGLang}\label{sec:hardware}
+
+\begin{table}[t]
+\centering\small
+\caption{Second machine: time to first token in ms, model loading excluded, and exact accuracy on all \nNAll{} requests.
+R2 on the T4: medians of 20 requests, means of 10 restarts. SGLang: means of 20 requests and 5 restarts, half-precision weights.}
+\label{tab:hardware}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & R2, M4 & R2, T4 & SGLang, T4 \\
+\midrule
+No cache & \nTNone & \nHwNone & -- \\
+Prefix in memory & \nTWarm & \nHwWarm & \nSgWarm \\
+Restart, saved cache & \nReadyMs & \nHwReady & -- \\
+Restart, no saved cache & \nReadyAbsentMs & \nHwAbsent & \nSgRestart \\
+\midrule
+Exact, base (\%) & \nBaseAll & \nHwBase & -- \\
+Exact, adapter (\%) & \nLoraAll & \nHwLora & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We repeated the main measurements on an NVIDIA Tesla T4 (Google Colab) with MLX's CUDA build
+(\cref{tab:hardware}). The relative results hold: the prefix cache makes the first token \nHwSpeed$\times$
+faster, a saved cache makes it \nHwRatio$\times$ faster after a restart, and cached and uncached
+outputs agree on 20/20 requests. Of \nNAll{} decisions, \nHwSameBase{} (base) and \nHwSameLora{} (adapter) are identical to
+those on the M4. The first in-memory request took \nHwOutlierS\,s, during which MLX probably compiled GPU
+code, so we report medians there.
+
+On the same T4, SGLang took \nSgWarm\,ms with a resident prefix and \nSgRestart\,ms
+on the first request after a restart. The prompt and schema matched, but SGLang used
+half-precision weights. The timing gap points to the importance of the software stack.
+The comparison leaves the contribution of each implementation choice open. Eliminating
+the entire difference between the two SGLang timings would save about \nSgSaved\,ms
+per restart, compared with \nSgStartS\,s to start its server.
 
 \subsection{Numerical equivalence}\label{sec:equiv}
 
@@ -920,6 +964,50 @@ routing collapses to 6.2\%. Rotating windows of 1{,}024, 512 and 256 positions d
 instructions and route only 25.0, 15.6 and 9.4\% correctly. Neither technique is enabled by default.
 
 \subsection{Accuracy}\label{sec:accuracy}
+
+\begin{table*}[t]
+\centering\small
+\caption{Exact accuracy (\%) by request set. Original: the \nNOrig{} requests of earlier versions (dev, fresh, test).
+Extended: written and labelled by an AI assistant. MASSIVE: out-of-scope requests written by crowd
+workers, all to be refused. Combined: Original and Extended. Macro-F1, graded and strict useful accuracy are over all \nNAll.
+$p$: exact McNemar test against the base model with the same constraint.}
+\label{tab:accuracyall}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrlrrrr@{}}
+\toprule
+Model & Constraint & Original (\nNOrig) & Extended (\nNExt) & MASSIVE (\nNMas) & Combined (\nNAut) & All \nNAll{} [95\% CI] & Macro-F1 & Graded & Strict & $p$ \\
+\midrule
+\inputrows{figures/accuracy_rows}\bottomrule
+\end{tabular}
+\end{table*}
+
+With the grammar enabled, the base model scored \nBaseOrig\% on the original requests,
+\nBaseExt\% on the extended set and \nBaseMas\% on MASSIVE (\cref{tab:accuracyall}).
+The adapter scored \nLoraOrig\%, \nLoraExt\% and \nLoraMas\% respectively. Across all
+\nNAll{} requests, the base model reached \nBaseAll\% (95\% CI \nBaseCI) and the
+adapter reached \nLoraAll\% (\nLoraCI). The adapter corrected \nLoraFixed{} errors
+and introduced \nLoraBroken{} new ones ($p\nLoraPrel$).
+
+Ollama reached \nOllAll\% (\nOllCI) using the same prompt, grammar and grading.
+It tied the base model on the original set. Across all sets, Ollama alone got
+\nOllFixed{} requests right and the base model alone got \nOllBroken{} right
+($p=\nOllP$). We used different 4-bit formats, so the comparison cannot isolate
+the effect of the runtime. In the comparison with LoRA, the adapter alone got
+28 requests right and Ollama alone got 23 right ($p=0.58$).
+Strict useful accuracy (\nBaseStrict\% for the base model, \nLoraStrict\% with the adapter) lies between exact
+and intent accuracy (\nBaseIntent{} and \nLoraIntent\%).
+
+The outcomes show how the system fails. Of the base model's \nBaseErr{} errors,
+\nBaseSafe{} are \emph{safe stops}: a clarifying question, refusal or help text, after which nothing runs.
+The adapter makes fewer errors (\nLoraErr) but only \nLoraSafe{} are safe stops; \nLoraMissed{} are
+\emph{missed refusals}, against \nBaseMissed{} for the base model. Most come from MASSIVE, where the adapter
+routed \nLoraRecall{} requests such as ``lower lights in kitchen'' to \texttt{recall\_preference}. The training
+templates included few everyday requests. This may explain why the adapter used
+that intent so often. All missed refusals resulted in an answer or a read-only
+action. The base model's one mistaken request to open Finder required confirmation.
+
+\paragraph{The original set in detail.} The rest of this section analyses the original \nNOrig{} requests.
 
 \begin{figure}[t]
 \centering
@@ -1155,8 +1243,7 @@ falls from 2.47 to 0.007 (\cref{fig:lora}a).
 The adapter is right on every dev and fresh request and on 56 of 60 test requests
 (\cref{tab:lora}). Over all 124 requests it fixes 12 cases and breaks 2 with the grammar
 ($p=0.013$), and fixes 18 and breaks 2 without it ($p=0.0004$); per set, only the test set without
-the grammar is significant on its own. The adapter makes the grammar redundant---unconstrained
-decoding produces no stray parameters---at unchanged TTFT. It fixes the file-reading,
+the grammar is significant on its own. On these 124 requests, removing the grammar left the adapter's accuracy and TTFT unchanged. It fixes the file-reading,
 vague-request and recall errors but still routes ``commit everything'' to \texttt{git\_status} and
 introduces two new errors. The near-zero validation loss shows that templated data is easy to fit;
 whether the gain transfers beyond author-written requests is an open question (\cref{sec:limits}).
@@ -1196,14 +1283,17 @@ respect is reuse across restarts with an explicit validity check.
 
 \subsection{Limitations and threats to validity}\label{sec:limits}
 
-\paragraph{Author-constructed data.}
-All evaluation sets (dev, fresh, test and both multi-step sets) and all adapter training data were
-created by the authors. The sets reflect our own phrasing, our expectations of how developers speak,
-and our knowledge of the system's weak spots; the test set was even written to target them. The
-reported accuracies may therefore differ, in either direction, from those on requests by independent
-users, and the dev set, which influenced the prompt, is optimistic. The fresh and test sets mitigate
-but do not remove this bias, since the final prompt revision was guided by failure categories
-observed on dev.
+\paragraph{Origin of the data.}
+We wrote the original requests and the training templates. The extended set reflects
+the wording and judgements of one AI assistant. We checked how sensitive exact accuracy
+was to those judgements. A second AI assistant reviewed the \nNExt{} extended requests
+and 40 MASSIVE requests after seeing the original labels. After case normalisation, the two sets of
+labels differed on 15 requests, four in intent and eleven in parameter value. Nine of those
+values were search patterns that also match capitalised filenames. We rescored the
+same predictions with the proposed labels. On these 235 requests, the base model
+went from 190 correct to 182, LoRA from 206 to 195 and Ollama from 205 to 195.
+We used the original labels for the main results. This check measures sensitivity to the choice of labels. The crowd-written MASSIVE requests test refusal. We still need in-scope
+requests from independent developers and human annotations. We also wrote both multi-step sets.
 
 \paragraph{Synthetic training data.}
 The adapter is trained exclusively on template-generated utterances. Templates cover a limited set
@@ -1211,18 +1301,18 @@ of syntactic patterns and vocabulary, and the validation loss of 0.007 shows how
 fits them. Decontamination by word overlap removes near-duplicates of evaluation requests but not
 shared templates of phrasing between the authors' synthetic data and their hand-written sets.
 Consequently, the 8.1-point gain of \cref{tab:lora} measures improvement on author-written requests;
-it is not evidence of robustness to real user language, and the adapter remains optional.
+it is not evidence of robustness to real user language. On all \nNAll{} requests the gain is \nLoraGain{} points,
+and the missed refusals on MASSIVE show the limits of the templates. The adapter remains optional.
 
 \paragraph{Sample size.}
-With 40, 24 and 60 requests, one case moves accuracy by 2.5, 4.2 and 1.7 points, and with fewer
+\nNAll{} requests give intervals of about $\pm3$--4 points. The ablation and rank sweep still use the original
+40, 24 and 60 requests, where one case moves accuracy by 2.5, 4.2 and 1.7 points, and with fewer
 than a few hundred datapoints interval estimates for LLM evaluations are fragile~\cite{bowyer2025clt}.
-Only the pooled adapter comparison is statistically significant; per-set and ablation differences
-are indicative.
+Per-set differences on the original requests and ablation differences are indicative.
 
-\paragraph{One machine, synthetic speech.}
-All timings come from a single M4 with 16\,GB. Absolute latencies will differ on other Apple silicon
-and on non-Apple hardware, although the cost model predicts how they scale with throughput and
-bandwidth. The llama.cpp baseline (\cref{sec:baseline}) runs on the same machine and uses a
+\paragraph{Two machines, synthetic speech.}
+Timings come from one M4 with 16\,GB and, for the main measurements, one T4 (\cref{sec:hardware}). No other Apple
+silicon was measured, and the cost model was fitted on the M4 only. The llama.cpp baseline (\cref{sec:baseline}) runs on the same machine and uses a
 different 4-bit format, and Ollama's unload is a proxy for a process restart. The speech
 measurements use synthesised rather than recorded, accented or noisy speech.
 
@@ -1245,9 +1335,9 @@ be read, and multi-step run history keeps only metadata.
 % ================================================================ 9 Future work
 \section{Future Work}
 
-The limitations above define the next steps: (1) larger evaluation sets collected from developers
-other than the authors, complemented by out-of-scope requests from public spoken-language corpora;
-(2) hand-written or user-collected training data for the adapter; (3) measurements on further Apple
+The limitations above define the next steps: (1) in-scope requests from developers other than the
+authors, labelled by independent annotators; (2) adapter training data with everyday out-of-scope
+requests and user phrasing; (3) measurements on further Apple
 silicon generations, repeating the llama.cpp comparison on each; (4) a user study with recorded speech; (5) a per-layer fingerprint to share cache layers
 between adapters, and a payload checksum for cache files; and (6) a multi-turn set with real
 follow-ups to decide how much history routing needs.
@@ -1255,13 +1345,20 @@ follow-ups to decide how much history routing needs.
 % ================================================================ 10 Conclusion
 \section{Conclusion}
 
-R2 shows that a small local model can serve as a responsive voice assistant when the system around
-it is designed for a narrow task. The individual techniques are established; their combination, a
-persistent prefix cache that is reused only when its validity is established from content, and a
-policy layer in which model output never authorises an action, yield a \nTWarm\,ms response start, a
-first token \nReadyMs--\nReadyColdMs\,ms after a restart (model loading excluded), and exact accuracy of 88.7\% (96.8\% with an adapter) on
-author-written requests, with errors that predominantly stop safely. Establishing how far these
-results carry to independent users and other hardware is the main remaining task.
+On the M4, saving the prefix reduced the wait for the first token after a restart
+from \nReadyAbsentMs{} to \nReadyMs\,ms when the file was in the operating system's
+cache, and to \nReadyColdMs\,ms when read from disk. These figures exclude model loading.
+From process start, R2 took \nSpawnS\,s with the saved prefix and \nSpawnAbsentS\,s
+without it. The T4 results show how strongly the benefit depends on prefill time.
+When we deliberately used the adapter's cache with the base model, \nStaleBase{} of
+\nNOrig{} base-model decisions changed silently. This is why we check the cache
+before reuse.
+
+The larger evaluation changed our assessment of accuracy. Ollama outperformed
+R2's base model. The data did not establish a difference between Ollama and LoRA. LoRA improved R2's exact accuracy by \nLoraGain{} percentage points
+and nearly doubled the number of missed refusals. The execution policy
+required confirmation for actions that could change state. Evaluating requests
+from independent developers with human labels is the next step.
 
 % ================================================================ back matter
 \section*{Author Contributions}
@@ -1269,7 +1366,7 @@ results carry to independent users and other hardware is the main remaining task
 HTTP API, SwiftUI macOS client, voice pipeline integration, tooling and testing.
 \textbf{Alireza Panahdoost} (research and machine learning): research questions, KV cache and
 constrained-decoding methodology, theoretical analysis, benchmark and evaluation design, error
-analysis. Both authors wrote and approved the manuscript.
+analysis. Both authors contributed to the manuscript.
 
 \section*{Acknowledgements}
 We thank the developers of MLX, mlx-lm, Qwen3, Whisper and Kokoro for releasing their work openly.

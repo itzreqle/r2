@@ -1,0 +1,8 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+first start (compiles, not counted): 476964 ms
+restart 1: start 77383 ms, first TTFT 383 ms, cached 0
+restart 2: start 72081 ms, first TTFT 305 ms, cached 0
+restart 3: start 67702 ms, first TTFT 299 ms, cached 0
+restart 4: start 65069 ms, first TTFT 305 ms, cached 0
+restart 5: start 64136 ms, first TTFT 310 ms, cached 0
+warm 48 ms, after restart 320 ms; wrote /content/r2/r2/artifacts/hardware/cloud-gpu/sglang_bench.json

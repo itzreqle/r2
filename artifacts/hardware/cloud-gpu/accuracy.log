@@ -1,0 +1,44 @@
+base/json      dev   exact 0.925 fallback 0.000
+base/json      fresh exact 0.917 fallback 0.000
+base/json      test  exact 0.850 fallback 0.000
+base/json      extended exact 0.841 fallback 0.000
+base/json      massive exact 0.767 fallback 0.000
+adapter/json   dev   exact 1.000 fallback 0.000
+adapter/json   fresh exact 1.000 fallback 0.000
+adapter/json   test  exact 0.917 fallback 0.000
+adapter/json   extended exact 0.892 fallback 0.000
+adapter/json   massive exact 0.793 fallback 0.000
+
+| Model | Constraint | dev (40) | fresh (24) | test (60) | extended (195) | massive (116) | TTFT (test) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| base | json | 92.5% | 91.7% | 85.0% | 84.1% | 76.7% | 515 ms |
+| adapter | json | 100.0% | 100.0% | 91.7% | 89.2% | 79.3% | 530 ms |
+
+Paired (adapter vs base): {
+ "json/dev": {
+  "only_base_right": 0,
+  "only_adapter_right": 3,
+  "mcnemar_p": 0.25
+ },
+ "json/fresh": {
+  "only_base_right": 0,
+  "only_adapter_right": 2,
+  "mcnemar_p": 0.5
+ },
+ "json/test": {
+  "only_base_right": 3,
+  "only_adapter_right": 7,
+  "mcnemar_p": 0.3438
+ },
+ "json/extended": {
+  "only_base_right": 10,
+  "only_adapter_right": 20,
+  "mcnemar_p": 0.0987
+ },
+ "json/massive": {
+  "only_base_right": 3,
+  "only_adapter_right": 6,
+  "mcnemar_p": 0.5078
+ }
+}
+wrote /content/r2/r2/artifacts/hardware/cloud-gpu/compare.json

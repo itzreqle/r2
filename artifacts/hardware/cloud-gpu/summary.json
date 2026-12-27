@@ -1,0 +1,36 @@
+{
+  "name": "cloud-gpu",
+  "host": {
+    "system": "Linux",
+    "os_version": "6.6.159+",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "memory_gb": 12.7,
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "virtual_machine": false,
+    "software": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "llguidance": "1.9.1",
+      "transformers": "5.27.1"
+    }
+  },
+  "steps": {
+    "kv": {
+      "ok": true,
+      "seconds": 422.5
+    },
+    "restart": {
+      "ok": true,
+      "seconds": 378.2
+    },
+    "scaling": {
+      "ok": true,
+      "seconds": 978.6
+    },
+    "accuracy": {
+      "ok": true,
+      "seconds": 940.2
+    }
+  }
+}

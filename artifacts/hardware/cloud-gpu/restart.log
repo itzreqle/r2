@@ -1,0 +1,23 @@
+trial 1/10
+trial 2/10
+trial 3/10
+trial 4/10
+trial 5/10
+trial 6/10
+trial 7/10
+trial 8/10
+trial 9/10
+trial 10/10
+
+cached: spawn to first token 6628 ms; prefix + first token 1181±77 ms; warm 506 ms
+  interpreter=49.6  imports=2036.2  model_load=1607.5  fingerprint=2.8  prompt=44.4  prefix=77.0  save=0.0  grammar=1707.0  first_token=1103.9
+  read=76.6 validate=0.17
+
+cold: spawn to first token 6725 ms; prefix + first token 1239±79 ms; warm 504 ms
+  interpreter=49.9  imports=2072.5  model_load=1650.0  fingerprint=2.5  prompt=40.0  prefix=125.4  save=0.0  grammar=1671.3  first_token=1113.4
+  read=125.0 validate=0.19
+
+absent: spawn to first token 17158 ms; prefix + first token 11618±86 ms; warm 505 ms
+  interpreter=48.2  imports=1922.4  model_load=1623.8  fingerprint=2.7  prompt=43.2  prefix=10820.6  save=181.2  grammar=1717.6  first_token=797.9
+  read=0.0 validate=0.00
+identical first output in all trials: True; wrote /content/r2/r2/artifacts/hardware/cloud-gpu/restart_bench.json

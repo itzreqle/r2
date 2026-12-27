@@ -135,7 +135,24 @@ Decision: `conversation_cache = false` and `history_window = "sliding"` stay the
 The history policy matters more than the cache. Choosing it needs a multi-turn follow-up set,
 which is listed as open in `docs/R2_PLAN.md`.
 
-## LoRA adapter vs base
+## All 435 requests (revision 4)
+
+| Model | Decoding | Original (124) | Extended (195) | MASSIVE (116) | All 435 [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: |
+| R2 base | free | 83.9% | 76.9% | 77.6% | 79.1% [75.0, 82.6] |
+| R2 base | JSON grammar (default) | 88.7% | 82.1% | 77.6% | 82.8% [78.9, 86.0] |
+| Ollama / llama.cpp | free | 86.3% | 80.5% | 88.8% | 84.4% [80.7, 87.5] |
+| Ollama / llama.cpp | JSON grammar | 88.7% | 86.7% | 88.8% | 87.8% [84.4, 90.6] |
+| R2 + LoRA | free | 96.8% | 89.7% | 80.2% | 89.2% [85.9, 91.8] |
+| R2 + LoRA | JSON grammar | 96.8% | 89.2% | 80.2% | 89.0% [85.7, 91.6] |
+
+The original requests were written by the authors. The extended ones were written **and labelled by an
+AI assistant** that knew the prompt; no human checked the labels. MASSIVE requests come from crowd
+workers and are all out of scope, so R2 should refuse them.
+
+Results: `artifacts/compare_r4.json`, `artifacts/ollama/`, `artifacts/soft_metrics_r4.json`.
+
+## LoRA adapter vs base (original 124 requests)
 
 `training/compare_lora.py` → `artifacts/lora_compare.json` (run `20261102T070331Z`: 700 steps,
 8 layers, lr 1e-4, seq 1536, masked prompt; val loss 2.47 → 0.007; 78 min on the M4).

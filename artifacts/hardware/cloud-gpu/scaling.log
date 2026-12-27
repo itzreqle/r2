@@ -1,0 +1,12 @@
+n=  128  uncached  2533.2 ms  cached  503.4 ms  x  5.0  decode  35.5 ms  kv   28.0 MiB  load  23.0 ms  |dlogit| 0 argmax_same=True
+n=  256  uncached  3585.7 ms  cached  507.3 ms  x  7.1  decode  35.1 ms  kv   28.0 MiB  load  31.0 ms  |dlogit| 0 argmax_same=True
+n=  512  uncached  6748.7 ms  cached  512.6 ms  x 13.2  decode  35.7 ms  kv   56.0 MiB  load  40.8 ms  |dlogit| 0 argmax_same=True
+n= 1024  uncached 12589.1 ms  cached  520.4 ms  x 24.2  decode  36.7 ms  kv  112.0 MiB  load  61.3 ms  |dlogit| 0 argmax_same=True
+n= 1118  uncached 13478.3 ms  cached  519.4 ms  x 25.9  decode  36.9 ms  kv  140.0 MiB  load  61.1 ms  |dlogit| 0 argmax_same=True
+n= 1536  uncached 18516.2 ms  cached  523.3 ms  x 35.4  decode  38.3 ms  kv  168.0 MiB  load  84.1 ms  |dlogit| 0 argmax_same=True
+n= 2048  uncached 19502.6 ms  cached  527.1 ms  x 37.0  decode  37.4 ms  kv  224.0 MiB  load  99.8 ms  |dlogit| 0 argmax_same=True
+n= 3072  uncached 31838.9 ms  cached  535.9 ms  x 59.4  decode  39.5 ms  kv  336.0 MiB  load 146.5 ms  |dlogit| 0 argmax_same=True
+n= 4096  uncached 38957.8 ms  cached  542.7 ms  x 71.8  decode  40.4 ms  kv  448.0 MiB  load 203.4 ms  |dlogit| 0 argmax_same=True
+sysctl: cannot stat /proc/sys/machdep/cpu/brand_string: No such file or directory
+sysctl: cannot stat /proc/sys/hw/memsize: No such file or directory
+wrote /content/r2/r2/artifacts/hardware/cloud-gpu/kv_scaling.json

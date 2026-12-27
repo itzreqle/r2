@@ -144,42 +144,86 @@ those files by `scripts/make_readme_charts.py`; every number was re-measured for
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/kv-ttft-dark.svg">
-  <img src="docs/images/charts/kv-ttft-light.svg" width="760" alt="Time to first token: 1,459 ms without a cache, 72 ms with the prefix cache, 72 ms with the cache loaded from disk">
+  <img src="docs/images/charts/kv-ttft-light.svg" width="760" alt="Time to first token: 1,390 ms without a cache, 70 ms with the prefix cache, 75 ms with the cache loaded from disk">
 </picture>
 
 | Cache mode | Setup | Tokens processed per request | Time to first token | Whole decision | Same output as no cache |
 | --- | --- | ---: | ---: | ---: | :---: |
-| None | — | 1,140 | 1,459 ms | 1,611 ms | — |
-| Prefix (RAM) | built once in 1.5 s | 22 | **72 ms** | 227 ms | 20 / 20 |
-| Persistent (disk) | loaded in 82 ms | 22 | **72 ms** | 229 ms | 20 / 20 |
+| None | — | 1,140 | 1,390 ms | 1,538 ms | — |
+| Prefix (RAM) | built once in 1.3 s | 22 | **70 ms** | 218 ms | 20 / 20 |
+| Persistent (disk) | loaded in 7.4 ms | 22 | **75 ms** | 225 ms | 20 / 20 |
 
 The cached prompt takes 147 MB of memory: 28 layers × 8 key/value heads × 128 dimensions × 2
 (keys and values) × 2 bytes = 112 KiB per token, allocated in 256-token steps.
 
-### Against llama.cpp: same speed when warm, 23× faster after a restart
+### After a restart: first token in 0.1 s instead of 1.5 s
 
-The same Qwen3-1.7B served by [Ollama](https://ollama.com) (llama.cpp Metal backend, Q4_K_M GGUF),
-with the same rendered prompt, R2's JSON schema passed as Ollama's `format`, and R2's own parser,
-validator and grader (`OllamaBackend`, `src/narrow_ai/models/ollama_backend.py`):
+20 new processes per condition (`training/bench_restart.py`), model loading excluded:
+
+| Saved cache | Prefix ready | First token | Sum |
+| --- | ---: | ---: | ---: |
+| In the system's file cache | 7.4 ms | 96 ms | **104 ms** |
+| Read from disk | 54 ms | 99 ms | **153 ms** |
+| None: recompute | 1,403 ms | 116 ms | 1,519 ms |
+
+From process start to first token it is 2.65 s with a saved cache and 4.09 s without, because Python
+imports, grammar compilation and model loading are included. Earlier versions of this page gave
+82 ms and 154 ms for a restart; the first included one generated token and the second counted it twice.
+
+### Against llama.cpp
+
+The same Qwen3-1.7B served by [Ollama](https://ollama.com) 0.40.19 (llama.cpp Metal backend, Q4_K_M
+GGUF), with the same rendered prompt, R2's JSON schema passed as Ollama's `format`, and R2's own
+parser, validator and grader (`src/narrow_ai/models/ollama_backend.py`):
 
 | | R2 (MLX) | Ollama / llama.cpp |
 | --- | ---: | ---: |
-| First token, prefix warm in memory | 72 ms | 79 ms |
-| First token after an unload or restart | **82 ms** (validated load from disk) | 1,878 ms (prompt re-evaluated) |
-| Exact match, 124 requests, JSON grammar | 110 (88.7%) | 110 (88.7%), McNemar *p* = 1.0 |
-| Exact match, no grammar | 104 (83.9%) | 107 (86.3%), *p* = 0.58 |
+| First token, prefix warm in memory | 70 ms | **45 ms** |
+| First token after a restart or unload, model loading excluded | **104 ms** (153 ms from disk) | 1,509 ms |
+| The same, everything included | 2.65 s (new process) | **2.13 s** (server already running) |
+| Exact match, 435 requests, JSON grammar | 82.8% (89.0% with LoRA) | 87.8% |
 
-R2 is not faster or more accurate than llama.cpp on a warm prefix. Its advantage is what happens
-after a restart, the fingerprint and per-layer check that decide whether a saved cache is valid,
-and the execution policy. The LoRA adapter (96.8%) beats the Ollama baseline (11 vs 1 discordant,
-*p* = 0.006). Raw outputs are in `artifacts/ollama/`.
+Ollama is faster when warm and more accurate than R2's base model (*p* = 0.0021); with the adapter the
+two are level (*p* = 0.58). R2's advantages are the prefill it avoids after a restart, the check that
+decides whether a saved cache is valid, and the execution policy.
 
-**Beyond exact match.** `training/soft_metrics.py` adds intent macro-F1, a graded parameter
-score and an outcome taxonomy (`artifacts/soft_metrics.json`). Of the base model's 14 errors with
-the grammar, 9 are *safe stops* (R2 asks or refuses instead of acting). The adapter leaves 4
-errors (2 near misses, 1 wrong read-only action, 1 missed refusal) and no safe stops.
+### On a second machine: NVIDIA T4, and SGLang
 
-### R2 picks the right action 85–96% of the time on unseen requests
+Google Colab, `notebooks/06_second_hardware.ipynb`, results in `artifacts/hardware/cloud-gpu/`. Time to first
+token, model loading excluded:
+
+| | R2, M4 | R2, T4 (MLX CUDA) | SGLang, T4 |
+| --- | ---: | ---: | ---: |
+| No cache | 1,390 ms | 10,579 ms | — |
+| Prefix in memory | 70 ms | 507 ms | 48 ms |
+| After a restart, saved cache | 104 ms | 1,181 ms | — |
+| After a restart, no saved cache | 1,519 ms | 11,618 ms | 320 ms |
+| Exact match, 435 requests, base / LoRA | 82.8% / 89.0% | 83.4% / 88.5% | — |
+
+The cache helps about as much on both machines. The absolute T4 times reflect MLX's CUDA build, not the GPU: SGLang is far
+faster on the same card. With prefill that fast, a saved cache would save SGLang at most about 0.27 s per restart, so persistence pays
+off where prefill is slow, as on a laptop.
+
+### Accuracy on 435 requests
+
+| Model | Decoding | Original (124) | Extended (195) | MASSIVE (116) | All 435 [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: |
+| R2 base | free | 83.9% | 76.9% | 77.6% | 79.1% [75.0, 82.6] |
+| R2 base | JSON grammar (default) | 88.7% | 82.1% | 77.6% | 82.8% [78.9, 86.0] |
+| Ollama / llama.cpp | free | 86.3% | 80.5% | 88.8% | 84.4% [80.7, 87.5] |
+| Ollama / llama.cpp | JSON grammar | 88.7% | 86.7% | 88.8% | 87.8% [84.4, 90.6] |
+| R2 + LoRA | free | 96.8% | 89.7% | 80.2% | 89.2% [85.9, 91.8] |
+| R2 + LoRA | JSON grammar | 96.8% | 89.2% | 80.2% | 89.0% [85.7, 91.6] |
+
+The original requests were written by the authors. The extended ones were written **and labelled by an
+AI assistant** that knew the prompt; no human checked the labels. MASSIVE requests come from crowd
+workers and are all out of scope, so R2 should refuse them.
+
+The adapter fixes 39 base-model errors and breaks 12 (*p* = 0.0002), but it refuses out-of-scope
+requests less reliably: 25 missed refusals against 13. Every one of them led to a read-only action or an answer. Raw outputs:
+`artifacts/compare_r4.json`, `artifacts/ollama/`; error types and other metrics: `artifacts/soft_metrics_r4.json`.
+
+### The original 124 requests in detail
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/charts/accuracy-dark.svg">
@@ -301,7 +345,7 @@ loss on the decision only. It took 78 minutes on the M4, using only the cached b
 | **LoRA** | JSON grammar | **100%** | **100%** | **93.3%** | **96.8%** [92.0, 98.7] |
 | **LoRA** | free | **100%** | **100%** | **93.3%** | **96.8%** [92.0, 98.7] |
 
-Over all 124 requests the adapter fixes 12 cases and breaks 2 (paired McNemar p = 0.013 with
+Over the original 124 requests the adapter fixes 12 cases and breaks 2 (paired McNemar p = 0.013 with
 the grammar, p = 0.0004 without). With the adapter the grammar no longer matters, and TTFT is
 unchanged. It still sends "commit everything" to `git_status`. The training data is templated
 and the eval sets are small, so the adapter stays opt-in (`model.adapter_path`). Reproduce
@@ -357,7 +401,7 @@ sequenceDiagram
     participant Core as R2 core
     participant Cache as KV cache
     participant Model as Qwen3 on MLX
-    Note over Core,Cache: At startup, load the 1,118-token prefix from disk (82 ms) or build it once (1.5 s)
+    Note over Core,Cache: At startup, load the 1,118-token prefix from disk (7–54 ms) or build it once (1.4 s)
     App->>Core: find the swift files
     Core->>Cache: borrow the cached prefix
     Core->>Model: process only the ~22 new tokens
@@ -405,7 +449,7 @@ for coursework, a thesis chapter or a reading group on efficient on-device LLMs.
 **Paper.** *R2: A Narrow, On-Device Voice Assistant with Persistent Prefix KV Caching and
 Constrained Intent Decoding* comes in two versions:
 
-- [`paper/r2-ieee.pdf`](paper/r2-ieee.pdf): an 8-page IEEE journal version (IEEEtran), aimed at
+- [`paper/r2-ieee.pdf`](paper/r2-ieee.pdf): a 9-page IEEE journal version with appendices (IEEEtran), aimed at
   arXiv and IEEE venues, with the implementation detail in Appendices A–F.
 - [`paper/r2-whitepaper.pdf`](paper/r2-whitepaper.pdf): the extended version, kept as a
   technical-report companion with every figure and table.
@@ -419,14 +463,14 @@ llama.cpp baseline, and soft metrics. It states the novelty realistically and gi
 limitations section.
 
 LaTeX source and figure scripts are in [`paper/`](paper/). Build the IEEE version with
-`paper/build_ieee.sh` (tectonic) and the extended version with `paper/build.sh`.
+`paper/build_ieee.sh` (TinyTeX) and the extended version with `paper/build.sh`.
 
 **Research questions it answers**
 
 1. How much does prefix KV caching cut latency for a narrow assistant with a long, fixed
-   prompt? *(20.4× faster first token; output unchanged in all 20 requests)*
-2. Can a cached prompt survive restarts, and what does loading it cost? *(82 ms from disk vs
-   1.5 s to rebuild, guarded by a content-based fingerprint and a per-layer check)*
+   prompt? *(19.8× faster first token; output unchanged in all 20 requests)*
+2. Can a cached prompt survive restarts, and what does loading it cost? *(7 ms, or 54 ms from a cold disk, vs
+   1.4 s to rebuild, guarded by a content-based fingerprint and a per-layer check)*
 3. Which matters more for a 1.7B model's structured output: few-shot examples or constrained
    decoding? *(few-shot: +15 to +27 exact points across the three sets; with strict validation,
    a JSON-schema grammar adds 4–12 more and removes every fallback)*
