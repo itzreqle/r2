@@ -5,8 +5,10 @@
 
 Uses the 20 dev utterances of ``bench_kv.py`` and R2's rendered prompt. For each restart the
 server process is started from nothing, so its in-memory radix cache is empty, and the first
-request pays the whole prefill. Server start-up time is reported separately, as model loading
-is for the other runtimes. Then the 20 requests run on the last server, prefix resident.
+request pays the whole prefill. One start before the measured ones is not counted: on it SGLang
+compiles GPU code, which it keeps on disk for later starts. Server start-up time is reported
+separately, as model loading is for the other runtimes. Then the 20 requests run on the last
+server, prefix resident.
 Weights: Qwen/Qwen3-1.7B in half precision (SGLang can't load the MLX 4-bit format).
 Needs an NVIDIA GPU; run it through training/run_hardware.py. Loopback only.
 """
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics as st
 import subprocess
 import sys
@@ -39,8 +42,10 @@ def start(python: str, model: str, log, extra: list[str]) -> tuple[subprocess.Po
     cmd = [python, "-m", "sglang.launch_server", "--model-path", model, "--host", "127.0.0.1",
            "--port", URL.rsplit(":", 1)[1], "--dtype", "float16", "--context-length", "4096",
            "--mem-fraction-static", "0.7", *extra]
-    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    while time.monotonic() - t0 < 600:
+    # SGLang calls build tools (ninja) by name, so its environment's bin folder must be on PATH.
+    env = {**os.environ, "PATH": f"{Path(python).parent}{os.pathsep}{os.environ['PATH']}"}
+    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
+    while time.monotonic() - t0 < 1800:
         if proc.poll() is not None:
             raise RuntimeError(f"sglang exited with {proc.returncode}; see the log")
         try:
@@ -50,7 +55,7 @@ def start(python: str, model: str, log, extra: list[str]) -> tuple[subprocess.Po
         except (urllib.error.URLError, OSError):
             time.sleep(1)
     stop(proc)
-    raise RuntimeError("sglang did not become ready in 10 minutes")
+    raise RuntimeError("sglang did not become ready in 30 minutes")
 
 
 def stop(proc: subprocess.Popen) -> None:
@@ -119,6 +124,12 @@ def main() -> int:
     restart, startup, warm = [], [], []
     memory = ""
     with args.out.with_suffix(".log").open("w") as log:
+        proc, first_start = start(args.python, args.model, log, args.server_arg)
+        try:
+            ask(prompts[0], schema)
+        finally:
+            stop(proc)
+        print(f"first start (compiles, not counted): {first_start:.0f} ms", flush=True)
         for i in range(args.restarts):
             proc, ms = start(args.python, args.model, log, args.server_arg)
             try:
@@ -137,7 +148,7 @@ def main() -> int:
     report = {
         "host": host_info(), "model": args.model, "dtype": "float16", "schema": bool(schema),
         "server_args": args.server_arg, "gpu_memory_used": memory,
-        "server_start_ms": summarise(startup),
+        "first_start_ms": first_start, "server_start_ms": summarise(startup),
         "restart_ttft_ms": summarise([r["ttft_ms"] for r in restart]),
         "warm_ttft_ms": summarise([r["ttft_ms"] for r in warm]),
         "cases": {"restart": restart, "warm": warm},
