@@ -225,6 +225,7 @@ class PrefixKVCache:
         import mlx.core as mx
 
         mx.eval([c.state for c in cache])  # materialize (mx.load is lazy) for honest timing
+        t_read = time.perf_counter()
         if meta.get("fingerprint") != fp["fingerprint"]:
             logger.warning("KV cache fingerprint mismatch, rebuilding")
             return False
@@ -238,7 +239,10 @@ class PrefixKVCache:
             os.utime(path)  # recency for LRU eviction
         except OSError:
             pass
-        self.stats.load_ms = (time.perf_counter() - t0) * 1000
+        now = time.perf_counter()
+        self.stats.load_ms = (now - t0) * 1000  # read + validate
+        self.stats.extra["read_ms"] = (t_read - t0) * 1000
+        self.stats.extra["validate_ms"] = (now - t_read) * 1000
         self.stats.source = "disk"
         self.stats.path = str(path)
         logger.info("KV prefix cache loaded from disk in %.0f ms", self.stats.load_ms)

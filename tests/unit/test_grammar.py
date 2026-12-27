@@ -165,3 +165,23 @@ def test_intent_constraint_fails_closed_when_nothing_allowed(tiny):
     eos = next(iter(tiny.eos_token_ids))
     finite = [i for i in range(out.shape[-1]) if out[0, i].item() > -1e30]
     assert c.failed and finite == [eos]
+
+
+@pytest.mark.parametrize("extra", [0, 7, 40])
+def test_portable_mask_equals_the_metal_kernel(extra):
+    """R2 must decide the same with MLX on CUDA/CPU, where the Metal kernel can't run."""
+    import numpy as np
+
+    from narrow_ai.models.json_constraint import apply_bitmask_portable
+
+    if not mx.metal.is_available():
+        pytest.skip("needs Metal to compare against")
+    from llguidance.mlx import apply_token_bitmask
+
+    rng = np.random.default_rng(0)
+    mask = rng.integers(-(2**31), 2**31 - 1, size=(1, 10), dtype=np.int32)
+    logits = mx.array(rng.normal(size=(1, 320 + extra)).astype(np.float32))
+    a = np.array(apply_token_bitmask(logits, mask))
+    b = np.array(apply_bitmask_portable(logits, mask))
+    assert np.array_equal(a, b)
+    assert np.isinf(b[0, 320:]).all()  # padded vocabulary is never allowed

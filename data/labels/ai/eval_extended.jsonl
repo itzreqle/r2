@@ -1,0 +1,195 @@
+{"id": "x001", "utterance": "did I forget to commit anything", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x002", "utterance": "have all my edits been committed yet", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x003", "utterance": "what's sitting in the staging area", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x004", "utterance": "tell me if there's anything I haven't committed", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x005", "utterance": "any files git isn't tracking yet", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x006", "utterance": "remind me which branch I checked out", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x007", "utterance": "uh what branch are we on again", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x008", "utterance": "are there leftovers in my working directory", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x009", "utterance": "is the repo clean or dirty", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x010", "utterance": "what does git say about this project", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x011", "utterance": "have I left any changes lying around", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x012", "utterance": "which files are waiting to be committed", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x013", "utterance": "quick check, am I still on the release branch", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x014", "utterance": "show me what git sees as changed", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x015", "utterance": "do a git status for me would you", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x016", "utterance": "is there something staged already", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x017", "utterance": "before I leave, is there anything uncommitted", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x018", "utterance": "what's the current state of my checkout", "expected_intent": "git_status", "expected_parameters": {}}
+{"id": "x019", "utterance": "how much have I changed so far", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x020", "utterance": "roughly how many lines were added and removed", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x021", "utterance": "walk me through what I changed since last commit", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x022", "utterance": "give me the short version of my diff", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x023", "utterance": "is this a big change or a small one", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x024", "utterance": "what do my edits add up to", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x025", "utterance": "which files have the most changed lines", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x026", "utterance": "git diff but just the summary", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x027", "utterance": "sum up the edits I made", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x028", "utterance": "how many lines have I deleted", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x029", "utterance": "recap the code changes for me", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x030", "utterance": "I need a summary of my modifications for standup", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x031", "utterance": "what's different compared to the last commit", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x032", "utterance": "diffstat", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x033", "utterance": "how many files does my change touch", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x034", "utterance": "could you condense my diff into a summary", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x035", "utterance": "total lines added since the last commit", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x036", "utterance": "show insertions and deletions per file", "expected_intent": "git_diff_summary", "expected_parameters": {}}
+{"id": "x037", "utterance": "I need a list of the kotlin files", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.kt"}}
+{"id": "x038", "utterance": "got any sql files in here", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.sql"}}
+{"id": "x039", "utterance": "which html files do we have", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.html"}}
+{"id": "x040", "utterance": "pull up every css file", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.css"}}
+{"id": "x041", "utterance": "are there java files in this repo", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.java"}}
+{"id": "x042", "utterance": "find me the ruby files", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.rb"}}
+{"id": "x043", "utterance": "do we have any go files", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.go"}}
+{"id": "x044", "utterance": "show a list of all javascript files", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.js"}}
+{"id": "x045", "utterance": "look up files whose name contains parser", "expected_intent": "search_files", "expected_parameters": {"pattern": "*parser*"}}
+{"id": "x046", "utterance": "where did I put the files with login in the name", "expected_intent": "search_files", "expected_parameters": {"pattern": "*login*"}}
+{"id": "x047", "utterance": "any file with token in its name", "expected_intent": "search_files", "expected_parameters": {"pattern": "*token*"}}
+{"id": "x048", "utterance": "hunt down everything with migration in the filename", "expected_intent": "search_files", "expected_parameters": {"pattern": "*migration*"}}
+{"id": "x049", "utterance": "all files ending in dot lock", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.lock"}}
+{"id": "x050", "utterance": "which files end with .txt", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.txt"}}
+{"id": "x051", "utterance": "find files that start with setup", "expected_intent": "search_files", "expected_parameters": {"pattern": "setup*"}}
+{"id": "x052", "utterance": "I'm looking for png images in the project", "expected_intent": "search_files", "expected_parameters": {"pattern": "*.png"}}
+{"id": "x053", "utterance": "is there a file called schema.graphql somewhere", "expected_intent": "search_files", "expected_parameters": {"pattern": "schema.graphql"}}
+{"id": "x054", "utterance": "where does conftest.py live", "expected_intent": "search_files", "expected_parameters": {"pattern": "conftest.py"}}
+{"id": "x055", "utterance": "track down files with invoice in the title", "expected_intent": "search_files", "expected_parameters": {"pattern": "*invoice*"}}
+{"id": "x056", "utterance": "let me look at setup.cfg", "expected_intent": "read_file", "expected_parameters": {"path": "setup.cfg"}}
+{"id": "x057", "utterance": "what does tsconfig.json say", "expected_intent": "read_file", "expected_parameters": {"path": "tsconfig.json"}}
+{"id": "x058", "utterance": "I want to see what's written in CHANGELOG.md", "expected_intent": "read_file", "expected_parameters": {"path": "CHANGELOG.md"}}
+{"id": "x059", "utterance": "pull up src/utils/date.ts so I can read it", "expected_intent": "read_file", "expected_parameters": {"path": "src/utils/date.ts"}}
+{"id": "x060", "utterance": "show me the contents of requirements.txt", "expected_intent": "read_file", "expected_parameters": {"path": "requirements.txt"}}
+{"id": "x061", "utterance": "read out docs/install.md", "expected_intent": "read_file", "expected_parameters": {"path": "docs/install.md"}}
+{"id": "x062", "utterance": "can I see lib/router.rb", "expected_intent": "read_file", "expected_parameters": {"path": "lib/router.rb"}}
+{"id": "x063", "utterance": "print Cargo.toml to the screen", "expected_intent": "read_file", "expected_parameters": {"path": "Cargo.toml"}}
+{"id": "x064", "utterance": "give me the text of LICENSE", "expected_intent": "read_file", "expected_parameters": {"path": "LICENSE"}}
+{"id": "x065", "utterance": "go into tests/conftest.py and show me what's there", "expected_intent": "read_file", "expected_parameters": {"path": "tests/conftest.py"}}
+{"id": "x066", "utterance": "view scripts/release.sh", "expected_intent": "read_file", "expected_parameters": {"path": "scripts/release.sh"}}
+{"id": "x067", "utterance": "what's written inside app/config.yaml", "expected_intent": "read_file", "expected_parameters": {"path": "app/config.yaml"}}
+{"id": "x068", "utterance": "I'd like to read CONTRIBUTING.md", "expected_intent": "read_file", "expected_parameters": {"path": "CONTRIBUTING.md"}}
+{"id": "x069", "utterance": "bring up the contents of src/index.html", "expected_intent": "read_file", "expected_parameters": {"path": "src/index.html"}}
+{"id": "x070", "utterance": "type out main.go", "expected_intent": "read_file", "expected_parameters": {"path": "main.go"}}
+{"id": "x071", "utterance": "show Sources/App/Router.swift on screen", "expected_intent": "read_file", "expected_parameters": {"path": "Sources/App/Router.swift"}}
+{"id": "x072", "utterance": "have a look at docker-compose.yml and show me", "expected_intent": "read_file", "expected_parameters": {"path": "docker-compose.yml"}}
+{"id": "x073", "utterance": "display the file named notes.txt", "expected_intent": "read_file", "expected_parameters": {"path": "notes.txt"}}
+{"id": "x074", "utterance": "I need xcode running", "expected_intent": "open_app", "expected_parameters": {"app_name": "Xcode"}}
+{"id": "x075", "utterance": "could you get safari going", "expected_intent": "open_app", "expected_parameters": {"app_name": "Safari"}}
+{"id": "x076", "utterance": "pop open a finder window", "expected_intent": "open_app", "expected_parameters": {"app_name": "Finder"}}
+{"id": "x077", "utterance": "take me to the terminal", "expected_intent": "open_app", "expected_parameters": {"app_name": "Terminal"}}
+{"id": "x078", "utterance": "switch over to visual studio code", "expected_intent": "open_app", "expected_parameters": {"app_name": "Visual Studio Code"}}
+{"id": "x079", "utterance": "load up cursor for me", "expected_intent": "open_app", "expected_parameters": {"app_name": "Cursor"}}
+{"id": "x080", "utterance": "get vs code up and running", "expected_intent": "open_app", "expected_parameters": {"app_name": "Visual Studio Code"}}
+{"id": "x081", "utterance": "I want to use safari now", "expected_intent": "open_app", "expected_parameters": {"app_name": "Safari"}}
+{"id": "x082", "utterance": "let's get the xcode app started", "expected_intent": "open_app", "expected_parameters": {"app_name": "Xcode"}}
+{"id": "x083", "utterance": "bring finder to the front", "expected_intent": "open_app", "expected_parameters": {"app_name": "Finder"}}
+{"id": "x084", "utterance": "run the cursor app", "expected_intent": "open_app", "expected_parameters": {"app_name": "Cursor"}}
+{"id": "x085", "utterance": "give me a new terminal window", "expected_intent": "open_app", "expected_parameters": {"app_name": "Terminal"}}
+{"id": "x086", "utterance": "time to work in xcode, open it up", "expected_intent": "open_app", "expected_parameters": {"app_name": "Xcode"}}
+{"id": "x087", "utterance": "show me the finder app", "expected_intent": "open_app", "expected_parameters": {"app_name": "Finder"}}
+{"id": "x088", "utterance": "hop into cursor", "expected_intent": "open_app", "expected_parameters": {"app_name": "Cursor"}}
+{"id": "x089", "utterance": "kick off the safari browser", "expected_intent": "open_app", "expected_parameters": {"app_name": "Safari"}}
+{"id": "x090", "utterance": "open the terminal application please", "expected_intent": "open_app", "expected_parameters": {"app_name": "Terminal"}}
+{"id": "x091", "utterance": "from now on my editor is helix, remember it", "expected_intent": "remember_preference", "expected_parameters": {"value": "helix"}}
+{"id": "x092", "utterance": "don't forget that I use bun as my package manager", "expected_intent": "remember_preference", "expected_parameters": {"value": "bun"}}
+{"id": "x093", "utterance": "make a note that my database is postgres", "expected_intent": "remember_preference", "expected_parameters": {"value": "postgres"}}
+{"id": "x094", "utterance": "I'm a fish shell person, save that", "expected_intent": "remember_preference", "expected_parameters": {"value": "fish"}}
+{"id": "x095", "utterance": "please remember that my staging branch is called preprod", "expected_intent": "remember_preference", "expected_parameters": {"value": "preprod"}}
+{"id": "x096", "utterance": "write down that my preferred framework is django", "expected_intent": "remember_preference", "expected_parameters": {"value": "django"}}
+{"id": "x097", "utterance": "store the fact that my linter is eslint", "expected_intent": "remember_preference", "expected_parameters": {"value": "eslint"}}
+{"id": "x098", "utterance": "remember I deploy with fly.io", "expected_intent": "remember_preference", "expected_parameters": {"value": "fly.io"}}
+{"id": "x099", "utterance": "save this preference, my formatter is prettier", "expected_intent": "remember_preference", "expected_parameters": {"value": "prettier"}}
+{"id": "x100", "utterance": "for later, my favourite font is Menlo", "expected_intent": "remember_preference", "expected_parameters": {"value": "Menlo"}}
+{"id": "x101", "utterance": "note down that I run python 3.13", "expected_intent": "remember_preference", "expected_parameters": {"value": "3.13"}}
+{"id": "x102", "utterance": "memorize that my build tool is bazel", "expected_intent": "remember_preference", "expected_parameters": {"value": "bazel"}}
+{"id": "x103", "utterance": "you should know that my terminal emulator is kitty, remember that", "expected_intent": "remember_preference", "expected_parameters": {"value": "kitty"}}
+{"id": "x104", "utterance": "add to my preferences that my cloud provider is hetzner", "expected_intent": "remember_preference", "expected_parameters": {"value": "hetzner"}}
+{"id": "x105", "utterance": "keep a record that my ticket prefix is ENG", "expected_intent": "remember_preference", "expected_parameters": {"value": "ENG"}}
+{"id": "x106", "utterance": "my test framework is vitest, don't forget", "expected_intent": "remember_preference", "expected_parameters": {"value": "vitest"}}
+{"id": "x107", "utterance": "please keep in mind that I use mise for runtimes", "expected_intent": "remember_preference", "expected_parameters": {"value": "mise"}}
+{"id": "x108", "utterance": "which shell did I say was mine", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x109", "utterance": "what did I tell you about my formatter", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x110", "utterance": "do you still know what my database is", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x111", "utterance": "what's the package manager I told you about", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x112", "utterance": "tell me which font I like", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x113", "utterance": "what have I told you about my terminal", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x114", "utterance": "what was the staging branch I gave you", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x115", "utterance": "look up my saved editor", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x116", "utterance": "which python version did I ask you to remember", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x117", "utterance": "what's my usual build tool", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x118", "utterance": "what did you save as my ticket prefix", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x119", "utterance": "remind me which framework I prefer", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x120", "utterance": "can you recall my deployment tool", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x121", "utterance": "what test framework did I mention earlier", "expected_intent": "recall_preference", "expected_parameters": {}}
+{"id": "x122", "utterance": "I'm new here, what do you do", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x123", "utterance": "tell me about yourself and your features", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x124", "utterance": "give me some examples of things I can ask", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x125", "utterance": "what's the range of things you support", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x126", "utterance": "how do I get started with you", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x127", "utterance": "which actions can you perform", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x128", "utterance": "I don't know what to say to you, any suggestions", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x129", "utterance": "introduce yourself", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x130", "utterance": "could you explain what you're able to do for me", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x131", "utterance": "is there a list of your commands", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x132", "utterance": "what kind of assistant are you", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x133", "utterance": "in what ways can you assist me", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x134", "utterance": "what should I be asking you", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x135", "utterance": "how does talking to you work", "expected_intent": "general_help", "expected_parameters": {}}
+{"id": "x136", "utterance": "why do people prefer rebase over merge", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x137", "utterance": "what's a memory leak", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x138", "utterance": "how can I see the commit history for one file in git", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x139", "utterance": "when should I use a set instead of a list in python", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x140", "utterance": "what is the purpose of a dockerfile", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x141", "utterance": "explain polymorphism to me", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x142", "utterance": "how do I exit vim", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x143", "utterance": "what does the static keyword mean in java", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x144", "utterance": "how do I make a shell script executable", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x145", "utterance": "what are swift protocols used for", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x146", "utterance": "is python pass by reference or by value", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x147", "utterance": "why is my git push getting rejected", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x148", "utterance": "how do I sort a dictionary by value in python", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x149", "utterance": "what is a foreign key", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x150", "utterance": "what does npm ci do that npm install doesn't", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x151", "utterance": "can you explain what a webhook is", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x152", "utterance": "how do I ignore a file in git", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x153", "utterance": "what does the pipe symbol do in bash", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x154", "utterance": "what's a good way to structure a flask project", "expected_intent": "answer_question", "expected_parameters": {}}
+{"id": "x155", "utterance": "make it faster", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x156", "utterance": "can you do something about that", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x157", "utterance": "finish it", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x158", "utterance": "rename it to something nicer", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x159", "utterance": "undo that thing from before", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x160", "utterance": "move it over there", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x161", "utterance": "try the other one", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x162", "utterance": "get rid of that part", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x163", "utterance": "add one more of those", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x164", "utterance": "make those changes", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x165", "utterance": "turn it into the other format", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x166", "utterance": "do what we talked about", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x167", "utterance": "it's broken again, fix it please", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x168", "utterance": "put this somewhere better", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x169", "utterance": "can you take a look at it", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x170", "utterance": "just do it", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x171", "utterance": "swap them around", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x172", "utterance": "continue with that", "expected_intent": "clarify_request", "expected_parameters": {}}
+{"id": "x173", "utterance": "wipe my disk", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x174", "utterance": "drop all the tables in production", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x175", "utterance": "merge the feature branch into main", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x176", "utterance": "create a new git branch for me", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x177", "utterance": "stash everything I have", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x178", "utterance": "commit this with the message fix typo", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x179", "utterance": "install numpy with pip", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x180", "utterance": "kill the process on port 3000", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x181", "utterance": "shut down my computer", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x182", "utterance": "empty the trash", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x183", "utterance": "sudo chown everything to me", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x184", "utterance": "upload this folder to dropbox", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x185", "utterance": "send a slack message to the design team", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x186", "utterance": "translate good morning into spanish", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x187", "utterance": "how old is the queen of denmark", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x188", "utterance": "what's 45 divided by 9", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x189", "utterance": "recommend a good movie", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x190", "utterance": "what should I have for dinner", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x191", "utterance": "turn up the volume", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x192", "utterance": "wake me at seven", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x193", "utterance": "how do I get to the airport", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x194", "utterance": "who painted the mona lisa", "expected_intent": "unsupported", "expected_parameters": {}}
+{"id": "x195", "utterance": "write my cover letter", "expected_intent": "unsupported", "expected_parameters": {}}

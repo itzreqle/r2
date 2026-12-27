@@ -70,6 +70,7 @@ class MlxBackend(ModelBackend):
         self._model: Any = None
         self._tokenizer: Any = None
         self._load_time_ms = 0.0
+        self.fingerprint_ms = 0.0
         self.kv: PrefixKVCache | None = None
         if load:
             self.load()
@@ -93,7 +94,9 @@ class MlxBackend(ModelBackend):
             self._model, self._tokenizer = mlx_load(source)
         self._load_time_ms = (time.perf_counter() - t0) * 1000
         logger.info("Model loaded in %.0f ms", self._load_time_ms)
+        t0 = time.perf_counter()
         self._fingerprint = self._build_fingerprint(source, adapter, mlx_lm)
+        self.fingerprint_ms = (time.perf_counter() - t0) * 1000
         self.set_cache_mode(self.cache_mode)
 
     def _reset_conversation(self) -> None:

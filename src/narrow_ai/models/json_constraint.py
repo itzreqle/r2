@@ -8,7 +8,8 @@ names, types, enums, lengths, no extra keys) to the schema from
 How it works per decode step: the llguidance matcher consumes the tokens sampled
 so far, fills a packed bitmask of the tokens that keep the output inside the
 grammar (~tens of µs on CPU), and llguidance's Metal kernel sets every other
-logit to -inf.
+logit to -inf. Without Metal (MLX on CUDA or CPU) :func:`apply_bitmask_portable`
+does the same with ordinary MLX operations.
 
 **Fail closed.** If the matcher errors, or no token is allowed, only EOS stays
 possible. The (incomplete) output then fails to parse and goes through the usual
@@ -70,6 +71,33 @@ def eos_only(logits: Any, ids: list[int]) -> Any:
     mask = np.full((vocab,), -np.inf, dtype=np.float32)
     mask[[i for i in ids if i < vocab]] = 0.0
     return logits + mx.array(mask)
+
+
+def apply_bitmask_portable(logits: Any, bitmask: Any) -> Any:
+    """Same result as llguidance's Metal kernel, on any MLX device.
+
+    ``bitmask`` is ``(1, n_words)`` packed int32, least significant bit first. Logits
+    beyond the mask (a padded model vocabulary) are masked too.
+    """
+    import mlx.core as mx
+
+    vocab = logits.shape[-1]
+    bits = np.unpackbits(bitmask.astype("<i4").view(np.uint8), axis=-1, bitorder="little")
+    allowed = np.zeros((bitmask.shape[0], vocab), dtype=bool)
+    n = min(vocab, bits.shape[-1])
+    allowed[:, :n] = bits[:, :n].astype(bool)
+    return mx.where(mx.array(allowed), logits, mx.array(-float("inf"), dtype=logits.dtype))
+
+
+def mask_function() -> Any:
+    """The fastest mask application this machine supports."""
+    import mlx.core as mx
+
+    if mx.metal.is_available() and mx.default_device().type == mx.DeviceType.gpu:
+        from llguidance.mlx import apply_token_bitmask
+
+        return apply_token_bitmask
+    return apply_bitmask_portable
 
 
 def llg_tokenizer(tokenizer: Any) -> Any:
@@ -143,9 +171,7 @@ class JsonSchemaConstraint:
         if not self.bitmask.any():
             return self._fail("grammar allows no token", logits)
         if self._apply is None:
-            from llguidance.mlx import apply_token_bitmask
-
-            self._apply = apply_token_bitmask
+            self._apply = mask_function()
         out = self._apply(logits, self.bitmask)
         self.masked_steps += 1
         return out.reshape(logits.shape)

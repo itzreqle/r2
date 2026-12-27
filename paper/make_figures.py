@@ -559,12 +559,18 @@ def fig_comparison() -> None:
     """(a) prefix cost by situation, R2 vs. Ollama; (b) error outcomes of the 124 requests."""
     kv = load("kv_bench.json")["modes"]
     ol = load("ollama/bench_json.json")
+    restart = load("restart_bench.json")["summary"]
+
+    def stage(cond: str, name: str) -> float:
+        return restart[cond]["stages"][name]["mean"]
+
     fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 1.85), gridspec_kw={"width_ratios": [1.3, 0.8]})
 
     rows = [  # (label, [(value, color, segment name)])
         ("R2, no cache", [(kv["none"]["ttft_ms_mean"], NEUTRAL, None)]),
         ("R2, warm prefix", [(kv["prefix"]["ttft_ms_mean"], BLUE, None)]),
-        ("R2, after restart", [(82, AQUA, "cache load"), (kv["persistent"]["ttft_ms_mean"], BLUE, None)]),
+        ("R2, after restart", [(stage("cached", "prefix"), AQUA, "cache load"),
+                               (stage("cached", "first_token"), BLUE, None)]),
         ("Ollama, warm prefix", [(ol["warm"]["ttft_ms"]["mean"], ORANGE, None)]),
         ("Ollama, after unload", [(ol["restart"]["ttft_minus_load_ms"]["mean"], ORANGE, None)]),
     ]
@@ -609,9 +615,134 @@ def fig_comparison() -> None:
     save(fig, "comparison")
 
 
+# ---------------------------------------------------------------- what a restart costs
+def fig_restart() -> None:
+    """Stages of a real restart: the whole start-up, and the part that the cache changes."""
+    r = load("restart_bench.json")["summary"]
+    conds = [("cached", "saved cache, in page cache"), ("cold", "saved cache, read from disk"),
+             ("absent", "no saved cache")]
+    ys = np.arange(3)[::-1]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 1.6), gridspec_kw={"wspace": 0.12})
+    groups = [("process + imports", ("interpreter", "imports"), NEUTRAL),
+              ("model load", ("model_load", "fingerprint", "prompt"), YELLOW),
+              ("grammar", ("grammar",), VIOLET),
+              ("KV prefix", ("prefix", "save"), AQUA), ("first token", ("first_token",), BLUE)]
+    for ax, use in ((a, groups), (b, groups[3:])):
+        for y, (c, _lab) in zip(ys, conds, strict=True):
+            left = 0.0
+            for lab, names, color in use:
+                v = sum(r[c]["stages"][n]["mean"] for n in names if ax is a or n != "save")
+                ax.barh(y, v, left=left, height=0.55, color=color,
+                        label=lab if y == ys[0] else None)
+                left += v
+            ax.annotate(f"{left:,.0f} ms", (left, y), xytext=(3, 0), textcoords="offset points",
+                        va="center", fontsize=7, color=INK)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlabel("Time (ms)")
+    a.set_yticks(ys, [c[1] for c in conds])
+    b.set_yticks(ys, [])
+    a.set_xlim(0, 4900)
+    b.set_xlim(0, 1850)
+    a.set_title("(a) Process start to first token", loc="left")
+    b.set_title("(b) KV prefix and first token only", loc="left")
+    fig.legend(*a.get_legend_handles_labels(), loc="lower center", ncol=5,
+               bbox_to_anchor=(0.5, -0.24))
+    save(fig, "restart")
+
+
+def write_numbers() -> None:
+    """Timing macros for both papers, so that no measured time is typed by hand."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "training"))
+    from soft_metrics import param_score
+
+    kv = load("kv_bench.json")
+    r = load("restart_bench.json")["summary"]
+    ol = load("ollama/bench_json.json")
+    cm = load("cost_model.json")
+    va = load("validity_bench.json")["using"]
+
+    def i(x: float) -> str:
+        return f"{x:,.0f}".replace(",", "{,}")
+
+    def pm(d: dict) -> str:
+        return f"{i(d['mean'])}\\pm{i(d['sd'])}"
+
+    def raw(mode: str, key: str) -> str:
+        v = kv["raw"][mode][key]
+        return f"{i(np.mean(v))}\\pm{i(np.std(v, ddof=1))}"
+
+    m = kv["modes"]
+    st = {c: r[c]["stages"] for c in r}
+    ready = {c: r[c]["prefix_plus_first_token_ms"] for c in r}
+    oll_cold, oll_warm = ol["restart"]["ttft_minus_load_ms"], ol["warm"]["ttft_ms"]
+    nums = {
+        "TNone": i(m["none"]["ttft_ms_mean"]), "TWarm": i(m["prefix"]["ttft_ms_mean"]),
+        "TPers": i(m["persistent"]["ttft_ms_mean"]),
+        "TNonePM": raw("none", "ttft_ms"), "TWarmPM": raw("prefix", "ttft_ms"),
+        "TPersPM": raw("persistent", "ttft_ms"),
+        "DNonePM": raw("none", "total_ms"), "DWarmPM": raw("prefix", "total_ms"),
+        "DPersPM": raw("persistent", "total_ms"),
+        "DNoneS": f"{m['none']['total_ms_mean'] / 1000:.2f}",
+        "DWarmS": f"{m['prefix']['total_ms_mean'] / 1000:.2f}",
+        "SpeedUp": f"{m['prefix']['ttft_speedup_vs_none']:.1f}",
+        "BuildS": f"{m['prefix']['prefix_ms'] / 1000:.2f}",
+        "WarmupMs": i(m["persistent"]["setup_ms"]),
+        "LoadMs": f"{st['cached']['prefix']['mean']:.1f}",
+        "LoadColdMs": i(st["cold"]["prefix"]["mean"]),
+        "ValidateMs": f"{r['cached']['validate_ms']['mean']:.1f}",
+        "RebuildMs": i(st["absent"]["prefix"]["mean"]),
+        "FirstMs": i(st["cached"]["first_token"]["mean"]),
+        "FirstColdMs": i(st["cold"]["first_token"]["mean"]),
+        "FirstAbsentMs": i(st["absent"]["first_token"]["mean"]),
+        "ReadyMs": i(ready["cached"]["mean"]), "ReadyColdMs": i(ready["cold"]["mean"]),
+        "ReadyAbsentMs": i(ready["absent"]["mean"]),
+        "ReadyPM": pm(ready["cached"]), "ReadyColdPM": pm(ready["cold"]),
+        "ReadyAbsentPM": pm(ready["absent"]),
+        "ReWarm": i(r["cached"]["ttft_warm_ms"]["mean"]),
+        "SpawnS": f"{r['cached']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "SpawnColdS": f"{r['cold']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "SpawnAbsentS": f"{r['absent']['spawn_to_first_token_ms']['mean'] / 1000:.2f}",
+        "ImportS": f"{st['cached']['imports']['mean'] / 1000:.1f}",
+        "ModelLoadMs": i(st["cached"]["model_load"]["mean"]),
+        "GrammarMs": i(st["cached"]["grammar"]["mean"]),
+        "SaveMs": i(st["absent"]["save"]["mean"]),
+        "SavedS": f"{cm['saved_per_restart_ms'] / 1000:.1f}",
+        # The worked example of the metrics table, scored by the real implementation.
+        "GradedEx": f"{param_score('', {'pattern': '*.yaml'}, {'pattern': '*.yml'}):.2f}",
+        "Trials": str(load("restart_bench.json")["trials"]),
+        "OllWarm": i(oll_warm["mean"]), "OllWarmPM": pm(oll_warm),
+        "OllCold": i(oll_cold["mean"]), "OllColdPM": pm(oll_cold),
+        "OllLoad": i(ol["restart"]["load_ms"]["mean"]),
+        "OllTotalS": f"{ol['restart']['ttft_ms']['mean'] / 1000:.2f}",
+        "RatioCached": f"{oll_cold['mean'] / ready['cached']['mean']:.0f}",
+        "RatioCold": f"{oll_cold['mean'] / ready['cold']['mean']:.0f}",
+        "StaleBase": str(va["base"]["decisions_changed"]),
+        "StaleAdapter": str(va["adapter"]["decisions_changed"]),
+        "StaleBaseIntent": str(va["base"]["intents_changed"]),
+        "StaleAdapterIntent": str(va["adapter"]["intents_changed"]),
+        "StaleBaseExact": f"{va['base']['exact_matching_cache']} to "
+                          f"{va['base']['exact_stale_cache']}",
+        "StaleAdapterExact": f"{va['adapter']['exact_matching_cache']} to "
+                             f"{va['adapter']['exact_stale_cache']}",
+    }
+    for r_, w in cm["waiting_s"].items():
+        word = {"0": "Zero", "1": "One", "5": "Five", "20": "Twenty"}.get(r_)
+        if word:
+            nums |= {f"Wait{word}None": f"{w['none']:.1f}", f"Wait{word}Mem": f"{w['in_memory']:.1f}",
+                     f"Wait{word}Pers": f"{w['persistent']:.1f}"}
+    body = "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in nums.items())
+    (OUT / "numbers.tex").write_text(
+        "% Generated by paper/make_figures.py from artifacts/. Do not edit.\n" + body)
+    print(f"wrote paper/figures/numbers.tex ({len(nums)} macros)")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fig_comparison()
+    fig_restart()
+    write_numbers()
     fig_kv_modes()
     f = fig_scaling()
     cfg = load("kv_scaling.json")["model_config"]

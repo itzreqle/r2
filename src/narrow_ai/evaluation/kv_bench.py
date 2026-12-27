@@ -1,7 +1,8 @@
 """KV cache experiment: none vs prefix vs persistent (disk) prefix cache.
 
 Measures, per mode:
-- setup cost (prefill of the system prompt, or load from disk)
+- setup cost: ``setup_ms`` is the whole warm-up, i.e. the prefix build or load *plus* one
+  generated token that compiles the GPU kernels. ``prefix_ms`` is the build or load alone.
 - per-request TTFT / total latency / prefilled tokens
 - output equivalence against the no-cache baseline (greedy decoding)
 """
@@ -25,6 +26,7 @@ class ModeResult:
     setup_source: str
     prefix_tokens: int
     cache_mb: float
+    prefix_ms: float = 0.0
     ttft_ms: list[float] = field(default_factory=list)
     total_ms: list[float] = field(default_factory=list)
     prompt_tokens: list[int] = field(default_factory=list)
@@ -34,6 +36,7 @@ class ModeResult:
         return {
             "mode": self.mode,
             "setup_ms": round(self.setup_ms, 1),
+            "prefix_ms": round(self.prefix_ms, 1),
             "setup_source": self.setup_source,
             "prefix_tokens": self.prefix_tokens,
             "cache_mb": round(self.cache_mb, 1),
@@ -71,6 +74,7 @@ def run_kv_benchmark(
             setup_source=st.source,
             prefix_tokens=st.prefix_tokens,
             cache_mb=backend.kv.nbytes() / 1e6 if backend.kv else 0.0,
+            prefix_ms=st.load_ms if st.source == "disk" else st.build_ms,
         )
         for _ in range(repeats):
             for u in utterances:

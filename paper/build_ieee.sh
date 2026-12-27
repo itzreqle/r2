@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# Build paper/r2-ieee.pdf (IEEEtran, ~8 pages incl. references) with tectonic.
+# Build paper/r2-ieee.pdf (IEEEtran, ~8 pages incl. references) with TinyTeX.
+# Setup as in build.sh, plus: tlmgr update --self && tlmgr install ieeetran courier times psnfss
 #
 # references-ieee.bib is generated from references.bib with the project's "Peer-reviewed"
 # notes removed (IEEE style shows venues instead). Edit references.bib, not the copy.
 # Builds in a temporary directory so no intermediate files land in the repo.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-command -v tectonic >/dev/null || { echo "tectonic not found (brew install tectonic)" >&2; exit 1; }
+TT="${TINYTEX_BIN:-$HOME/Library/TinyTeX/bin/universal-darwin}"
+if [[ ! -x "$TT/pdflatex" ]]; then
+  echo "pdflatex not found in $TT (set TINYTEX_BIN or see the setup notes in build.sh)" >&2
+  exit 1
+fi
+export PATH="$TT:$PATH"
 python3 - "$HERE" <<'EOF'
 import re, sys, pathlib
 here = pathlib.Path(sys.argv[1])
@@ -19,7 +25,11 @@ OUT="$(mktemp -d -t r2-ieee)"
 trap 'rm -rf "$OUT"' EXIT
 cp -R "$HERE/r2-ieee.tex" "$HERE/references-ieee.bib" "$HERE/figures" "$OUT/"
 cd "$OUT"
-tectonic --keep-logs r2-ieee.tex >tectonic.out 2>&1 || { tail -30 tectonic.out >&2; exit 1; }
+pdflatex -interaction=nonstopmode -halt-on-error r2-ieee.tex >/dev/null || {
+  grep -E "^!" -A3 r2-ieee.log >&2; exit 1; }
+bibtex r2-ieee >/dev/null
+pdflatex -interaction=nonstopmode r2-ieee.tex >/dev/null
+pdflatex -interaction=nonstopmode r2-ieee.tex >/dev/null
 if grep -qE "undefined references|Reference .* undefined|^!" r2-ieee.log; then
   grep -E "undefined|^!" r2-ieee.log | sort -u >&2
   echo "✗ unresolved references or errors (PDF not copied)" >&2

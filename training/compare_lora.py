@@ -4,7 +4,8 @@
     HF_HUB_OFFLINE=1 uv run python training/compare_lora.py --adapter artifacts/runs/latest/adapters
 
 For each of {base, adapter} × {JSON grammar (R2 default), no constraint} it routes the dev
-(40), fresh (24) and test (60) sets with the normal R2 prompt. It reports exact accuracy
+(40), fresh (24) and test (60) sets with the normal R2 prompt; ``--sets all`` adds the
+extended and MASSIVE sets of paper revision 4. It reports exact accuracy
 with Wilson 95% intervals, an exact McNemar test on the paired per-case outcomes
 (adapter vs base, same constraint), fallback rate and TTFT. Writes artifacts/lora_compare.json.
 """
@@ -29,6 +30,7 @@ from narrow_ai.models.model_registry import create_backend  # noqa: E402
 from narrow_ai.settings import load_settings  # noqa: E402
 
 SPLITS = {"dev": "eval_heldout.jsonl", "fresh": "eval_fresh.jsonl", "test": "eval_test.jsonl"}
+NEW_SPLITS = {"extended": "eval_extended.jsonl", "massive": "eval_massive.jsonl"}
 
 
 def mcnemar_exact(b: int, c: int) -> float:
@@ -46,13 +48,15 @@ def main() -> int:
     ap.add_argument("--adapter", type=Path,
                     default=ROOT / "artifacts" / "runs" / "latest" / "adapters")
     ap.add_argument("--constraints", default="json,none")
+    ap.add_argument("--sets", choices=["original", "all"], default="original")
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts" / "lora_compare.json")
     args = ap.parse_args()
+    splits = SPLITS | (NEW_SPLITS if args.sets == "all" else {})
     if not (args.adapter / "adapters.safetensors").is_file():
         print(f"no adapter at {args.adapter}")
         return 2
 
-    cases = {s: load_eval_cases(ROOT / "data" / f) for s, f in SPLITS.items()}
+    cases = {s: load_eval_cases(ROOT / "data" / f) for s, f in splits.items()}
     results: dict[str, dict] = {}
     for model in ("base", "adapter"):
         settings = load_settings()
@@ -91,7 +95,7 @@ def main() -> int:
 
     paired = {}
     for constraint in args.constraints.split(","):
-        for split in SPLITS:
+        for split in splits:
             a = results[f"base/{constraint}"][split]["ok"]
             b = results[f"adapter/{constraint}"][split]["ok"]
             only_base = sum(x and not y for x, y in zip(a, b, strict=True))
@@ -101,14 +105,13 @@ def main() -> int:
                 "mcnemar_p": round(mcnemar_exact(only_base, only_adapter), 4),
             }
 
-    print("\n| Model | Constraint | Dev (40) | Fresh (24) | Test (60) | Fallback (test) | TTFT |")
-    print("|---|---|---:|---:|---:|---:|---:|")
+    print("\n| Model | Constraint | " + " | ".join(f"{x} ({len(cases[x])})" for x in splits)
+          + " | TTFT (test) |")
+    print("|---|---|" + "---:|" * (len(splits) + 1))
     for key, r in results.items():
         m, c = key.split("/")
-        print(f"| {m} | {c} | {r['dev']['exact']:.1%} | {r['fresh']['exact']:.1%} | "
-              f"{r['test']['exact']:.1%} [{r['test']['exact_ci95'][0]:.0%}–"
-              f"{r['test']['exact_ci95'][1]:.0%}] | {r['test']['fallback']:.1%} | "
-              f"{r['test']['ttft_ms_median']:.0f} ms |")
+        print(f"| {m} | {c} | " + " | ".join(f"{r[x]['exact']:.1%}" for x in splits)
+              + f" | {r['test']['ttft_ms_median']:.0f} ms |")
     print("\nPaired (adapter vs base):", json.dumps(paired, indent=1))
     meta_path = args.adapter.parent / "run_meta.json"
     args.out.write_text(json.dumps({

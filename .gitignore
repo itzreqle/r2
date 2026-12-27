@@ -63,3 +63,5 @@ huggingface/
 # Swift Package Manager
 .build/
 .swiftpm/
+!artifacts/hardware/
+!artifacts/hardware/**

@@ -1,0 +1,116 @@
+{"id": "m001", "utterance": "turn my morning alarm on", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/940", "scenario": "alarm"}
+{"id": "m002", "utterance": "shut down the sound", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4854", "scenario": "audio"}
+{"id": "m003", "utterance": "remind me to pick up mark at the airport at six p. m.", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/8598", "scenario": "calendar"}
+{"id": "m004", "utterance": "what is the best way to cook pasta al dente", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/9962", "scenario": "cooking"}
+{"id": "m005", "utterance": "what's the time in sydney now", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1148", "scenario": "datetime"}
+{"id": "m006", "utterance": "reply to johns email", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/16938", "scenario": "email"}
+{"id": "m007", "utterance": "find me a joke related to baseball", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1579", "scenario": "general"}
+{"id": "m008", "utterance": "hey olly chance the current light settings", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4174", "scenario": "iot"}
+{"id": "m009", "utterance": "list items on my work list", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/11124", "scenario": "lists"}
+{"id": "m010", "utterance": "what's on the radio right now", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5614", "scenario": "music"}
+{"id": "m011", "utterance": "fast me the news of academy awards", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1294", "scenario": "news"}
+{"id": "m012", "utterance": "play podcast for the philadelphia eagles content", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/11328", "scenario": "play"}
+{"id": "m013", "utterance": "why isn't adam sandler funny", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13074", "scenario": "qa"}
+{"id": "m014", "utterance": "find gluten free bakery near me", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12019", "scenario": "recommendation"}
+{"id": "m015", "utterance": "post a tweet as follows very bad follow up by a. b. c. company not satisfied in my account", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15610", "scenario": "social"}
+{"id": "m016", "utterance": "how is my order", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2432", "scenario": "takeaway"}
+{"id": "m017", "utterance": "what are the traffic conditions on the one hundred and one", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12182", "scenario": "transport"}
+{"id": "m019", "utterance": "please set my alarm for five p. m.", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3398", "scenario": "alarm"}
+{"id": "m020", "utterance": "where is the car", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3349", "scenario": "audio"}
+{"id": "m021", "utterance": "give me the schedule for today's events", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/7014", "scenario": "calendar"}
+{"id": "m022", "utterance": "how to make taco", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10150", "scenario": "cooking"}
+{"id": "m023", "utterance": "what day of the week does the fifteenth of march fall on", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1098", "scenario": "datetime"}
+{"id": "m024", "utterance": "give me petey's telephone number", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15982", "scenario": "email"}
+{"id": "m025", "utterance": "send a giggle my way", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/122", "scenario": "general"}
+{"id": "m026", "utterance": "lower lights in kitchen", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2016", "scenario": "iot"}
+{"id": "m027", "utterance": "what groups are listed in my contacts", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10956", "scenario": "lists"}
+{"id": "m028", "utterance": "who sings the song about a long black train", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1176", "scenario": "music"}
+{"id": "m029", "utterance": "so clean news in past six hours is what", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1666", "scenario": "news"}
+{"id": "m030", "utterance": "hey olly play the radio", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/9394", "scenario": "play"}
+{"id": "m031", "utterance": "how much is one plus one", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13102", "scenario": "qa"}
+{"id": "m032", "utterance": "tell me some best tourist places to visit in america", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/6366", "scenario": "recommendation"}
+{"id": "m033", "utterance": "tweet something for me", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15216", "scenario": "social"}
+{"id": "m034", "utterance": "when will my chinese food be delivered", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4224", "scenario": "takeaway"}
+{"id": "m035", "utterance": "what is the traffic like on my commute home at five", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12240", "scenario": "transport"}
+{"id": "m036", "utterance": "tell me the percentage of the chance of rain in seattle washington for today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4132", "scenario": "weather"}
+{"id": "m037", "utterance": "set my alarm for twelve p. m.", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5043", "scenario": "alarm"}
+{"id": "m038", "utterance": "quiet mode on until i am home from work", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1510", "scenario": "audio"}
+{"id": "m039", "utterance": "tell my meetings for tomorrow morning", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/8496", "scenario": "calendar"}
+{"id": "m040", "utterance": "find a recipe for dinner tonight", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10077", "scenario": "cooking"}
+{"id": "m041", "utterance": "how many hours distance is between my location and new york", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4845", "scenario": "datetime"}
+{"id": "m042", "utterance": "hey do i have any new emails", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/16384", "scenario": "email"}
+{"id": "m043", "utterance": "find funny jokes", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/6147", "scenario": "general"}
+{"id": "m044", "utterance": "olly put dark colors instead of light ones in the house", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2351", "scenario": "iot"}
+{"id": "m045", "utterance": "delete my list", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10887", "scenario": "lists"}
+{"id": "m046", "utterance": "move to the next song in the list", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4268", "scenario": "music"}
+{"id": "m048", "utterance": "play the last doctor who radio broadcast", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/9520", "scenario": "play"}
+{"id": "m049", "utterance": "where is new zealand located on a map", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13592", "scenario": "qa"}
+{"id": "m050", "utterance": "what movies are showing in cinema today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/11633", "scenario": "recommendation"}
+{"id": "m051", "utterance": "please scan my social media and tell me what's happening", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15274", "scenario": "social"}
+{"id": "m052", "utterance": "where can i get a shot of tequila and some to go mexican food", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4125", "scenario": "takeaway"}
+{"id": "m053", "utterance": "how is the traffic presently near central park road", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12256", "scenario": "transport"}
+{"id": "m054", "utterance": "what's the temperature outside", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1513", "scenario": "weather"}
+{"id": "m055", "utterance": "make a new alarm", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5051", "scenario": "alarm"}
+{"id": "m056", "utterance": "speaker volume increase", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4831", "scenario": "audio"}
+{"id": "m057", "utterance": "set repeating reminder for every sunday", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/8900", "scenario": "calendar"}
+{"id": "m058", "utterance": "what all goes into a red velvet cake", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/9942", "scenario": "cooking"}
+{"id": "m059", "utterance": "the second of next mont lands on what day", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2840", "scenario": "datetime"}
+{"id": "m060", "utterance": "have any emails come in since four hundred today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/16668", "scenario": "email"}
+{"id": "m061", "utterance": "what's a good joke", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/494", "scenario": "general"}
+{"id": "m062", "utterance": "turn off porch light", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/6073", "scenario": "iot"}
+{"id": "m063", "utterance": "remove list item", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10508", "scenario": "lists"}
+{"id": "m064", "utterance": "what music is currently playing on", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1677", "scenario": "music"}
+{"id": "m065", "utterance": "is there any news about the presidency", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4178", "scenario": "news"}
+{"id": "m066", "utterance": "play the song i listen to the most", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4040", "scenario": "play"}
+{"id": "m067", "utterance": "tell me what the product of eighteen and thirty one is", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13460", "scenario": "qa"}
+{"id": "m068", "utterance": "what can i do in berlin", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/11563", "scenario": "recommendation"}
+{"id": "m069", "utterance": "send a twitter complaint", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15459", "scenario": "social"}
+{"id": "m070", "utterance": "i want to order chinese take-out", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3835", "scenario": "takeaway"}
+{"id": "m071", "utterance": "find me the cheapest train ticket to spain", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12537", "scenario": "transport"}
+{"id": "m072", "utterance": "should i wear sandals or shoes with socks", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4680", "scenario": "weather"}
+{"id": "m073", "utterance": "please remove my alarm", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/920", "scenario": "alarm"}
+{"id": "m074", "utterance": "please mute for five minutes", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/6166", "scenario": "audio"}
+{"id": "m075", "utterance": "remind me what i am doing on sunday afternoon", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/7778", "scenario": "calendar"}
+{"id": "m076", "utterance": "what's the recipe for fish soup", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10171", "scenario": "cooking"}
+{"id": "m077", "utterance": "today is what date", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2497", "scenario": "datetime"}
+{"id": "m078", "utterance": "i would like to reply to sarah's email", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/16701", "scenario": "email"}
+{"id": "m079", "utterance": "i would like to hear some good funny jokes", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4217", "scenario": "general"}
+{"id": "m080", "utterance": "please power down", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4024", "scenario": "iot"}
+{"id": "m081", "utterance": "take out the milk from the shopping list", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/11085", "scenario": "lists"}
+{"id": "m082", "utterance": "which film the music comes from what is the name of the music", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2355", "scenario": "music"}
+{"id": "m083", "utterance": "what are today's sports news", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1474", "scenario": "news"}
+{"id": "m084", "utterance": "alexa play song over the rainbow", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2798", "scenario": "play"}
+{"id": "m085", "utterance": "what is the square root of nine", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13040", "scenario": "qa"}
+{"id": "m086", "utterance": "what is the nearest pizza shop", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/13031", "scenario": "recommendation"}
+{"id": "m087", "utterance": "olly tweet a message to a. t. & t. and tell them my service is bad", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/15731", "scenario": "social"}
+{"id": "m088", "utterance": "olly does shibaru sushi deliver", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3276", "scenario": "takeaway"}
+{"id": "m089", "utterance": "please book me a taxi uber", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12558", "scenario": "transport"}
+{"id": "m090", "utterance": "do i need a sweater today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2258", "scenario": "weather"}
+{"id": "m091", "utterance": "set alarm at six thirty am", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1982", "scenario": "alarm"}
+{"id": "m092", "utterance": "cut down the volume", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5481", "scenario": "audio"}
+{"id": "m093", "utterance": "do i have anything scheduled for today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/8559", "scenario": "calendar"}
+{"id": "m094", "utterance": "i need good ideas for cooking", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10038", "scenario": "cooking"}
+{"id": "m095", "utterance": "olly what day of the week is halloween", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3995", "scenario": "datetime"}
+{"id": "m096", "utterance": "notify me when joshua emails me", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/17170", "scenario": "email"}
+{"id": "m097", "utterance": "what is the funniest joke ever", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4982", "scenario": "general"}
+{"id": "m098", "utterance": "start vacuum cleaner", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1151", "scenario": "iot"}
+{"id": "m100", "utterance": "what is the music playing right now", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2094", "scenario": "music"}
+{"id": "m101", "utterance": "what's the latest news on c. n. n.", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3605", "scenario": "news"}
+{"id": "m102", "utterance": "play love songs", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/783", "scenario": "play"}
+{"id": "m103", "utterance": "what is price of dollar", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/14526", "scenario": "qa"}
+{"id": "m104", "utterance": "i need to find a gift what stores are within a one mile radius", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/12051", "scenario": "recommendation"}
+{"id": "m106", "utterance": "how many minutes do i need to wait to pick up my food from china on the go", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/6072", "scenario": "takeaway"}
+{"id": "m107", "utterance": "tell me about the cheapest flight fares to nj today", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/14646", "scenario": "transport"}
+{"id": "m108", "utterance": "what's the current weather", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4377", "scenario": "weather"}
+{"id": "m109", "utterance": "set alarm at nine am on next sunday", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5568", "scenario": "alarm"}
+{"id": "m110", "utterance": "speak softer please", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/3486", "scenario": "audio"}
+{"id": "m111", "utterance": "remind me about the party tomorrow", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/7455", "scenario": "calendar"}
+{"id": "m112", "utterance": "how long do i cook maccoroni", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10164", "scenario": "cooking"}
+{"id": "m113", "utterance": "tell me current time in los angels", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1607", "scenario": "datetime"}
+{"id": "m114", "utterance": "show all emails regarding the breach", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/16772", "scenario": "email"}
+{"id": "m115", "utterance": "crack a joke", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/1158", "scenario": "general"}
+{"id": "m116", "utterance": "start the coffee machine at three", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/4443", "scenario": "iot"}
+{"id": "m117", "utterance": "create a new list", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/10712", "scenario": "lists"}
+{"id": "m118", "utterance": "who is the singer of hotel california", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/2174", "scenario": "music"}
+{"id": "m119", "utterance": "any breaking news from the huffington post", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5930", "scenario": "news"}
+{"id": "m120", "utterance": "find songs from my big band playlist", "expected_intent": "unsupported", "expected_parameters": {}, "source": "MASSIVE-1.1/en-US/5134", "scenario": "play"}

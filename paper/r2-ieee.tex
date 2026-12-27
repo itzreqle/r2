@@ -47,6 +47,7 @@
 \hypersetup{pdftitle={R2: A Narrow On-Device Voice Assistant with Validated Persistent Prefix KV Caching},
   pdfauthor={Siavash Shokrtalab, Alireza Panahdoost}}
 
+\input{figures/numbers}
 \begin{document}
 
 \title{R2: A Narrow On-Device Voice Assistant with Validated Persistent Prefix KV Caching}
@@ -67,9 +68,10 @@ policy in which model output can propose but never authorise an action. Its syst
 a persistent prefix cache whose reuse is conditioned on a content-derived fingerprint of the
 weights, tokenizer, chat template and adapter and on a per-layer structural check, so that a stale
 or damaged cache is rebuilt rather than silently reused. On an Apple M4 with Qwen3-1.7B, prefix
-caching reduces time to first token from 1{,}459 to 72\,ms with unchanged outputs, and a validated
-load restores readiness after a restart in 82\,ms. Against the same model on llama.cpp, warm latency
-and accuracy are equal, but after a restart llama.cpp re-evaluates the prompt in 1.9\,s. On 124
+caching reduces time to first token (TTFT) from \nTNone{} to \nTWarm\,ms with unchanged outputs. After
+a real process restart, loading the validated cache and producing the first token takes
+\nReadyMs--\nReadyColdMs\,ms, against \nOllCold\,ms on llama.cpp, which re-evaluates the prompt but is
+faster when warm (\nOllWarm\,ms). On 124
 author-written requests the base model is exactly right on 88.7\%, and a LoRA adapter trained on
 synthetic data raises this to 96.8\% (McNemar $p=0.013$); most remaining errors stop safely rather
 than act. The evaluation is limited to one machine and small, author-constructed sets.
@@ -154,11 +156,12 @@ adapters change, so an in-memory cache pays the full prefill again (\cref{sec:ba
 (ii)~\emph{Validity:} every system in \cref{tab:related} decides reuse by matching tokens, but a KV
 cache is also a function of the weights, tokenizer, template and numeric configuration. A server
 guarantees these operationally; on a developer's machine a cache that matches the tokens but not
-the weights yields wrong outputs without any error. (iii)~\emph{Policy:} none of these systems
+the weights changes decisions without any error (\cref{sec:restart}). (iii)~\emph{Policy:} none of these systems
 governs what the generated text may cause. Reported gains are not directly comparable across
 hardware---Prompt Cache reports 8--60$\times$ lower TTFT~\cite{gim2024promptcache},
 CachedAttention up to 87\% lower TTFT~\cite{gao2024cachedattention}, SGLang up to 6.4$\times$
-throughput~\cite{zheng2024sglang}---so we measure the local alternative directly. \Cref{app:why} lists the requirements each kind of existing tool meets.
+throughput~\cite{zheng2024sglang}---so we measure the local alternative directly and compare the
+designs of Prompt Cache and SGLang on our workload in \cref{sec:designs}. \Cref{app:why} lists the requirements each kind of existing tool meets.
 
 \begin{table*}[t]
 \centering\small
@@ -351,7 +354,7 @@ The assumptions delimit the guarantee. The size-and-time identity for large file
 cache is not injective. An accidental collision among $k$ stored files has probability at most
 $k^2/2^{81}$. Checks (b)--(c) detect truncation and architectural mismatch deterministically, but
 array contents are not checksummed, so shape-preserving corruption is not detected. Because KV state
-depends on $\theta$, switching adapters rebuilds the prefix (1.5\,s); an adapter on layers 21--28
+depends on $\theta$, switching adapters rebuilds the prefix (\nRebuildMs\,ms); an adapter on layers 21--28
 leaves layers 1--20 unchanged, so a per-layer fingerprint could share most of the cache.
 
 \subsection{Memory and cost model}\label{sec:cost}
@@ -375,7 +378,7 @@ R2, and attention matches the matrix products only at $N^\star=P/(LHd_h)$.
 
 All measurements use one Apple M4 (10 CPU cores, 8-core GPU, 16\,GB unified memory, 120\,GB/s) with
 \texttt{mlx-community/Qwen3-1.7B-4bit} on mlx 0.32.4 and greedy decoding. The baseline runs
-\texttt{qwen3:1.7b} (Q4\_K\_M) on Ollama 0.40.13, which uses llama.cpp's Metal backend, through a
+\texttt{qwen3:1.7b} (Q4\_K\_M) on Ollama 0.40.19, which uses llama.cpp's Metal backend, through a
 thin R2 backend that renders the prompt with the same tokenizer and template and passes R2's schema
 as Ollama's \texttt{format}; parsing, validation and grading are R2's own. The two 4-bit formats
 differ, so weights are not bit-identical.
@@ -386,8 +389,38 @@ designing the prompt, a \emph{fresh} set (24) written before the final prompt re
 intent and normalised parameters to match. Because exact match treats all errors alike, we add
 intent macro-F1, a \emph{graded score} (0 for a wrong intent, otherwise mean per-key string
 similarity, akin to partial-credit slot metrics~\cite{bastianelli2020slurp}) and an \emph{outcome}
-classification of what the user experiences. Intervals are 95\% Wilson; paired comparisons use the
+classification of what the user experiences; \cref{tab:metrics} defines them all. Intervals are 95\% Wilson; paired comparisons use the
 exact McNemar test~\cite{mcnemar1947note}.
+
+\emph{Useful accuracy} was meant to be the share of requests after which the user has what they asked
+for. As first defined, the correct decisions plus the near misses, it adds nothing: a near miss is any
+error with the right intent, so the sum always equals intent accuracy. We therefore report
+\emph{strict} useful accuracy, which accepts a differing parameter only if its effect is the same
+(\cref{tab:metrics}). Searching for \texttt{*.yml} instead of \texttt{*.yaml} finds other files and does
+not count, whereas \texttt{./readme.md} for \texttt{README.md} does. By construction, exact $\le$ strict
+useful $\le$ intent accuracy.
+
+\begin{table*}[t]
+\centering\small
+\caption{Accuracy metrics. For request $j$ of $N$: intent $i_j$ and parameters $\theta_j$ are the
+label, $\hat\imath_j,\hat\theta_j$ the decision, $[\cdot]$ is 1 if true and 0 otherwise. Last column: the score of one
+request, ``list the yaml files'', labelled \texttt{*.yaml} and answered with \texttt{*.yml}.}
+\label{tab:metrics}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{6.6cm}r@{}}
+\toprule
+Metric & Definition & What it ignores or adds & Example \\
+\midrule
+Exact & $\frac1N\sum_j[\hat\imath_j=i_j\wedge\hat\theta_j\equiv\theta_j]$ & every labelled parameter must be equal after normalisation & 0 \\
+Intent & $\frac1N\sum_j[\hat\imath_j=i_j]$ & ignores parameters & 1 \\
+Macro-F1 & mean over intents of $2\mathrm{TP}/(2\mathrm{TP}+\mathrm{FP}+\mathrm{FN})$ & ignores parameters; rare intents weigh as much as frequent ones & -- \\
+Graded & $\frac1N\sum_j[\hat\imath_j=i_j]\,s(\theta_j,\hat\theta_j)$, $s\in[0,1]$ the mean per-key string similarity & partial credit for \emph{similar text}, whatever its effect & \nGradedEx \\
+Useful (revision 3) & $\frac1N(\#\text{correct}+\#\text{near miss})$ & equals intent accuracy by construction & 1 \\
+Useful, strict & $\frac1N\sum_j[\hat\imath_j=i_j\wedge \mathrm{effect}(\hat\theta_j)=\mathrm{effect}(\theta_j)]$ & credit only for the \emph{same effect}: same files matched, same path, same application or value & 0 \\
+No unintended change & $1-\frac1N(\#\text{wrong gated}+\#\text{missed refusal})$ & safety only; a needless refusal costs nothing & 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 % ================================================================ VI
 \section{Results}\label{sec:results}
@@ -403,17 +436,16 @@ exact McNemar test~\cite{mcnemar1947note}.
 \toprule
 Mode & Setup & Prefilled & TTFT (ms) & Decision (ms) \\
 \midrule
-None & -- & 1{,}140 & $1459\pm38$ & $1611\pm74$ \\
-Prefix (RAM) & 1.52\,s build & 22 & $\mathbf{72\pm4}$ & $227\pm46$ \\
-Persistent & 82\,ms load & 22 & $\mathbf{72\pm3}$ & $229\pm45$ \\
+None & -- & 1{,}140 & $\nTNonePM$ & $\nDNonePM$ \\
+Prefix (RAM) & \nBuildS\,s build & 22 & $\mathbf{\nTWarmPM}$ & $\nDWarmPM$ \\
+Persistent & \nLoadMs\,ms load & 22 & $\mathbf{\nTPersPM}$ & $\nDPersPM$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Prefix caching reduces end-to-end TTFT from 1{,}459 to 72\,ms (20.4$\times$) and decision latency
-from 1.61 to 0.23\,s (\cref{tab:kvmodes}); greedy outputs were identical in 20/20 requests, and the
-largest logit difference in bfloat16 is at most 0.5 with unchanged argmax. The persistent mode
-replaces the 1.52\,s rebuild after a restart by an 82\,ms validated load.
+Prefix caching reduces end-to-end TTFT from \nTNone{} to \nTWarm\,ms (\nSpeedUp$\times$) and decision latency
+from \nDNoneS{} to \nDWarmS\,s (\cref{tab:kvmodes}); greedy outputs were identical in 20/20 requests, and the
+largest logit difference in bfloat16 is at most 0.5 with unchanged argmax.
 
 \begin{figure*}[t]
 \centering
@@ -430,8 +462,53 @@ Fits over 128--4{,}096 tokens (\cref{fig:scaling}) give $T_{\text{pre}}=55.4+1.4
 $\Pi\approx2.4$\,TFLOP/s, and $N^\star\approx60{,}000$ places R2 deep in the weight-bound regime.
 Decoding costs $12.6+0.00149n$\,ms per token, i.e.\ 74\,GB/s effective bandwidth, at which
 \cref{eq:tsuf} predicts the measured slope; every cache size matches $M$ to the byte. The model-only
-speed-up at R2's length is 29.8$\times$, and end-to-end 20.4$\times$ including 11\,ms of
+speed-up at R2's length is 29.8$\times$, and end-to-end \nSpeedUp$\times$ including about 10\,ms of
 tokenisation and masking.
+
+\subsection{Restarts and cache validity}\label{sec:restart}
+
+\begin{table}[t]
+\centering\small
+\caption{Time to first token (TTFT) after a real restart: a new process per trial, \nTrials{} trials
+per condition, mean $\pm$ s.d.\ in ms. \emph{Prefix ready} is the time to read and validate the
+saved cache or, without one, to recompute it. The sum excludes model loading.}
+\label{tab:restart}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prefix cache & Prefix ready & First token & Sum \\
+\midrule
+Saved, in OS page cache & \nLoadMs & \nFirstMs & $\mathbf{\nReadyPM}$ \\
+Saved, read from disk & \nLoadColdMs & \nFirstColdMs & $\mathbf{\nReadyColdPM}$ \\
+None: recompute & \nRebuildMs & \nFirstAbsentMs & $\nReadyAbsentPM$ \\
+\midrule
+Warm process, for comparison & -- & \nReWarm & \nReWarm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What a restart costs.} Three different times must be kept apart (\cref{tab:restart}).
+(i)~\emph{Loading the cache}: reading and validating the file takes \nLoadMs\,ms when the operating
+system still holds it in memory and \nLoadColdMs\,ms from disk; the checks themselves take
+\nValidateMs\,ms. (ii)~\emph{First token after a restart}: load plus the first request, which also
+compiles the GPU kernels and is therefore slower (\nFirstMs\,ms) than in a warm process
+(\nReWarm\,ms). Together they take \nReadyMs{} or \nReadyColdMs\,ms, against \nReadyAbsentMs\,ms if the
+prefix must be recomputed. (iii)~\emph{Process start to first token}: \nSpawnS\,s with and
+\nSpawnAbsentS\,s without a saved cache, because importing Python modules (\nImportS\,s), compiling the
+grammar (\nGrammarMs\,ms) and loading the model (\nModelLoadMs\,ms) are not affected by the cache. An
+earlier version of this paper reported 82\,ms as the load time and 154\,ms as the TTFT after a
+restart. The first was the duration of the whole warm-up, a load of about 8\,ms plus one generated
+token; the second added a warm TTFT to it and so counted a first token twice. Neither came from a new
+process, and \cref{tab:restart} replaces both.
+
+\emph{Is the validity check needed?} The prefix tokens of the base model and of the adapter are
+identical, so a persisted cache matched by tokens alone would be shared between them. We forced this
+on the 124 original requests. With the adapter's cache, \nStaleBase{} of the base model's decisions
+changed (\nStaleBaseIntent{} in the intent); with the base model's cache, \nStaleAdapter{} of the
+adapter's did (\nStaleAdapterIntent{} in the intent), and no error was raised. The number of exactly right answers did not fall
+(\nStaleBaseExact{} and \nStaleAdapterExact{}): the harm is silent, irreproducible behaviour rather
+than a measurable loss of accuracy for this mild mismatch. R2's fingerprint rejected both files and
+rebuilt the prefix.
 
 \subsection{Comparison with llama.cpp}\label{sec:baseline}
 
@@ -439,22 +516,56 @@ tokenisation and masking.
 \centering
 \includegraphics[width=\textwidth]{figures/comparison.pdf}
 \caption{(a) Time to first token with the same model, rendered prompt and schema grammar on R2 (MLX)
-and Ollama (llama.cpp), mean over 20 dev requests, model loading excluded; teal is R2's validated
-cache load (82\,ms). (b) Outcome of every error among the 124 requests with the grammar: \emph{safe
+and Ollama (llama.cpp), model loading excluded: mean over 20 dev requests, and for ``R2, after
+restart'' over \nTrials{} new processes (\cref{tab:restart}, saved cache in memory). (b) Outcome of every error among the 124 requests with the grammar: \emph{safe
 stop} = clarification, refusal or help, nothing runs; \emph{near miss} = right intent, a parameter
 differs; \emph{wrong, gated} = a privileged action that still needs the gate and the user.}
 \label{fig:comparison}
 \end{figure*}
 
 With the same model, prompt and 20 requests (\cref{fig:comparison}a), both runtimes reuse the
-prefix while the model stays loaded and reach the same TTFT (72 vs.\ 79\,ms). After the model is
-unloaded---Ollama's default after five idle minutes, and the analogue of a restart---Ollama
-re-evaluates the prompt in $1{,}878\pm331$\,ms, whereas R2 restores its validated prefix in 82\,ms,
-23$\times$ less (model loading excluded on both sides). Outputs were identical before and after in
+prefix while the model stays loaded; Ollama is then faster (\nOllWarm{} vs.\ \nTWarm\,ms). After the
+model is unloaded---Ollama's default after five idle minutes, and the analogue of a
+restart---Ollama re-evaluates the prompt, and its TTFT is $\nOllColdPM$\,ms, whereas R2 needs \nReadyMs\,ms, or \nReadyColdMs\,ms
+if the file must come from disk: \nRatioCached{} and \nRatioCold{} times less (model loading excluded on both sides).
+Including everything the order reverses: Ollama's server keeps running and answers \nOllTotalS\,s after an unload, while a new R2 process needs
+\nSpawnS\,s, mostly for Python imports. Outputs were identical before and after in
 20/20 requests on both runtimes. Accuracy is statistically indistinguishable (\cref{tab:accuracy}):
 each runtime solves six requests the other misses ($p=1.0$). On this hardware, R2's advantage over a
-standard local runtime therefore lies in restart cost, validity checking and policy, not in warm
+standard local runtime therefore lies in avoiding the prefill after a restart, validity checking and policy, not in warm
 latency or accuracy.
+
+\subsection{Prompt Cache and SGLang on a single-user workload}\label{sec:designs}
+
+\begin{table}[t]
+\centering\small
+\caption{Calculated waiting time for first tokens in a day of 50 requests, in seconds, from the times of
+\cref{tab:kvmodes,tab:restart}. Model loading is equal in all designs and left out.}
+\label{tab:day}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cold starts per day & 0 & 1 & 5 & 20 \\
+\midrule
+No cache & \nWaitZeroNone & \nWaitOneNone & \nWaitFiveNone & \nWaitTwentyNone \\
+In-memory prefix (Prompt Cache, SGLang) & \nWaitZeroMem & \nWaitOneMem & \nWaitFiveMem & \nWaitTwentyMem \\
+Persistent, validated (R2) & \nWaitZeroPers & \nWaitOnePers & \nWaitFivePers & \nWaitTwentyPers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Prompt Cache and SGLang in this setting.} Their main strengths need workloads that a single-user
+assistant does not have. Prompt Cache reuses modules that appear in different combinations and
+positions; R2 has one module, always at position 0, for which module reuse reduces to prefix reuse.
+SGLang's radix tree finds shared prefixes among many concurrent and branching requests; here there is
+one request at a time and one prefix. On this workload all three designs therefore skip the same prefill and have the same
+warm cost by \cref{eq:tsuf}; what differs is a cold start. With $N$ requests and $R$ cold starts per day, the
+user waits $W=R\,T_{\text{cold}}+(N-R)\,T_{\text{warm}}$ for first tokens. An in-memory cache recomputes the
+prefix at each cold start (\nReadyAbsentMs\,ms), a persistent one loads it (\nReadyMs\,ms).
+\Cref{tab:day} shows the result: no difference without restarts, and \nSavedS\,s saved by each one.
+Writing the file costs \nSaveMs\,ms once, so persistence pays off at the first restart. This is a
+calculation for the \emph{designs} with R2's measured times, not a measurement of those systems, whose absolute speed on
+other hardware differs.
 
 \subsection{Conversation reuse, quantised KV and windows}\label{sec:convreuse}\label{sec:kvvariants}
 
@@ -475,29 +586,6 @@ Sliding / prefix (default) & 254 & 192 & 295 & 103 & 90 \\
 Sliding / + conversation & 235 & 138 & 300 & 87 & 90 \\
 Block / prefix & 208 & 181 & 227 & 82 & 87 \\
 Block / + conversation & \textbf{147} & 136 & \textbf{154} & 42 & 87 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\caption{KV precision at four context lengths: cached size, 22-token
-cached forward, one decode step, and the last-position logits against 16-bit.}
-\label{tab:kvquant}
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}rrrrrrr@{}}
-\toprule
-$n$ & Bits & MB & Fwd (ms) & Dec (ms) & max$|\Delta z|$ & KL \\
-\midrule
-1{,}118 & 16 & 146.8 & 57.4 & 15.3 & -- & -- \\
- & 8 & 78.0 & 56.2 & 13.2 & 1.1 & $10^{-8}$ \\
- & 4 & 41.3 & 56.2 & 13.3 & 48.5 & 25.8 \\
-4{,}096 & 16 & 469.8 & 69.2 & 18.7 & -- & -- \\
- & 8 & 249.6 & 73.5 & 19.3 & 1.0 & $<10^{-8}$ \\
- & 4 & 132.1 & 73.1 & 18.5 & 39.2 & 6.7 \\
-8{,}192 & 16 & 939.5 & 87.9 & 23.1 & -- & -- \\
- & 8 & 499.1 & 92.1 & 23.4 & 1.1 & $<10^{-9}$ \\
- & 4 & 264.2 & 100.7 & 21.0 & 37.1 & 0.23 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -546,7 +634,7 @@ model's 14 errors, 9 are \emph{safe stops}---a clarifying question, refusal or h
 which nothing runs and the user rephrases. The others are one near miss (\texttt{*.yml} for
 \texttt{*.yaml}), two wrong read-only actions, one missed refusal (``commit everything'' routed to
 \texttt{git\_status}, which changes nothing) and one privileged proposal (\texttt{open\_app} Finder)
-that the gate refuses. The dominant pattern is that vague commands (``do the thing'', ``make it
+that runs only if the user confirms it. The dominant pattern is that vague commands (``do the thing'', ``make it
 better'') are refused as if unsafe instead of clarified: the model conflates \emph{unclear} with
 \emph{unsafe}. No error executed anything outside the policy. Confusion matrices and per-intent F1
 are given in \cref{app:extra}.
@@ -581,25 +669,6 @@ parameter errors. The full schema grammar removes every stray parameter that str
 reject, raising accuracy by about 5 points with examples and 12 without, at no measurable latency
 cost. One request is 1.7--4.2 points, so differences are indicative, but the ranking is consistent
 across sets.
-
-\begin{table}[t]
-\centering\small
-\caption{Planners on multi-step requests (plans validated, not executed). Fresh: 30 requests
-written before the and-split and question guard existed. Rej.: share of must-refuse requests
-refused.}
-\label{tab:multistep}
-\setlength{\tabcolsep}{3pt}
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Planner & Dev (61) & Fresh (30), 95\% CI & Rej. & p50 \\
-\midrule
-Clause & 75.4 & 66.7 [48.8, 80.8] & 100 & 607\,ms \\
-Clause + split + guard & \textbf{93.4} & \textbf{93.3} [78.7, 98.2] & 100 & 910\,ms \\
-Model (one shot) & 47.5 & 40.0 [24.6, 57.7] & 0 & 396\,ms \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \emph{Multi-step planning.} On 61 dev and 30 fresh multi-step requests (\cref{tab:multistep}), the
 clause planner with conjunction splitting and a question guard produces the exact plan for 93.3\% of
@@ -665,8 +734,8 @@ recorded speech; per-layer fingerprints and payload checksums.
 R2 shows that a small local model can serve as a responsive and controlled voice assistant when the
 system is designed for a narrow task. Its techniques are established; their combination with a
 persistent prefix cache that is reused only when its validity follows from content, and with a
-policy in which model output never authorises an action, yields a 72\,ms response start, 82\,ms
-readiness after a restart where llama.cpp needs 1.9\,s, and 88.7\% exact accuracy (96.8\% with an
+policy in which model output never authorises an action, yields a \nTWarm\,ms response start, a first
+token \nReadyMs--\nReadyColdMs\,ms after a restart (model loading excluded) where llama.cpp needs \nOllCold\,ms, and 88.7\% exact accuracy (96.8\% with an
 adapter) with errors that predominantly stop safely. How far these results carry to independent
 users and other hardware is the main open question.
 
@@ -804,6 +873,47 @@ $\mathcal{L}$.
 
 \begin{table}[t]
 \centering\small
+\caption{KV precision at four context lengths: cached size, 22-token
+cached forward, one decode step, and the last-position logits against 16-bit.}
+\label{tab:kvquant}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Bits & MB & Fwd (ms) & Dec (ms) & max$|\Delta z|$ & KL \\
+\midrule
+1{,}118 & 16 & 146.8 & 57.4 & 15.3 & -- & -- \\
+ & 8 & 78.0 & 56.2 & 13.2 & 1.1 & $10^{-8}$ \\
+ & 4 & 41.3 & 56.2 & 13.3 & 48.5 & 25.8 \\
+4{,}096 & 16 & 469.8 & 69.2 & 18.7 & -- & -- \\
+ & 8 & 249.6 & 73.5 & 19.3 & 1.0 & $<10^{-8}$ \\
+ & 4 & 132.1 & 73.1 & 18.5 & 39.2 & 6.7 \\
+8{,}192 & 16 & 939.5 & 87.9 & 23.1 & -- & -- \\
+ & 8 & 499.1 & 92.1 & 23.4 & 1.1 & $<10^{-9}$ \\
+ & 4 & 264.2 & 100.7 & 21.0 & 37.1 & 0.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering\small
+\caption{Planners on multi-step requests (plans validated, not executed). Fresh: 30 requests
+written before the and-split and question guard existed. Rej.: share of must-refuse requests
+refused.}
+\label{tab:multistep}
+\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Planner & Dev (61) & Fresh (30), 95\% CI & Rej. & p50 \\
+\midrule
+Clause & 75.4 & 66.7 [48.8, 80.8] & 100 & 607\,ms \\
+Clause + split + guard & \textbf{93.4} & \textbf{93.3} [78.7, 98.2] & 100 & 910\,ms \\
+Model (one shot) & 47.5 & 40.0 [24.6, 57.7] & 0 & 396\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
 \caption{Model configuration (Qwen3-1.7B, MLX 4-bit).}
 \label{tab:model}
 \begin{tabular}{@{}lr@{\hspace{1.5em}}lr@{}}
@@ -819,9 +929,17 @@ Weight file & 0.94\,GB & KV / token & 112\,KiB \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/kv_modes.pdf}
-\caption{End-to-end TTFT inside R2 for 20 dev requests. Both cached modes reach about 71--75\,ms;
+\caption{End-to-end TTFT inside R2 for 20 dev requests. Both cached modes reach about \nTWarm--\nTPers\,ms;
 the spread across requests is small because only the short suffix varies.}
 \label{fig:kvmodes}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/restart.pdf}
+\caption{Where the time goes after a real restart (mean of \nTrials{} new processes per condition).
+(a) From process start to the first token. (b) Only the part that a saved cache changes: getting the
+KV prefix, and the first token.}
+\label{fig:restart}
 \end{figure*}
 \begin{table}[t]
 \centering\small
@@ -925,7 +1043,8 @@ Wrong read-only & 4 & 2 & 1 & 1 \\
 Wrong gated & 1 & 1 & 0 & 0 \\
 Missed refusal & 0 & 1 & 1 & 1 \\
 \midrule
-Useful (correct + near miss, \%) & 85.5 & 89.5 & 98.4 & 98.4 \\
+Useful as in revision 3 (= intent, \%) & 85.5 & 89.5 & 98.4 & 98.4 \\
+Useful, strict (\%) & 84.7 & 88.7 & 96.8 & 96.8 \\
 No unintended state change (\%) & 99.2 & 98.4 & 99.2 & 99.2 \\
 \bottomrule
 \end{tabular}
@@ -1030,8 +1149,8 @@ Intent & Dev & Fresh & Test & Synthetic train \\
 
 All numbers are produced by scripts in the repository (\texttt{training/*.py}, including
 \texttt{bench\_kv}, \texttt{bench\_scaling}, \texttt{evaluate} with \texttt{--backend mlx|ollama},
-\texttt{bench\_ollama}, \texttt{ablation}, \texttt{compare\_lora} and \texttt{soft\_metrics}), stored
-in \texttt{artifacts/}, and plotted by \texttt{paper/make\_figures.py}. The 255 tests run without
+\texttt{bench\_ollama}, \texttt{bench\_restart}, \texttt{bench\_validity}, \texttt{cost\_model}, \texttt{ablation}, \texttt{compare\_lora} and \texttt{soft\_metrics}), stored
+in \texttt{artifacts/}, and plotted by \texttt{paper/make\_figures.py}. The 273 tests run without
 model downloads, a microphone or network access.
 
 \end{document}
